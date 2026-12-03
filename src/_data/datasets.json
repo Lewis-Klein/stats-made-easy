@@ -1,5 +1,21 @@
 [
-  { "slug": "extremism", "name": "Extremism, Life Experiences and the Internet", "source": "Harvard Dataverse", "url": "#" },
-  { "slug": "csew", "name": "Crime Survey for England and Wales 2013–14: Teaching Dataset", "source": "UK Data Service", "url": "#" },
-  { "slug": "bsa", "name": "British Social Attitudes 2017: Environment and Politics", "source": "UK Data Service", "url": "#" }
+  {
+    "slug": "extremism",
+    "name": "Extremism, Life Experiences and the Internet",
+    "source": "Harvard Dataverse",
+    "url": "#",
+    "description": "An online survey of UK adults, promoted on social media and collected in 2019. It asks about attitudes to political violence, political views, life experiences and internet use. Because people chose to take part, the sample is self-selected, not random. Every lesson on this site uses this dataset.",
+    "files": [
+      {
+        "label": "Raw survey export (CSV)",
+        "href": "",
+        "note": "The survey export before cleaning, as used in lesson 1.1. Identifying information has been removed."
+      },
+      {
+        "label": "Clean teaching file (CSV)",
+        "href": "",
+        "note": "The cleaned file used from lesson 1.2 onward."
+      }
+    ]
+  }
 ]

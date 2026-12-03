@@ -1,9 +1,9 @@
 ---
-title: "Why combine variables?"
-order: 1
+title: "Correlation and the regression line"
+order: 2
 status: draft
-summary: ""
-dataset: ""
+summary: "One scatterplot summarised first by a number and then by a line."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

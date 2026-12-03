@@ -1,9 +1,9 @@
 ---
-title: "Putting it together"
-order: 10
+title: "Logistic regression"
+order: 4
 status: draft
-summary: ""
-dataset: ""
+summary: "Models for yes/no outcomes, odds and odds ratios, and which model fits which kind of outcome."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

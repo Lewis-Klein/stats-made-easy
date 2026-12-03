@@ -1,9 +1,9 @@
 ---
 title: "Exploratory factor analysis"
-order: 4
+order: 3
 status: draft
-summary: ""
-dataset: ""
+summary: "Finding the underlying constructs behind a set of items."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

@@ -1,9 +1,9 @@
 ---
-title: "Tables that work"
-order: 6
+title: "Comparing models"
+order: 3
 status: draft
-summary: ""
-dataset: ""
+summary: "Deciding whether extra predictors earn their place."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

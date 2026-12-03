@@ -1,0 +1,91 @@
+# Stats Made Easy: instructions for writing lessons
+
+Stats Made Easy (statsmadeasy.com) teaches statistics to anyone who wants to learn it and understand quantitative data analysis better. Each lesson explains a concept in plain language, then shows the same analysis in Jamovi and in Python on the same data, so both give the same numbers.
+
+Author: Dr Joshua Skoczylis. Copyright holder: Lewis & Klein Associates.
+
+- `README.md` explains where files live, the lesson building blocks and how to preview the site.
+- `CURRICULUM.md` lists every lesson: what it covers, what it builds on and which variables it uses.
+
+## How a lesson gets written
+
+One lesson per chat. When Joshua asks for lesson N:
+
+1. Read the lesson's entry in `CURRICULUM.md`, and the lessons it builds on, so you link back to them and do not re-teach them.
+2. Create a branch from `main` named `lesson-<module>-<NN>`, for example `lesson-foundations-03`.
+3. Write the lesson in its existing file in `src/modules/<module>/`. Keep `status: draft`.
+4. Run every Python block against the dataset and put the real output in the lesson. Never type numbers by hand.
+5. Check the Jamovi numbers with the `jmv` R package, which runs the same analyses as Jamovi. If `jmv` cannot be installed, say so in the pull request.
+6. Build the site with `npx eleventy` and fix any errors.
+7. Commit, push the branch and open a pull request. Do not commit to `main`. Use the REST API (`gh api repos/Lewis-Klein/stats-made-easy/pulls ...`), because `gh pr create` does not work here.
+8. List in the pull request anything Joshua must do: screenshots, the `.omv` file, videos, and any `[CHECK: …]` markers.
+
+Joshua changes `status: draft` to `status: live` himself once he has reviewed a lesson.
+
+If a lesson needs a decision `CURRICULUM.md` marks `[DECIDE]`, ask before writing.
+
+## Lesson structure
+
+Each lesson file has front matter (title, order, summary, dataset, keywords, practice task, quiz) and three tabs. `src/modules/comparing-groups/01-two-groups-the-t-test.md` shows the building blocks in use.
+
+### Concept tab
+- Open with the question the method answers, in plain words, before any terms.
+- One `{% keyidea %}` box with the single idea to remember.
+- Put formulas and derivations in `{% maths %}`. The lesson must make sense with the maths box closed. Inside it, explain what each part of a formula does.
+- A worked `{% example %}` on the extremism data.
+- Say where the method sits on the decision map: which kind of variable it is for.
+- Add a "When the variable is a count" box where counts behave differently.
+- Any lesson that runs a test states what the p-value cannot say about a self-selected sample.
+- Video placeholders: `{% video "Title", "", "[YouTube video]" %}`. Joshua adds the IDs.
+
+### Jamovi tab
+- The menu path and every option to set, as `{% steps %}`.
+- A `{% placeholder %}` for each screenshot, saying what it should show, for example `{% placeholder "[Screenshot: Descriptives dialog with age and debt_k selected]" %}`.
+- What to read in the output and what each number means.
+- A placeholder for the `.omv` download. Joshua saves the `.omv` file from Jamovi.
+
+### Python tab
+- pandas for data handling, scipy.stats and statsmodels for analysis, matplotlib for plots. Add pingouin only if those cannot reproduce a Jamovi number.
+- Code in `{% codefile "name.py" %}` blocks that run in order from loading the data.
+- Comments explain why each step is done, not what the syntax does. Assume basic Python.
+- Show the output and point out where it matches the Jamovi numbers. Where defaults differ (for example Welch against Student), say so and show how to match.
+
+### Quiz
+- Four to six questions in the front matter, four options each.
+- Every option has a `why` that explains why it is right or wrong.
+- `answer` counts from 0. Vary the position of the correct answer.
+- Test understanding and interpretation, not recall of definitions.
+
+## The dataset
+
+Every lesson uses "Extremism, Life Experiences and the Internet", a 2019 online survey of UK adults. The slug in `src/_data/datasets.json` is `extremism`.
+
+- Lesson 1.1 uses the raw survey export. Every later lesson uses the clean teaching file.
+- The data files are not in the repository yet. Do not add data files to the repository unless Joshua says so: the repository is public, so pushing a file publishes it.
+- The violence items form the outcome (the extremism score and its yes/no version). Never use them as predictors.
+- The sample is self-selected, not random.
+- Real people answered this survey. Write about them respectfully and never try to identify anyone.
+
+## The course this follows
+
+Modules 1 and 2 follow the sequence and principles of Joshua's university quantitative methods course. The ideas and order are shared. The text is not.
+
+- Write every lesson from scratch. Do not copy or adapt text, quizzes, worked examples or slides from the university course materials, including documents in the Claude project named after weeks or SOS9022.
+- Material moves from this site into the university course, never the other way.
+
+## Writing rules
+
+- British English.
+- Plain words. One idea per sentence. Specific claims.
+- Once a concept has a name, use that name every time. Do not swap in synonyms.
+- Hedge only as far as the evidence requires.
+- No filler: no "It is worth noting", "Importantly", "Moreover", "In this context". No announcements such as "This section explains".
+- No inflated words: crucial, pivotal, robust, delve, landscape, leverage, underscore and the like.
+- No em-dash asides. Use commas or a new sentence.
+- No humour, no rhetorical questions, no punchline endings.
+- Never invent facts, figures, quotations or citations. Mark gaps as `[CHECK: …]`.
+- Address the reader as "you".
+
+## Licence
+
+Lesson text, quizzes and images: CC BY-NC 4.0. Code: MIT. Copyright Lewis & Klein Associates. The dataset keeps the licence of its original deposit.

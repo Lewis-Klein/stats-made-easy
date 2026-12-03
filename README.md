@@ -2,6 +2,8 @@
 
 Source for the Stats Made Easy website. Built with [Eleventy](https://www.11ty.dev/) and published to GitHub Pages by the workflow in `.github/workflows/deploy.yml`. Every push to `main` rebuilds the site.
 
+Lesson plan: `CURRICULUM.md`. Conventions for writing lessons: `CLAUDE.md`.
+
 ## Where things live
 
 | To change… | Edit |
@@ -27,7 +29,7 @@ Each lesson is one Markdown file. The front matter at the top holds the title, o
 - `dataset` is a `slug` from `src/_data/datasets.json`.
 - The quiz `answer` counts from 0 (first option = 0).
 
-`src/modules/comparing-groups/02-two-groups-the-t-test.md` is a complete example. Copy its patterns.
+`src/modules/comparing-groups/01-two-groups-the-t-test.md` is a complete example. Copy its patterns.
 
 ### Building blocks
 
@@ -68,7 +70,5 @@ The preview reloads when you save a file. Press Ctrl+C to stop it.
 ## Placeholders still to fill
 
 - Licence in `src/_data/site.json` (`[CONFIRM LICENCE]`)
-- Lewis & Klein URL in `src/_data/site.json` (`servicesUrl`)
-- Dataset links in `src/_data/datasets.json`
-- About page text and contact details
-- Module 5 title, description and lessons
+- Dataset link and files in `src/_data/datasets.json`
+- Module 6 title, description and lessons

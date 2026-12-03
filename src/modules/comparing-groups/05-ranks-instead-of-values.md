@@ -1,9 +1,9 @@
 ---
-title: "One-sample proportion tests"
-order: 7
+title: "Ranks instead of values"
+order: 5
 status: draft
-summary: ""
-dataset: ""
+summary: "The rank-based tests as one idea: keep the order, drop the distances."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

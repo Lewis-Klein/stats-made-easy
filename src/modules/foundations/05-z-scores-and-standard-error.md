@@ -1,9 +1,9 @@
 ---
-title: "Correlation"
-order: 9
+title: "Z-scores, the normal distribution and standard error"
+order: 5
 status: draft
-summary: ""
-dataset: ""
+summary: "Measuring distance in standard deviations, and how much a sample statistic would vary from sample to sample."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

@@ -1,9 +1,9 @@
 ---
-title: "Categorical predictors"
-order: 3
+title: "Effect sizes and power"
+order: 6
 status: draft
-summary: ""
-dataset: ""
+summary: "How big a difference is, and how large a sample you need to detect it."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

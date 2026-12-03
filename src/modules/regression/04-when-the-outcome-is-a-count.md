@@ -1,9 +1,9 @@
 ---
-title: "Plots that do not mislead"
-order: 7
+title: "When the outcome is a count"
+order: 4
 status: draft
-summary: ""
-dataset: ""
+summary: "Poisson and negative binomial regression for counts."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

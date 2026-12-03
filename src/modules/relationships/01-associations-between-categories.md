@@ -1,9 +1,9 @@
 ---
-title: "Comparing models"
-order: 8
+title: "Associations between categories"
+order: 1
 status: draft
-summary: ""
-dataset: ""
+summary: "Crosstabs, chi-square and Cramér's V: is there an association between two categorical variables, and how strong is it?"
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

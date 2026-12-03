@@ -1,9 +1,9 @@
 ---
-title: "Preparing & cleaning data"
-order: 3
+title: "Paired samples"
+order: 2
 status: draft
-summary: ""
-dataset: ""
+summary: "Comparing two measurements on the same people."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []
