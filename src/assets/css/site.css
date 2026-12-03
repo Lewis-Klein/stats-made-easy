@@ -176,10 +176,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 .lesson-main h2 { margin: 40px 0 12px; font-size: 26px; }
 .lesson-main ul { padding-left: 20px; font-size: 16px; line-height: 1.8; }
 .lesson-body > p, .tabpanel > p { font-size: 16px; }
-.tabpanel table { border-collapse: collapse; width: 100%; margin: 16px 0 20px; font-size: 15px; }
-.tabpanel th, .tabpanel td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.tabpanel th { font-weight: 600; border-bottom-width: 2px; }
-.tabpanel td:last-child, .tabpanel th:last-child { text-align: right; white-space: nowrap; }
 .tabpanel > p:first-child { font-size: 17px; margin-top: 0; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 32px; border-bottom: 1px solid var(--line); }
@@ -277,3 +273,84 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 .lessonlist .ls { font-size: 14px; color: var(--muted); }
 .lessonlist .draft { font-size: 12px; font-weight: 600; color: var(--rust); margin-left: 8px; }
 @media (max-width: 860px) { .lesson-side { order: 2; max-width: none; padding-top: 0; } .lesson-main { padding-bottom: 40px; } }
+
+/* ---------- Lesson tables and figures ----------
+   Colour code, held across lessons: amber = case/row, teal = variable/column,
+   coral = problem/missing, green = fixed. */
+:root { --amber: #B7791F; --amber-soft: #FCEFD6; --coral: #C0492F; --coral-soft: #FBE3DE; --green: #2F7D4F; --green-soft: #E1F2E7; }
+.tabpanel table:not(.grid) { width: 100%; border-collapse: separate; border-spacing: 0; margin: 20px 0 24px; font-size: 15px; border: 1px solid var(--teal-line); border-radius: 10px; overflow: hidden; background: var(--paper); font-variant-numeric: tabular-nums; }
+.tabpanel table:not(.grid) th { background: var(--night); color: #fff; font-weight: 600; text-align: left; padding: 12px 16px; }
+.tabpanel table:not(.grid) th code { background: var(--night-2); color: #fff; }
+.tabpanel table:not(.grid) td { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+.tabpanel table:not(.grid) tr:nth-child(even) td { background: var(--teal-wash); }
+.tabpanel table:not(.grid) td:last-child, .tabpanel table:not(.grid) th:last-child { text-align: right; white-space: nowrap; }
+.tabpanel table:not(.grid) tr.total td { font-weight: 600; background: var(--teal-soft); border-top: 2px solid var(--teal); }
+
+.fig { margin: 24px 0 28px; padding: 22px 22px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.fig .figcap { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.figscroll { overflow-x: auto; max-width: 100%; }
+.fig { min-width: 0; max-width: 100%; }
+.tabpanel { min-width: 0; }
+table.grid { border-collapse: separate; border-spacing: 5px; margin: 0 auto; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.grid th { font-weight: 500; font-size: 12.5px; color: var(--faint); padding: 4px 10px; text-align: center; white-space: nowrap; }
+.grid th.rowh { text-align: right; }
+.grid td { background: var(--bg); border: 1.5px solid var(--line-2); border-radius: 4px; padding: 9px 14px; text-align: center; white-space: nowrap; }
+.grid td.empty { background: transparent; border-style: dashed; color: var(--ghost); }
+.grid tr.case td { background: var(--amber-soft); border-color: var(--amber); }
+.grid td.var, .grid th.var { border-color: var(--teal); }
+.grid td.var { background: var(--teal-soft); }
+.grid th.var { color: var(--teal); font-weight: 600; }
+.grid td.val, .grid tr.case td.val { background: var(--night); border-color: var(--night); color: #fff; font-weight: 500; }
+.grid tr.drop td, .grid td.bad { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+.grid tr.drop td { font-family: var(--sans); font-size: 12.5px; white-space: normal; text-align: left; max-width: 180px; }
+.grid td.ok { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.ltag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1.5px solid currentColor; }
+.ltag.amber { color: var(--amber); background: var(--amber-soft); } .ltag.teal { color: var(--teal); background: var(--teal-soft); }
+.ltag.coral { color: var(--coral); background: var(--coral-soft); } .ltag.green { color: var(--green); background: var(--green-soft); }
+.ltag.night { color: var(--night); background: #fff; }
+
+.funnel { display: flex; flex-direction: column; gap: 10px; }
+.funnel .fstep { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 12px; align-items: center; }
+.funnel .fbar { height: 46px; border-radius: 8px; background: var(--teal); color: #fff; display: flex; align-items: center; padding: 0 14px; font-size: 14px; font-weight: 500; min-width: max-content; }
+.funnel .fn { font-family: var(--mono); font-size: 17px; font-weight: 500; text-align: right; }
+.funnel .fout { font-size: 13px; color: var(--coral); padding-left: 14px; margin: -4px 0 0; }
+
+.ecards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 24px; }
+@media (max-width: 640px) { .ecards { grid-template-columns: minmax(0, 1fr); } }
+.ecard { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; gap: 16px; align-items: flex-start; }
+.ecard .cell { flex: none; width: 96px; height: 44px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; border: 1.5px solid var(--line-2); background: var(--bg); }
+.ecard .cell.blank { border-style: dashed; color: var(--ghost); }
+.ecard .cell.code { border-color: var(--coral); background: var(--coral-soft); color: var(--coral); }
+.ecard h3 { margin: 0 0 4px; font-family: var(--sans); font-size: 16px; font-weight: 600; }
+.ecard p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 6px; }
+.compare > div { border-radius: 10px; padding: 16px 18px; background: var(--paper); border: 1.5px solid var(--line); }
+.compare .num { font-family: var(--serif); font-size: 44px; font-weight: 600; line-height: 1.1; }
+.compare .lab { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.compare .wrong { border-color: var(--coral); } .compare .wrong .num { color: var(--coral); }
+.compare .right { border-color: var(--green); } .compare .right .num { color: var(--green); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { font-family: var(--mono); font-size: 13px; padding: 5px 10px; border-radius: 6px; background: var(--coral-soft); border: 1px solid var(--coral); color: var(--ink); white-space: pre; }
+.chip b { font-family: var(--sans); font-weight: 500; color: var(--coral); margin-left: 6px; }
+.chips .arrow { font-size: 20px; color: var(--faint); padding: 0 6px; }
+.chip.ok { background: var(--green-soft); border-color: var(--green); }
+.chip.ok b { color: var(--green); }
+
+.codebook { display: grid; grid-template-columns: 150px minmax(0, 1fr); border: 1px solid var(--teal-line); border-radius: 10px; overflow: hidden; background: var(--paper); font-size: 14.5px; }
+.codebook > div { padding: 10px 14px; border-top: 1px solid var(--line); }
+.codebook > div:nth-child(-n+2) { border-top: 0; }
+.codebook .k { background: var(--teal-wash); font-weight: 600; color: var(--teal-ink); }
+.codebook code { font-family: var(--mono); font-size: 13px; }
+@media (max-width: 640px) {
+  .tabpanel table:not(.grid) { display: block; overflow-x: auto; font-size: 14px; }
+  .tabpanel table:not(.grid) th, .tabpanel table:not(.grid) td { padding: 10px 12px; }
+  .compare .num { font-size: 34px; }
+  .funnel .fbar { font-size: 12px; padding: 0 8px; min-width: 0; white-space: nowrap; overflow: visible; }
+  .funnel .fstep { grid-template-columns: minmax(0, 1fr) 56px; }
+  .funnel .fn { font-size: 14px; }
+  .codebook { grid-template-columns: 96px minmax(0, 1fr); }
+}
+.formula { overflow-x: auto; }
