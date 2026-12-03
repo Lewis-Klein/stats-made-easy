@@ -219,19 +219,6 @@ The people in this file answered questions about their politics and about hard e
 
 Every later lesson asks what kind of variable you have and what that allows. That question only makes sense once each column holds what you think it holds. From lesson 1.2 onward, the site uses the **clean teaching file**, which has been through the steps above and comes with its own codebook. You can download it from the [datasets page](/datasets/#extremism). Your own clean file may differ in places, because some steps are judgement calls. That is acceptable as long as your log explains each one.
 
-{% maths "Skip this if you just want to clean the file." %}
-A mean adds every value and divides by how many there are. When some values are a missing-value code, the mean becomes a weighted average of the real values and the code:
-
-{% formula %}
-mean with codes = ( *n*<sub>real</sub> × *x̄*<sub>real</sub> + *n*<sub>code</sub> × code ) ÷ ( *n*<sub>real</sub> + *n*<sub>code</sub> )
-{% endformula %}
-
-- *n*<sub>real</sub> is the number of real answers, and *x̄*<sub>real</sub> is their mean.
-- *n*<sub>code</sub> is the number of cells holding the code.
-- The code pulls the mean towards itself in proportion to its share of the cells.
-
-In the age example, 1,039 of 3,263 cells hold `-99`, close to a third. So the result sits about a third of the way from the real mean (50.5) towards −99, which lands near 3. The more often the code appears, and the further it lies from the real values, the larger the damage.
-{% endmaths %}
 {% endtab %}
 
 {% tab "jamovi" %}
