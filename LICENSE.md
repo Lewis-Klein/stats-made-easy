@@ -4,7 +4,7 @@ Stats Made Easy is dual-licensed.
 
 ## Text, quizzes and datasets
 
-Copyright © 2026 Joshua Skoczylis.
+Copyright © 2026 Lewis & Klein Associates. Written by Joshua Skoczylis.
 
 The lesson text, quizzes, images and datasets are licensed under the Creative Commons Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/legalcode
 
