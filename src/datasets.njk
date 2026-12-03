@@ -11,5 +11,16 @@ title: Datasets
 <li>{% if f.href %}<a href="{{ f.href }}">{{ f.label }}</a>{% else %}{{ f.label }} (coming soon){% endif %}. {{ f.note }}</li>
 {%- endfor %}
 </ul>
-<p>The full dataset is held on {{ d.source }}{% if d.url != "#" %}: <a href="{{ d.url }}">{{ d.name }}</a>{% else %} [link to add]{% endif %}. Cite it from there if you use it in your own work.</p>
+<p>The full dataset is held on {{ d.source }}{% if d.url != "#" %}: <a href="{{ d.url }}">{{ d.name }}</a>{% else %} [link to add]{% endif %}. The files on this page are teaching versions of it. The dataset keeps the licence of the original deposit.</p>
+
+<h3 id="{{ d.slug }}-cite">How to cite this dataset</h3>
+<p>If you use the dataset in an assignment, report or publication, cite the original deposit:</p>
+{%- set c = d.citation %}
+{%- if c and c.authors %}
+<blockquote class="citation">{{ c.authors }} ({{ c.year }}). <em>{{ c.title }}</em> (Version {{ c.version }}) [Data set]. {{ c.publisher }}. <a href="https://doi.org/{{ d.doi }}">https://doi.org/{{ d.doi }}</a></blockquote>
+<p>This is APA style. The {{ d.source }} page gives the citation in other formats, including BibTeX and RIS, under "Cite Dataset".</p>
+{%- else %}
+<p>Use the citation on the <a href="{{ d.url }}">{{ d.source }} page</a> (DOI: <a href="https://doi.org/{{ d.doi }}">{{ d.doi }}</a>). The "Cite Dataset" button there gives it in several formats, including BibTeX and RIS.</p>
+{%- endif %}
+<p>If you used one of the teaching files from this page rather than the full deposit, say so as well, for example: "Data were the cleaned teaching file from Stats Made Easy (Lewis &amp; Klein Associates, statsmadeasy.com), accessed [date]." This tells your reader which version of the data produced your numbers.</p>
 {%- endfor %}

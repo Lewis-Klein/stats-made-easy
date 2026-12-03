@@ -3,7 +3,15 @@
     "slug": "extremism",
     "name": "Extremism, Life Experiences and the Internet",
     "source": "Harvard Dataverse",
-    "url": "#",
+    "url": "https://doi.org/10.7910/DVN/ICTI8T",
+    "doi": "10.7910/DVN/ICTI8T",
+    "citation": {
+      "authors": "",
+      "year": "",
+      "title": "Extremism, Life Experiences and the Internet",
+      "publisher": "Harvard Dataverse",
+      "version": ""
+    },
     "description": "An online survey of UK adults, promoted on social media and collected in 2019. It asks about attitudes to political violence, political views, life experiences and internet use. Because people chose to take part, the sample is self-selected, not random. Every lesson on this site uses this dataset.",
     "files": [
       {
