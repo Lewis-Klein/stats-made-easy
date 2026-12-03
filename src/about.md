@@ -13,3 +13,9 @@ Every lesson starts with the concept in plain language, with the maths kept opti
 <h2 id="contact">Contact</h2>
 
 Email [admin@lewisandklein.org](mailto:admin@lewisandklein.org). To report an error on a page, use the "Report an error" link in the footer.
+
+<h2 id="licence">Licence</h2>
+
+You can use, copy and adapt the lesson text and quizzes free of charge for any non-commercial purpose, including teaching, as long as you credit Joshua Skoczylis and link to this site. This is the [Creative Commons Attribution-NonCommercial 4.0 licence](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). The code in the lessons is under the MIT licence, so you can use it in any project, including at work.
+
+Commercial reuse of the lesson text or quizzes, such as in a paid course or training product, needs a licence from Lewis & Klein. Email [admin@lewisandklein.org](mailto:admin@lewisandklein.org).
