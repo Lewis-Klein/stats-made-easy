@@ -26,7 +26,7 @@ If a lesson needs a decision `CURRICULUM.md` marks `[DECIDE]`, ask before writin
 
 ## Lesson structure
 
-Each lesson file has front matter (title, order, summary, dataset, keywords, practice task, quiz) and three tabs. `src/modules/comparing-groups/01-two-groups-the-t-test.md` shows the building blocks in use.
+Each lesson file has front matter (title, order, summary, dataset, keywords, practice task, quiz) and three tabs. `src/modules/foundations/01-what-is-data.md` is the model lesson: match its look, figures and interactive pieces. `src/modules/comparing-groups/01-two-groups-the-t-test.md` shows the remaining building blocks (maths box, formula, code).
 
 ### Concept tab
 - Open with the question the method answers, in plain words, before any terms.
@@ -37,7 +37,19 @@ Each lesson file has front matter (title, order, summary, dataset, keywords, pra
 - Say where the method sits on the decision map: which kind of variable it is for.
 - Add a "When the variable is a count" box where counts behave differently.
 - Any lesson that runs a test states what the p-value cannot say about a self-selected sample.
-- Video placeholders: `{% video "Title", "", "[YouTube video]" %}`. Joshua adds the IDs.
+- Video placeholders: `{% video "Title", "", "[YouTube video]" %}`. Joshua adds the IDs. Put a video under the section it explains, not at the top of the page. One video per idea; do not add placeholders to fill space.
+
+### Visual style (every tab)
+
+Every lesson should look like lesson 1.1. Use the shared classes in `src/assets/css/site.css` and the widgets in `src/assets/js/widgets.js`. Do not write new inline styles or one-off CSS for a single lesson; if a lesson needs something new, add it to the shared files as a reusable class or widget, and document it in `README.md`.
+
+- **Colour code**, the same in every grid, tag and figure: amber = case or row, teal = variable or column, coral = problem or missing, green = fixed or correct. Never use these colours for anything else.
+- **Figures** sit in `<div class="fig">`, with a `figcap` caption under them. The caption says where the numbers come from. Invented values are always labelled as invented.
+- **Data extracts** use `table.grid` (cell-by-cell boxes, monospace). Summary tables of counts or results use ordinary Markdown tables, which get the dark header and banded rows automatically. Put a total row in bold.
+- **Interactive figures** use `<div class="fig ix" data-ix="…">` with an `ix-head`. Use these titles so readers learn what to expect: "Try it" (explore freely), "Your turn" (an exercise with right answers), "Step through" (a stepper), "Guess first" (commit before the reveal).
+- **Rhythm**: aim for one figure or interactive piece per main section. Text explains; the figure lets the reader do or see it. Do not stack two figures without text between them.
+- **Numbers in figures** come from code run on the data, like every other number in the lesson.
+- **Check the page** at desktop width and at 390 px before opening a pull request: no horizontal scrolling of the page, every widget clickable, nothing unstyled.
 
 ### Jamovi tab
 - The menu path and every option to set, as `{% steps %}`.
