@@ -67,7 +67,6 @@ The preview reloads when you save a file. Press Ctrl+C to stop it.
 
 ## Placeholders still to fill
 
-- Licence in `src/_data/site.json` (`[CONFIRM LICENCE]`)
 - Lewis & Klein URL in `src/_data/site.json` (`servicesUrl`)
 - Dataset links in `src/_data/datasets.json`
 - About page text and contact details
