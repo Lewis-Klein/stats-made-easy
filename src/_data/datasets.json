@@ -10,11 +10,14 @@
       "url": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     "citation": {
-      "authors": "",
-      "year": "",
-      "title": "Extremism, Life Experiences and the Internet",
+      "authors": "Skoczylis, J.",
+      "year": "2021",
+      "title": "Extremism, life experiences and the internet",
       "publisher": "Harvard Dataverse",
-      "version": ""
+      "version": "8",
+      "authorsFull": "Skoczylis, Joshua",
+      "titleDataverse": "Extremism, Life Experiences and the Internet",
+      "unf": "UNF:6:z+7qI79swiQ4X1A6NSk1Jg== [fileUNF]"
     },
     "description": "An online survey of UK adults, promoted on social media and collected in 2019. It asks about attitudes to political violence, political views, life experiences and internet use. Because people chose to take part, the sample is self-selected, not random. Every lesson on this site uses this dataset.",
     "files": [

@@ -18,7 +18,9 @@ title: Datasets
 {%- set c = d.citation %}
 {%- if c and c.authors %}
 <blockquote class="citation">{{ c.authors }} ({{ c.year }}). <em>{{ c.title }}</em> (Version {{ c.version }}) [Data set]. {{ c.publisher }}. <a href="https://doi.org/{{ d.doi }}">https://doi.org/{{ d.doi }}</a></blockquote>
-<p>This is APA style. The {{ d.source }} page gives the citation in other formats, including BibTeX and RIS, under "Cite Dataset".</p>
+<p>This is APA style (7th edition). {{ d.source }} gives the same dataset in its own format:</p>
+<blockquote class="citation">{{ c.authorsFull }}, {{ c.year }}, "{{ c.titleDataverse }}", <a href="https://doi.org/{{ d.doi }}">https://doi.org/{{ d.doi }}</a>, {{ c.publisher }}, V{{ c.version }}, {{ c.unf }}</blockquote>
+<p>The "Cite Dataset" button on the <a href="{{ d.url }}">{{ d.source }} page</a> gives it in other formats, including BibTeX and RIS. If the version there is newer than V{{ c.version }}, cite the version you downloaded.</p>
 {%- else %}
 <p>Use the citation on the <a href="{{ d.url }}">{{ d.source }} page</a> (DOI: <a href="https://doi.org/{{ d.doi }}">{{ d.doi }}</a>). The "Cite Dataset" button there gives it in several formats, including BibTeX and RIS.</p>
 {%- endif %}
