@@ -176,6 +176,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 .lesson-main h2 { margin: 40px 0 12px; font-size: 26px; }
 .lesson-main ul { padding-left: 20px; font-size: 16px; line-height: 1.8; }
 .lesson-body > p, .tabpanel > p { font-size: 16px; }
+.tabpanel table { border-collapse: collapse; width: 100%; margin: 16px 0 20px; font-size: 15px; }
+.tabpanel th, .tabpanel td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tabpanel th { font-weight: 600; border-bottom-width: 2px; }
+.tabpanel td:last-child, .tabpanel th:last-child { text-align: right; white-space: nowrap; }
 .tabpanel > p:first-child { font-size: 17px; margin-top: 0; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 32px; border-bottom: 1px solid var(--line); }
