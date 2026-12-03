@@ -48,6 +48,22 @@ Each lesson is one Markdown file. The front matter at the top holds the title, o
 
 Put each building block on its own line. A Julia tab appears automatically as "planned" if a lesson has none.
 
+### Interactive building blocks
+
+Written as HTML inside the lesson file (no blank lines inside a block). `src/assets/js/widgets.js` adds the behaviour; `src/modules/foundations/01-what-is-data.md` uses all of them.
+
+```
+<div class="fig ix" data-ix="highlight">     click a cell in a table.grid: shows its case, variable and value
+<div class="fig ix" data-ix="classify" data-options="A|B|C">   sort items; each item: data-answer, data-why
+<div class="fig ix" data-ix="stepper">       reveal [data-step="n"], remove [data-until="n"]; captions in [data-caption="n"]
+<div class="fig ix" data-ix="picker">        buttons [data-pick="x"] show the matching [data-panel="x"]
+<div class="fig ix" data-ix="guess">         input + [data-go] button, then [data-reveal] with [data-mine]
+<div class="fig ix" data-ix="merge" data-states='{"":n,"trim":n}'>   free-text chips [data-raw][data-n]; buttons [data-op="trim|lower"]
+<div class="fig ix" data-ix="spot">          find cells marked [data-problem="n"][data-why]; [data-trap] cells look wrong but are not
+```
+
+Colour code for grids, held across lessons: amber = case/row, teal = variable/column, coral = problem or missing, green = fixed.
+
 ### Adding a new lesson
 
 ```

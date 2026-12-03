@@ -27,6 +27,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // Changes on every build, so browsers fetch the new CSS and JS instead of a cached copy.
+  eleventyConfig.addGlobalData("build", () => Date.now().toString(36));
   eleventyConfig.addPassthroughCopy({ "src/data-files": "data-files" });
 
   // ---------- Collections ----------

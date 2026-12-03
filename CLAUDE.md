@@ -31,7 +31,8 @@ Each lesson file has front matter (title, order, summary, dataset, keywords, pra
 ### Concept tab
 - Open with the question the method answers, in plain words, before any terms.
 - One `{% keyidea %}` box with the single idea to remember.
-- Put formulas and derivations in `{% maths %}`. The lesson must make sense with the maths box closed. Inside it, explain what each part of a formula does.
+- Put formulas and derivations in `{% maths %}`, placed directly under the section the formula belongs to, never collected at the end. Use one only where the lesson has a formula to explain; a lesson with no formula has no maths box. The lesson must make sense with every maths box closed. Inside it, explain what each part of a formula does.
+- Make the page interactive wherever a reader can do something instead of reading about it: click a cell, sort items, step through a figure, guess before seeing an answer. Use the widgets in `src/assets/js/widgets.js` (see `README.md`, "Interactive building blocks"). Every widget must still read sensibly without JavaScript.
 - A worked `{% example %}` on the extremism data.
 - Say where the method sits on the decision map: which kind of variable it is for.
 - Add a "When the variable is a count" box where counts behave differently.
