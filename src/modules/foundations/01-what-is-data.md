@@ -12,11 +12,6 @@ quiz: []
 {% tab "concept" %}
 Before you calculate anything, you need to know two things about your file. What does each row and each column record? And is every row a real answer from someone who belongs in the study? A file downloaded straight from a survey tool fails the second test. This lesson shows you how to read the file and how to decide what to keep.
 
-{% videos %}
-{% video "Rows, columns and cells: reading a dataset", "", "[YouTube video]" %}
-{% video "From raw export to clean file", "", "[YouTube video]" %}
-{% endvideos %}
-
 {% keyidea %}
 Cleaning decides which rows count as data and what each empty cell means. Make each decision before you calculate anything, and write every decision down.
 {% endkeyidea %}
@@ -32,6 +27,12 @@ A self-selected sample is fine for learning methods. It does not describe the UK
 ## Cases, variables and values
 
 A dataset is a grid called a **data matrix**. Each row is a **case**. Each column is a **variable**. Each cell holds one **value**: the answer one case gave to one variable.
+
+{% videos %}
+{% video "What are rows and columns in data?", "f5rsS9b-dTw", "Short explainer" %}
+{% endvideos %}
+
+Some sources, including this video, call a case an **observation**. The two words mean the same thing.
 
 <div class="fig ix" data-ix="highlight">
 <div class="ix-head"><span class="ix-title">Try it</span><span class="ix-hint">Click any cell.</span></div>
