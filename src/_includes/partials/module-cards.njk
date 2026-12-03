@@ -1,0 +1,36 @@
+<div class="modlist">
+{%- for m in modules %}
+{%- set ls = collections.lessons | inModule(m.slug) %}
+{%- set n = loop.index %}
+<article class="modcard{% if not ls.length %} planned{% endif %}" data-level="{{ m.level }}">
+<div class="inner">
+<div class="modnum"><div class="eyebrow">Module</div><div class="n">{{ n }}</div></div>
+<div class="modbody">
+<div class="modmeta"><span class="level level-{{ m.level }}">{{ m.level }}</span><span>{{ ls.length }} lesson{{ "" if ls.length == 1 else "s" }}</span></div>
+<h3>{% if ls.length %}<a href="/modules/{{ m.slug }}/">{{ m.title }}</a>{% else %}{{ m.title }}{% endif %}</h3>
+<p class="sub">{{ m.sub }}</p>
+{%- if ls.length %}
+<ol class="lessons">
+{%- for l in ls %}
+<li><span class="ln">{{ n }}.{{ l.data.order }}</span><a href="{{ l.url }}"{% if l.data.status == "draft" %} class="draft"{% endif %}>{{ l.data.short or l.data.title }}</a></li>
+{%- endfor %}
+</ol>
+{%- endif %}
+</div>
+<div class="modside">
+<div class="label">Covered in</div>
+<div class="pills">
+<span class="pill {{ 'pill-on' if m.software.jamovi else 'pill-off' }}">Jamovi</span>
+<span class="pill {{ 'pill-on' if m.software.python else 'pill-off' }}">Python</span>
+<span class="pill {{ 'pill-on' if m.software.julia else 'pill-off' }}">Julia</span>
+</div>
+{%- if ls.length %}
+<a class="btn" href="/modules/{{ m.slug }}/">Open module</a>
+{%- else %}
+<span class="soon">In development</span>
+{%- endif %}
+</div>
+</div>
+</article>
+{%- endfor %}
+</div>

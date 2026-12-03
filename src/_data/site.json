@@ -1,0 +1,10 @@
+{
+  "title": "Stats Made Easy",
+  "description": "Statistics lessons that start with the idea in plain language, then show how to do it in Jamovi or Python.",
+  "author": "Joshua Skoczylis",
+  "licence": "[CONFIRM LICENCE]",
+  "repo": "https://github.com/Lewis-Klein/stats-made-easy",
+  "branch": "main",
+  "servicesName": "Lewis & Klein Associates",
+  "servicesUrl": "#"
+}

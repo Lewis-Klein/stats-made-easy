@@ -1,0 +1,16 @@
+{
+  "name": "stats-made-easy",
+  "version": "1.0.0",
+  "description": "Stats Made Easy: statistics lessons with Jamovi and Python",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "markdown-it": "^15.0.3"
+  },
+  "type": "module"
+}

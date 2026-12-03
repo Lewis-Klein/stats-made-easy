@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "foundations",
+    "level": "Beginner",
+    "title": "Foundations",
+    "sub": "What data is, how to describe it and the logic of testing an idea against it.",
+    "software": { "jamovi": true, "python": true, "julia": false }
+  },
+  {
+    "slug": "comparing-groups",
+    "level": "Beginner",
+    "title": "Comparing groups & relationships",
+    "sub": "The everyday tests: differences between groups and associations between variables.",
+    "software": { "jamovi": true, "python": true, "julia": false }
+  },
+  {
+    "slug": "regression",
+    "level": "Intermediate",
+    "title": "Regression modelling",
+    "sub": "Predicting and explaining outcomes with one or more variables.",
+    "software": { "jamovi": true, "python": false, "julia": false }
+  },
+  {
+    "slug": "measurement",
+    "level": "Intermediate",
+    "title": "Measurement & data reduction",
+    "sub": "Building scales and finding structure in many variables.",
+    "software": { "jamovi": true, "python": false, "julia": false }
+  },
+  {
+    "slug": "advanced",
+    "level": "Advanced",
+    "title": "[ADVANCED MODULE]",
+    "sub": "[e.g. multilevel models, count models, longitudinal data]",
+    "software": { "jamovi": false, "python": false, "julia": false }
+  }
+]

@@ -1,0 +1,16 @@
+<div class="cols5">
+{%- for t in tools %}
+<div class="toolcard{% if not t.live %} planned{% endif %}">
+<div class="top"><div class="name">{{ t.name }}</div><span class="count">{{ t.sections.length }} lessons</span></div>
+<p>{{ t.sub }}</p>
+<ol>
+{%- for s in t.sections %}<li>{{ s }}</li>{% endfor %}
+</ol>
+{%- if t.live %}
+<a class="go" href="/guides/{{ t.slug }}/">Start the {{ t.name }} guide →</a>
+{%- else %}
+<span class="soon">Planned</span>
+{%- endif %}
+</div>
+{%- endfor %}
+</div>

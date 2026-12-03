@@ -1,0 +1,85 @@
+---
+layout: layouts/base.njk
+title: Home
+---
+<section class="hero">
+<div class="wrap">
+<div class="hero-copy">
+<p class="kicker">Free · Open · Maths optional</p>
+<h1>Learn the idea first. Then run it in the software you use.</h1>
+<p class="lede">Modules from beginner to advanced. Every lesson starts with the concept in plain language, then shows exactly how to do it in Jamovi or Python.</p>
+<div class="ctas">
+<a class="btn" href="/modules/{{ modules[0].slug }}/">Start Module 1</a>
+<a class="btn btn-ghost" href="#tools">Set up your software</a>
+</div>
+</div>
+<div class="howcard">
+<p>How every lesson works</p>
+<ol class="howsteps">
+<li><span class="num">1</span><div><b>Concept</b><small>Videos, plain-language explanation, optional maths</small></div></li>
+<li><span class="num">2</span><div><b>Jamovi</b><small>Menus, screenshots, output annotated</small></div></li>
+<li><span class="num">3</span><div><b>Python</b><small>Runnable code, same dataset, same answer</small></div></li>
+<li><span class="num">✓</span><div><b>Check your understanding</b><small>Quick questions with explained answers</small></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="modules">
+<div class="wrap" style="padding-top:88px;padding-bottom:56px">
+<div class="section-head">
+<div>
+<h2>Modules</h2>
+<p>Work through in order, or jump in at your level. About ten lessons each.</p>
+</div>
+<div class="filters" role="group" aria-label="Filter by level">
+{%- for f in ["All", "Beginner", "Intermediate", "Advanced"] %}
+<button type="button" data-filter="{{ f }}" aria-pressed="{{ 'true' if f == 'All' else 'false' }}">{{ f }}</button>
+{%- endfor %}
+</div>
+</div>
+{% include "partials/module-cards.njk" %}
+</div>
+</section>
+
+<section id="tools" class="band">
+<div class="wrap">
+<h2>Software guides</h2>
+<p class="intro">The practical bits the modules assume: installing, finding your way around, getting data in and out. Do the guide for your tool before Module 1.</p>
+{% include "partials/tool-cards.njk" %}
+</div>
+</section>
+
+<section>
+<div class="wrap twocol">
+<div>
+<h2>Practice datasets</h2>
+<p class="muted" style="margin:0 0 20px;font-size:15px">Used throughout, so the Jamovi and Python versions of each lesson produce the same numbers.</p>
+<ul class="plainlist">
+{%- for d in datasets %}
+<li><a href="{{ d.url }}">{{ d.name }}</a> <span class="src">— {{ d.source }}</span></li>
+{%- endfor %}
+</ul>
+</div>
+<div>
+<h2>Further reading</h2>
+<ul class="plainlist">
+{%- for r in reading %}
+<li>{{ r.author }} — <i>{{ r.title }}</i> <span class="tag tag-{{ r.level }}">{{ r.level }}</span></li>
+{%- endfor %}
+</ul>
+</div>
+</div>
+</section>
+
+<section id="work">
+<div class="wrap">
+<div class="services">
+<div>
+<div class="t">Need help with your own data?</div>
+<p>Data analysis, research support and analyst training for organisations are available through <b style="color:var(--ink)">{{ site.servicesName }}</b>.</p>
+</div>
+<a class="btn-outline btn-teal-outline" href="{{ site.servicesUrl }}">Visit Lewis &amp; Klein →</a>
+</div>
+</div>
+</section>

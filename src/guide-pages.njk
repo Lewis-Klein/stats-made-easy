@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: liveTools
+  size: 1
+  alias: t
+permalink: "/guides/{{ t.slug }}/"
+eleventyComputed:
+  title: "{{ t.name }} guide"
+  summary: "{{ t.sub }}"
+---
+<main class="wrap"><div class="page">
+<div class="crumbs"><a href="/guides/">Software guides</a> / {{ t.name }}</div>
+<h1>{{ t.name }} guide</h1>
+<p class="muted" style="font-size:18px">{{ t.sub }}</p>
+{%- for s in t.sections %}
+<h2 id="s{{ loop.index }}">{{ loop.index }}. {{ s }}</h2>
+{% placeholder "[Write this section: steps, screenshots or code]" %}
+{%- endfor %}
+</div></main>

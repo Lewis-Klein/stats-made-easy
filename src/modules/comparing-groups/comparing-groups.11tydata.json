@@ -1,0 +1,5 @@
+{
+  "module": "comparing-groups",
+  "layout": "layouts/lesson.njk",
+  "permalink": "/modules/{{ module }}/{{ page.fileSlug | replace(r/^\\d+-/, '') }}/"
+}

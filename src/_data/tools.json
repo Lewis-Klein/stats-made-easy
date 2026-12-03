@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "jamovi",
+    "name": "Jamovi",
+    "sub": "Free, point-and-click. The easiest place to start.",
+    "live": true,
+    "sections": ["Installing Jamovi", "Finding your way around", "Adding modules", "Datasets & variables", "Importing, exporting & saving", "Transforming, computing & filtering"]
+  },
+  {
+    "slug": "python",
+    "name": "Python",
+    "sub": "Code you can rerun, share and build on.",
+    "live": true,
+    "sections": ["Installing Python (or using Colab)", "Notebooks & running code", "Python basics for analysis", "pandas: loading & viewing data", "Cleaning & recoding variables", "Plotting with seaborn"]
+  },
+  {
+    "slug": "excel",
+    "name": "Excel",
+    "sub": "Getting data clean and ready before analysis.",
+    "live": true,
+    "sections": ["Get your data ready", "Data tables", "Pivot tables"]
+  },
+  {
+    "slug": "julia",
+    "name": "Julia",
+    "sub": "Fast and expressive. Arriving later.",
+    "live": false,
+    "sections": ["Installing Julia", "The REPL & Pluto notebooks", "DataFrames.jl basics"]
+  },
+  {
+    "slug": "sql",
+    "name": "SQL",
+    "sub": "Pulling and shaping data from databases.",
+    "live": false,
+    "sections": ["What a database is", "SELECT, WHERE, ORDER BY", "Joins", "Aggregating with GROUP BY", "From SQL to Jamovi or Python"]
+  }
+]

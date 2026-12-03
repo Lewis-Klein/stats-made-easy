@@ -1,0 +1,10 @@
+---
+layout: layouts/page.njk
+title: Reading
+---
+<p>Each lesson points to the relevant chapters. These are the books the site draws on most.</p>
+<ul class="plainlist" style="margin-top:24px">
+{%- for r in reading %}
+<li>{{ r.author }} — <i>{{ r.title }}</i> <span class="tag tag-{{ r.level }}">{{ r.level }}</span></li>
+{%- endfor %}
+</ul>

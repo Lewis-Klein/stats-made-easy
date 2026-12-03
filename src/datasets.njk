@@ -1,0 +1,10 @@
+---
+layout: layouts/page.njk
+title: Datasets
+---
+<p>The lessons use the same few datasets throughout, so the Jamovi and Python versions of each lesson produce the same numbers.</p>
+{%- for d in datasets %}
+<h2 id="{{ d.slug }}">{{ d.name }}</h2>
+<p>Source: {{ d.source }}. <a href="{{ d.url }}">Get the dataset</a>.</p>
+<p>[What the dataset is, how it was collected, and which lessons use it.]</p>
+{%- endfor %}

@@ -1,0 +1,62 @@
+---
+layout: layouts/base.njk
+wide: true
+---
+{%- set mod = modules | bySlug(module) -%}
+{%- set modNum = modules | moduleNumber(module) -%}
+{%- set modLessons = collections.lessons | inModule(module) -%}
+{%- set nb = modLessons | neighbours(page.url) -%}
+{%- set ds = datasets | bySlug(dataset) if dataset else null -%}
+<div class="wrap-wide lesson-grid">
+
+<aside class="lesson-side">
+<div class="eyebrow">Module {{ modNum }} · {{ mod.level }}</div>
+<div class="modtitle"><a href="/modules/{{ mod.slug }}/">{{ mod.title }}</a></div>
+<nav aria-label="Module contents">
+{%- for l in modLessons %}
+<a href="{{ l.url }}"{% if l.url == page.url %} aria-current="page"{% endif %}>{{ modNum }}.{{ l.data.order }} {{ l.data.short or l.data.title }}</a>
+{%- endfor %}
+</nav>
+{%- if ds %}
+<div class="sidebox"><div class="label">Dataset for this page</div><a href="/datasets/#{{ ds.slug }}">{{ ds.name }}</a></div>
+{%- endif %}
+<div class="sidenote">Need help with your own analysis? <a href="/#work"><b>Services →</b></a></div>
+</aside>
+
+<main class="lesson-main">
+<div class="crumbs"><a href="/modules/">Modules</a> / <a href="/modules/{{ mod.slug }}/">Module {{ modNum }}</a> / Lesson {{ modNum }}.{{ order }}</div>
+<h1>{{ title }}</h1>
+{%- if summary %}<p class="standfirst">{{ summary }}</p>{% endif %}
+{%- if status == "draft" %}<div class="draftnote">This lesson is still being written.</div>{% endif %}
+
+<div class="tabs" role="tablist" aria-label="Learning step"></div>
+<div class="lesson-body">
+{{ content | safe }}
+</div>
+
+{%- if quiz and quiz.length %}
+<section class="quiz" data-quiz>
+<div class="quizhead"><h2>Check your understanding</h2><span data-score>{{ quiz.length }} questions</span></div>
+<p>Pick an answer to see why it is right or wrong.</p>
+{%- for q in quiz %}
+<fieldset class="q" data-correct="{{ q.answer }}">
+<legend>{{ loop.index }}. {{ q.q }}</legend>
+<div class="opts">
+{%- for o in q.options %}
+<button type="button" class="opt" data-i="{{ loop.index0 }}" data-why="{{ o.why }}" aria-pressed="false"><span class="badge">{{ loop.index0 | letter }}</span><span class="otext">{{ o.text }}</span></button>
+{%- endfor %}
+</div>
+<div class="fb" hidden aria-live="polite"></div>
+</fieldset>
+{%- endfor %}
+<div class="quizfoot"><span>{% if practice %}Practice task: {{ practice }}{% endif %}</span><button type="button" class="btn-outline" data-reset>Try again</button></div>
+</section>
+{%- endif %}
+
+<nav class="pager" aria-label="Pagination">
+{%- if nb.prev %}<a href="{{ nb.prev.url }}"><div class="dir">Previous</div><div class="t">{{ modNum }}.{{ nb.prev.data.order }} {{ nb.prev.data.short or nb.prev.data.title }}</div></a>{% endif %}
+{%- if nb.next %}<a class="next" href="{{ nb.next.url }}"><div class="dir">Next</div><div class="t">{{ modNum }}.{{ nb.next.data.order }} {{ nb.next.data.short or nb.next.data.title }}</div></a>
+{%- else %}<a class="next" href="/modules/"><div class="dir">End of module</div><div class="t">Back to all modules</div></a>{% endif %}
+</nav>
+</main>
+</div>

@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+title: Modules
+eleventyExcludeFromCollections: true
+---
+<main class="wrap" style="padding-top:56px;padding-bottom:56px">
+<div class="section-head">
+<div>
+<h2 style="font-size:46px">Modules</h2>
+<p>Work through in order, or jump in at your level.</p>
+</div>
+<div class="filters" role="group" aria-label="Filter by level">
+{%- for f in ["All", "Beginner", "Intermediate", "Advanced"] %}
+<button type="button" data-filter="{{ f }}" aria-pressed="{{ 'true' if f == 'All' else 'false' }}">{{ f }}</button>
+{%- endfor %}
+</div>
+</div>
+{% include "partials/module-cards.njk" %}
+</main>
