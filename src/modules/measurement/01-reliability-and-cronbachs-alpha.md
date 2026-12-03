@@ -1,9 +1,9 @@
 ---
-title: "Variables & levels of measurement"
-order: 2
+title: "Reliability and Cronbach's alpha"
+order: 1
 status: draft
-summary: ""
-dataset: ""
+summary: "Do several items measure the same thing consistently?"
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

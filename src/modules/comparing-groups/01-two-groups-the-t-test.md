@@ -1,10 +1,10 @@
 ---
 title: "Two groups: the t-test"
 short: "Two groups: the t-test"
-order: 2
-status: live
+order: 1
+status: draft
 summary: "Is the difference between two group averages bigger than chance would produce?"
-dataset: csew
+dataset: extremism
 keywords: [t-test, welch, mann-whitney, cohen's d, independent samples]
 practice: "[run this test on the course dataset and interpret d]"
 quiz:

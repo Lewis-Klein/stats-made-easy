@@ -1,9 +1,9 @@
 ---
-title: "Hypothesis testing & p-values"
-order: 10
+title: "Interactions"
+order: 2
 status: draft
-summary: ""
-dataset: ""
+summary: "When the effect of one predictor depends on another."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

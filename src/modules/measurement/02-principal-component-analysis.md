@@ -1,9 +1,9 @@
 ---
-title: "Interactions"
-order: 5
+title: "Principal component analysis"
+order: 2
 status: draft
-summary: ""
-dataset: ""
+summary: "Reducing many variables to a few summaries."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

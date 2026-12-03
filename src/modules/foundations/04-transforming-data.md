@@ -1,9 +1,9 @@
 ---
-title: "Averages: mean, median, mode"
+title: "Transforming data"
 order: 4
 status: draft
-summary: ""
-dataset: ""
+summary: "Recoding, collapsing categories, building a scale from several items and turning counts into rates."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

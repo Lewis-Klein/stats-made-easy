@@ -1,9 +1,9 @@
 ---
-title: "Samples & populations"
-order: 8
+title: "Levels of measurement"
+order: 2
 status: draft
-summary: ""
-dataset: ""
+summary: "Nominal, ordinal, interval and ratio, and why the level of a variable decides what you can do with it."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

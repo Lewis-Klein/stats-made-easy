@@ -1,9 +1,9 @@
 ---
-title: "What is data?"
+title: "What is data? Datasets, variables and cleaning"
 order: 1
 status: draft
-summary: ""
-dataset: ""
+summary: "Cases, variables and the data matrix, and how to turn a raw survey export into a dataset you can analyse."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

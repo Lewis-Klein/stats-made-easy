@@ -1,9 +1,9 @@
 ---
-title: "Principal component analysis"
-order: 3
+title: "Sampling logic and hypothesis testing"
+order: 6
 status: draft
-summary: ""
-dataset: ""
+summary: "Confidence intervals, test statistics and p-values, what they can tell you, and why significance is not size."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

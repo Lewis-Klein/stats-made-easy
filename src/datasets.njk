@@ -2,9 +2,14 @@
 layout: layouts/page.njk
 title: Datasets
 ---
-<p>The lessons use the same few datasets throughout, so the Jamovi and Python versions of each lesson produce the same numbers.</p>
+<p>Every lesson uses the same dataset, so you get to know its variables, and the Jamovi and Python versions of each lesson produce the same numbers.</p>
 {%- for d in datasets %}
 <h2 id="{{ d.slug }}">{{ d.name }}</h2>
-<p>Source: {{ d.source }}. <a href="{{ d.url }}">Get the dataset</a>.</p>
-<p>[What the dataset is, how it was collected, and which lessons use it.]</p>
+<p>{{ d.description }}</p>
+<ul>
+{%- for f in d.files %}
+<li>{% if f.href %}<a href="{{ f.href }}">{{ f.label }}</a>{% else %}{{ f.label }} (coming soon){% endif %}. {{ f.note }}</li>
+{%- endfor %}
+</ul>
+<p>The full dataset is held on {{ d.source }}{% if d.url != "#" %}: <a href="{{ d.url }}">{{ d.name }}</a>{% else %} [link to add]{% endif %}. Cite it from there if you use it in your own work.</p>
 {%- endfor %}

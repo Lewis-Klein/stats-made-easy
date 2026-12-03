@@ -1,9 +1,9 @@
 ---
-title: "Reliability & Cronbach’s alpha"
-order: 2
+title: "Two factors: factorial ANOVA"
+order: 4
 status: draft
-summary: ""
-dataset: ""
+summary: "Two grouping variables at once, and whether their effects combine."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []
