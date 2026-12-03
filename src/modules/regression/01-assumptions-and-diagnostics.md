@@ -1,9 +1,9 @@
 ---
-title: "Two factors: factorial ANOVA"
-order: 5
+title: "Assumptions and diagnostics"
+order: 1
 status: draft
-summary: ""
-dataset: ""
+summary: "Checking whether a regression model is fit to interpret."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

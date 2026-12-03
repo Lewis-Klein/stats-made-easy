@@ -1,9 +1,9 @@
 ---
-title: "Three or more: one-way ANOVA"
-order: 4
+title: "Three or more groups: one-way ANOVA"
+order: 3
 status: draft
-summary: ""
-dataset: ""
+summary: "Does any group differ, and which ones?"
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

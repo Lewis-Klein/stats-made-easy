@@ -1,9 +1,9 @@
 ---
-title: "Assumptions & diagnostics"
-order: 4
+title: "Categorical predictors and a second predictor"
+order: 3
 status: draft
-summary: ""
-dataset: ""
+summary: "Dummy variables, group comparisons as regression, and what holding another variable constant means."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

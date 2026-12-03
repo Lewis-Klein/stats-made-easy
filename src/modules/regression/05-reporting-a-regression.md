@@ -1,9 +1,9 @@
 ---
-title: "Spread & shape"
+title: "Reporting a regression"
 order: 5
 status: draft
-summary: ""
-dataset: ""
+summary: "Writing up a model so a reader can check it."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

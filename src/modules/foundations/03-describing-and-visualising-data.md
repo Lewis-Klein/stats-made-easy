@@ -1,9 +1,9 @@
 ---
-title: "Logistic regression"
-order: 6
+title: "Describing and visualising data"
+order: 3
 status: draft
-summary: ""
-dataset: ""
+summary: "What is a typical value, how spread out are the values, and which graph shows each summary."
+dataset: extremism
 keywords: []
 practice: ""
 quiz: []

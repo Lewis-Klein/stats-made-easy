@@ -3,35 +3,66 @@
     "slug": "foundations",
     "level": "Beginner",
     "title": "Foundations",
-    "sub": "What data is, how to describe it and the logic of testing an idea against it.",
-    "software": { "jamovi": true, "python": true, "julia": false }
+    "sub": "What data is, how to describe and transform it, and the logic of testing an idea against it.",
+    "software": {
+      "jamovi": true,
+      "python": true,
+      "julia": false
+    }
+  },
+  {
+    "slug": "relationships",
+    "level": "Beginner",
+    "title": "Relationships and models",
+    "sub": "Associations between categories, correlation and regression, and models for yes/no outcomes.",
+    "software": {
+      "jamovi": true,
+      "python": true,
+      "julia": false
+    }
   },
   {
     "slug": "comparing-groups",
-    "level": "Beginner",
-    "title": "Comparing groups & relationships",
-    "sub": "The everyday tests: differences between groups and associations between variables.",
-    "software": { "jamovi": true, "python": true, "julia": false }
+    "level": "Intermediate",
+    "title": "Comparing groups in depth",
+    "sub": "The named group-comparison tests, how they relate to regression, and how big a difference is.",
+    "software": {
+      "jamovi": true,
+      "python": true,
+      "julia": false
+    }
   },
   {
     "slug": "regression",
     "level": "Intermediate",
-    "title": "Regression modelling",
-    "sub": "Predicting and explaining outcomes with one or more variables.",
-    "software": { "jamovi": true, "python": false, "julia": false }
+    "title": "Regression in depth",
+    "sub": "Checking a model, interactions, comparing models and outcomes that are counts.",
+    "software": {
+      "jamovi": true,
+      "python": true,
+      "julia": false
+    }
   },
   {
     "slug": "measurement",
     "level": "Intermediate",
-    "title": "Measurement & data reduction",
+    "title": "Measurement and data reduction",
     "sub": "Building scales and finding structure in many variables.",
-    "software": { "jamovi": true, "python": false, "julia": false }
+    "software": {
+      "jamovi": true,
+      "python": true,
+      "julia": false
+    }
   },
   {
     "slug": "advanced",
     "level": "Advanced",
     "title": "[ADVANCED MODULE]",
-    "sub": "[e.g. multilevel models, count models, longitudinal data]",
-    "software": { "jamovi": false, "python": false, "julia": false }
+    "sub": "[e.g. multilevel models, longitudinal data]",
+    "software": {
+      "jamovi": false,
+      "python": false,
+      "julia": false
+    }
   }
 ]

@@ -53,11 +53,11 @@ title: Home
 <section>
 <div class="wrap twocol">
 <div>
-<h2>Practice datasets</h2>
-<p class="muted" style="margin:0 0 20px;font-size:15px">Used throughout, so the Jamovi and Python versions of each lesson produce the same numbers.</p>
+<h2>Practice dataset</h2>
+<p class="muted" style="margin:0 0 20px;font-size:15px">One dataset used throughout, so the Jamovi and Python versions of each lesson produce the same numbers.</p>
 <ul class="plainlist">
 {%- for d in datasets %}
-<li><a href="{{ d.url }}">{{ d.name }}</a> <span class="src">— {{ d.source }}</span></li>
+<li><a href="/datasets/#{{ d.slug }}">{{ d.name }}</a> <span class="src">— {{ d.source }}</span></li>
 {%- endfor %}
 </ul>
 </div>
