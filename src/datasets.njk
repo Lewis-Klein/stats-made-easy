@@ -11,10 +11,10 @@ title: Datasets
 <li>{% if f.href %}<a href="{{ f.href }}">{{ f.label }}</a>{% else %}{{ f.label }} (coming soon){% endif %}. {{ f.note }}</li>
 {%- endfor %}
 </ul>
-<p>The full dataset is held on {{ d.source }}{% if d.url != "#" %}: <a href="{{ d.url }}">{{ d.name }}</a>{% else %} [link to add]{% endif %}. The files on this page are teaching versions of it. The dataset keeps the licence of the original deposit.</p>
+<p>The full dataset is held on {{ d.source }}{% if d.url != "#" %}: <a href="{{ d.url }}">{{ d.name }}</a>{% else %} [link to add]{% endif %}. The files on this page are teaching versions of it. {% if d.licence %}The dataset is released under <a href="{{ d.licence.url }}">{{ d.licence.name }}</a>, so you may use, change and share it without asking permission.{% else %}The dataset keeps the licence of the original deposit.{% endif %}</p>
 
 <h3 id="{{ d.slug }}-cite">How to cite this dataset</h3>
-<p>If you use the dataset in an assignment, report or publication, cite the original deposit:</p>
+<p>{% if d.licence and d.licence.name == "CC0 1.0" %}CC0 does not legally require you to cite the dataset, but academic practice does. {% endif %}If you use the dataset in an assignment, report or publication, cite the original deposit:</p>
 {%- set c = d.citation %}
 {%- if c and c.authors %}
 <blockquote class="citation">{{ c.authors }} ({{ c.year }}). <em>{{ c.title }}</em> (Version {{ c.version }}) [Data set]. {{ c.publisher }}. <a href="https://doi.org/{{ d.doi }}">https://doi.org/{{ d.doi }}</a></blockquote>
