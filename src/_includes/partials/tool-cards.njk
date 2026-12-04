@@ -6,6 +6,9 @@
 <ol>
 {%- for s in t.sections %}<li>{{ s }}</li>{% endfor %}
 </ol>
+{%- if t.learn %}
+<p class="learn">This guide uses {{ t.name }} for data analysis only. To learn the language itself, start with the <a href="{{ t.learn.url }}" target="_blank" rel="noopener">{{ t.learn.label }}</a>.</p>
+{%- endif %}
 {%- if t.live %}
 <a class="go" href="/guides/{{ t.slug }}/">Start the {{ t.name }} guide →</a>
 {%- else %}
