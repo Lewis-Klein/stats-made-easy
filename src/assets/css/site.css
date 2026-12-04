@@ -80,6 +80,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 .howsteps li:last-child .num { background: var(--sand); color: var(--rust); }
 .howsteps b { display: block; font-weight: 600; }
 .howsteps small { font-size: 14px; color: var(--muted); }
+.howsteps .howchoice { align-items: flex-start; }
+.howsteps .howchoice > div { flex: 1; min-width: 0; }
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.choice { flex: 1 1 130px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 10px 12px; }
+.choice small { display: block; font-size: 13px; }
+.choices .or { flex: none; font-size: 13px; font-weight: 600; color: var(--faint); }
+@media (max-width: 520px) { .choices { flex-direction: column; align-items: stretch; } .choice { flex: none; } .choices .or { text-align: center; } }
 
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 32px; }
 .section-head h2, .band h2 { margin: 0; font-size: 38px; }
