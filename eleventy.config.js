@@ -30,6 +30,8 @@ export default function (eleventyConfig) {
   // Changes on every build, so browsers fetch the new CSS and JS instead of a cached copy.
   eleventyConfig.addGlobalData("build", () => Date.now().toString(36));
   eleventyConfig.addPassthroughCopy({ "src/data-files": "data-files" });
+  // Custom domain for GitHub Pages.
+  eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
 
   // ---------- Collections ----------
   eleventyConfig.addCollection("lessons", (api) => {
