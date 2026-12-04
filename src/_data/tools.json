@@ -11,7 +11,8 @@
     "name": "Python",
     "sub": "Code you can rerun, share and build on.",
     "live": true,
-    "sections": ["Installing Python (or using Colab)", "Notebooks & running code", "Python basics for analysis", "pandas: loading & viewing data", "Cleaning & recoding variables", "Plotting with seaborn"]
+    "sections": ["Installing Python (or using Colab)", "Notebooks & running code", "Python basics for analysis", "pandas: loading & viewing data", "Cleaning & recoding variables", "Plotting with seaborn"],
+    "learn": { "label": "W3Schools Python tutorial", "url": "https://www.w3schools.com/python/" }
   },
   {
     "slug": "excel",
@@ -25,7 +26,8 @@
     "name": "Julia",
     "sub": "Fast and expressive. Arriving later.",
     "live": false,
-    "sections": ["Installing Julia", "The REPL & Pluto notebooks", "DataFrames.jl basics"]
+    "sections": ["Installing Julia", "The REPL & Pluto notebooks", "DataFrames.jl basics"],
+    "learn": { "label": "w3schools.io Julia tutorials", "url": "https://www.w3schools.io/languages/julia-tutorials/" }
   },
   {
     "slug": "sql",
