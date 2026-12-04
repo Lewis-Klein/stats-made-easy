@@ -1,0 +1,23 @@
+---
+# One stub page per old Google Sites URL (data in _data/redirects.json).
+# GitHub Pages cannot send HTTP 301s; Google treats an instant meta refresh as a permanent redirect.
+pagination:
+  data: redirects
+  size: 1
+  alias: r
+  addAllPagesToCollections: false
+eleventyExcludeFromCollections: true
+permalink: "{{ r.from if r.from.endsWith('.html') else r.from + '/index.html' }}"
+---
+{%- set target = r.to | htmlBaseUrl -%}
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Moved · {{ site.title }}</title>
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<link rel="canonical" href="{{ site.url }}{{ r.to | replace(r/#.*$/, '') }}">
+<script>location.replace({{ target | dump | safe }});</script>
+</head>
+<body><p>This page has moved to <a href="{{ target }}">{{ site.url }}{{ r.to }}</a>.</p></body>
+</html>

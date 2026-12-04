@@ -5,6 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ summary or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:type" content="{{ 'article' if module else 'website' }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ summary or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{%- if module %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": title,
+  "description": summary,
+  "url": site.url + page.url,
+  "inLanguage": "en-GB",
+  "learningResourceType": "Lesson",
+  "educationalLevel": "Undergraduate and postgraduate",
+  "isAccessibleForFree": true,
+  "license": site.licenceUrl,
+  "author": { "@type": "Person", "name": site.author },
+  "publisher": { "@type": "Organization", "name": site.servicesName, "url": site.servicesUrl }
+} | dump | safe }}</script>
+{%- endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
