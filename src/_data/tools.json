@@ -27,7 +27,7 @@
     "sub": "Fast and expressive. Arriving later.",
     "live": false,
     "sections": ["Installing Julia", "The REPL & Pluto notebooks", "DataFrames.jl basics"],
-    "learn": { "label": "w3schools.io Julia tutorials", "url": "https://www.w3schools.io/languages/julia-tutorials/" }
+    "learn": { "label": "official Julia manual", "url": "https://docs.julialang.org/en/v1/manual/getting-started/" }
   },
   {
     "slug": "sql",
