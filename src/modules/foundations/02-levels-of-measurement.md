@@ -25,7 +25,7 @@ The level of measurement depends on what the values stand for, not on how they l
 <div class="pk-out" data-panel="agree"><table class="grid"><tr><th>Agreement</th><th>Meaning</th></tr><tr><td>3</td><td>Neither agree nor disagree</td></tr></table><p>A position. A 3 sits above “Somewhat disagree” (2) and below “Somewhat agree” (4). Nothing tells you how far apart those answers are in the respondent's mind.</p></div>
 <div class="pk-out" data-panel="income"><table class="grid"><tr><th>Income band</th><th>Meaning</th></tr><tr><td>3</td><td>£10,000 – £14,999</td></tr></table><p>A position again. The band is above band 2 and below band 4, but the code does not give anyone's income, and the bands at the two ends have no fixed width.</p></div>
 <div class="pk-out" data-panel="debt"><table class="grid"><tr><th>Debt (£1,000s)</th><th>Meaning</th></tr><tr><td>3</td><td>£3,000 of household debt</td></tr></table><p>An amount. A 6 would be twice as much debt, and a 0 means no debt at all.</p></div>
-<p class="figcap">The codes for region, agreement and income band are examples of how a clean file might number the answers. The debt value is the respondent's own figure.</p>
+<p class="figcap">The codes for region, agreement and income band are the ones in the clean teaching file. The debt value is the respondent's own figure.</p>
 </div>
 
 Each column holds the digit 3. What you may do with it differs in every case. The **level of measurement** names that difference. It is a property of the variable, not of the software or the file.
@@ -141,8 +141,6 @@ The survey asked about money twice, and the two questions sit at different level
 - Question 2, equal gaps: yes. Each step is £1,000.
 - Question 3, zero means none: yes. A 0 is a household with no debt.
 - So `debt_k` is ratio. A respondent who reported 10 owes twice as much as one who reported 5, and the difference between them is £5,000.
-
-[CHECK: these figures come from the 3,674 screened responses in the raw export; confirm they match the clean teaching file.]
 {% endexample %}
 
 <div class="fig ix" data-ix="classify" data-options="Makes sense|Does not make sense">
@@ -203,7 +201,7 @@ Both programs put interval and ratio into one type. The difference between them 
 Some books split ratio and interval variables into **discrete** variables, which are counted and take separate values, and **continuous** variables, which are measured and can take any value in a range. Counts are discrete. Age and debt are continuous in principle, though this survey recorded both in whole units.
 
 {% videos %}
-{% video "Levels of measurement", "", "[YouTube video]" %}
+{% video "Levels of measurement", "OXTdii-b9Co", "Short explainer" %}
 {% endvideos %}
 
 ## Where this lesson sits on the decision map
