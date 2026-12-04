@@ -46,8 +46,16 @@
       b.type = "button"; b.setAttribute("role", "tab"); b.id = "tabbtn-" + id;
       b.setAttribute("aria-controls", p.id);
       if (p.getAttribute("data-planned")) b.className = "planned";
-      b.innerHTML = '<span class="dot">' + (i + 1) + '</span><span>' + p.getAttribute("data-label") + "</span>";
+      // Concept is step 1; the software tabs are alternatives that share step 2
+      var first = i === 0;
+      b.innerHTML = (first ? '<span class="dot">1</span>' : "") + "<span>" + p.getAttribute("data-label") + "</span>";
       p.setAttribute("aria-labelledby", b.id);
+      if (i === 1) {
+        var sep = document.createElement("span");
+        sep.className = "tabsep"; sep.setAttribute("aria-hidden", "true");
+        sep.innerHTML = '<span class="dot">2</span><span>Your software:</span>';
+        tabbar.appendChild(sep);
+      }
       tabbar.appendChild(b);
       return b;
     });
