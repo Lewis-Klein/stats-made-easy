@@ -84,7 +84,9 @@ The standard deviation is a ruler. A z-score uses it to measure how far one case
 
 This lesson works with the extremism score built in lesson 1.4: the mean of the ten violence items, reversed so that 0 means rejecting violence and 4 means supporting it. 3,104 screened respondents have a score. It has a mean of 0.40, a median of 0 and an SD of 0.67.
 
-## Distance in standard deviations
+## Z-scores: distance in standard deviations
+
+This section works out the z-score of a single value. The next section does the same for every value of a variable at once.
 
 A **z-score** says how many standard deviations a value is above or below the mean. A z-score of 0 is the mean itself. A z-score of +1 is one SD above it, and −2 is two SDs below.
 
@@ -126,11 +128,11 @@ For a value *x* from a variable with mean *x̄* and standard deviation *s*,
 {% video "Z-scores, standardization and the standard normal distribution", "2tuBREK_mgE", "Simple Learning Pro" %}
 {% endvideos %}
 
-## Standardising a variable
+## Standardising a whole variable
 
-Turning every value of a variable into a z-score is called **standardising**. The new variable always has a mean of 0 and an SD of 1, whatever the original unit was.
+The previous section worked out z-scores for single values. Doing the same for every value of a variable, and keeping the results as a new variable, is called **standardising**. The new variable always has a mean of 0 and an SD of 1, whatever the original unit was.
 
-Standardising changes the unit and nothing else. Every case keeps its place in the order, and the distances between cases keep their sizes relative to each other. Lesson 1.4 sorted transformations by what they keep. The z-score keeps both the order and the distances. So the shape of the distribution does not change.
+Standardising changes the unit and nothing else. Every case keeps its place in the order, and the distances between cases keep their sizes relative to each other. Lesson 1.4 sorted transformations by what they keep. Standardising keeps both the order and the distances. So the shape of the distribution does not change.
 
 <div class="fig ix" data-ix="stepper">
 <div class="ix-head"><span class="ix-title">Step through</span><span class="ix-hint">Standardise the extremism score and watch what changes.</span></div>
