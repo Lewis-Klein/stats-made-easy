@@ -53,16 +53,5 @@
       "python": true,
       "julia": false
     }
-  },
-  {
-    "slug": "advanced",
-    "level": "Advanced",
-    "title": "[ADVANCED MODULE]",
-    "sub": "[e.g. multilevel models, longitudinal data]",
-    "software": {
-      "jamovi": false,
-      "python": false,
-      "julia": false
-    }
   }
 ]

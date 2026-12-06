@@ -139,6 +139,6 @@ Every lesson uses the extremism dataset (see `CLAUDE.md`, "The dataset"). Variab
 ### 5.3 Exploratory factor analysis
 - Factors, extraction, rotation, loadings. Data: the violence items, where the original researchers found one factor.
 
-## Module 6: Advanced
+## Planned content
 
-[To decide: candidates include multilevel models and longitudinal data.]
+Not yet a numbered module. Shown on the site as a "Planned content" card (`src/_data/planned.json`). Candidates: multilevel models and longitudinal data.
