@@ -79,7 +79,7 @@ quiz:
 In the survey, men have a mean extremism score of 0.50 and women a mean of 0.19. Two questions follow. Is the difference real, or could a gap like this turn up by chance in whichever people happened to answer? And if it is real, how big is it? This lesson gives you the tools to answer both, and shows you why they are separate questions.
 
 {% keyidea %}
-A sample statistic misses the population value by an amount that varies from sample to sample. The standard error measures how much it varies. A confidence interval and a test both measure a result in standard errors. They deal with chance in random sampling, and nothing else.
+Draw a different sample and you get a different mean. The standard error says how far a sample mean typically lands from the population mean. A confidence interval and a test both measure a result in standard errors, so they allow for chance in who ended up in the sample, and for nothing else.
 {% endkeyidea %}
 
 This lesson uses the extremism score built in lesson 1.4 and the standard error from lesson 1.5. It compares the 2,079 men and the 1,001 women who have an extremism score. The survey also offered "Other" and let people skip the question. 18 respondents with a score chose "Other" and 6 skipped it. Eighteen is too few to estimate a group mean with any precision, so this lesson leaves them out. It would be a mistake to read that as saying they do not matter.
