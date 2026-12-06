@@ -84,6 +84,10 @@ Every transformation changes what a number means. Write down what the new variab
 
 This lesson works with the 3,674 responses that passed screening in lesson 1.1: over 18, and all four consent statements ticked. You build five variables that later lessons use: a collapsed ethnicity, a UK nation, a count of party activities, a political leaning score and an extremism score with its yes/no version. Each new variable goes into a new column. The original columns stay as they are, so you can check your work and change your mind.
 
+{% videos %}
+{% video "Why transform data?", "TY0NAPAWR3M", "[CHECK: channel]" %}
+{% endvideos %}
+
 ## Recoding and collapsing categories
 
 **Recoding** replaces the values of a variable with new ones by a rule. Lesson 1.1 recoded `-99` to missing. Here you recode to make fewer, larger categories, which is called **collapsing**.
@@ -181,10 +185,6 @@ The log turns multiplication into addition. On the log scale, £1,000 to £10,00
 <div class="ch-key"><span class="k-mean">Mean</span><span class="k-med">Median</span></div>
 <p class="figcap">Histograms of household debt for the 2,682 screened respondents who gave an amount. Values computed from the data.</p>
 </div>
-
-{% videos %}
-{% video "Data transformation", "TY0NAPAWR3M", "[CHECK: channel]" %}
-{% endvideos %}
 
 The log changes what every number means, and three warnings follow from that.
 
