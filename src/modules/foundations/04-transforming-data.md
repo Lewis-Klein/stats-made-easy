@@ -85,7 +85,7 @@ Every transformation changes what a number means. Write down what the new variab
 This lesson works with the 3,674 responses that passed screening in lesson 1.1: over 18, and all four consent statements ticked. You build five variables that later lessons use: a collapsed ethnicity, a UK nation, a count of party activities, a political leaning score and an extremism score with its yes/no version. Each new variable goes into a new column. The original columns stay as they are, so you can check your work and change your mind.
 
 {% videos %}
-{% video "Why transform data?", "TY0NAPAWR3M", "[CHECK: channel]" %}
+{% video "Why transform data?", "TY0NAPAWR3M", "Funnel" %}
 {% endvideos %}
 
 ## Recoding and collapsing categories
