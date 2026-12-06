@@ -4,7 +4,7 @@ order: 6
 status: draft
 summary: "Confidence intervals, test statistics and p-values, what they can tell you, and why significance is not size."
 dataset: extremism
-keywords: [sample, population, statistic, parameter, random sample, self-selected sample, confidence interval, 95 per cent, margin of error, null hypothesis, test statistic, standard error of a difference, p-value, statistical significance, 0.05, shuffling, permutation, effect size, Cohen's d, significance is not size, decision map]
+keywords: [sample, population, statistic, parameter, random sample, self-selected sample, confidence interval, 95 per cent, margin of error, null hypothesis, alternative hypothesis, two-sided test, significance level, alpha, test statistic, standard error of a difference, p-value, statistical significance, 0.05, reject, fail to reject, Type I error, Type II error, power, shuffling, permutation, effect size, Cohen's d, significance is not size, decision map]
 practice: "Compare the extremism score of respondents under 40 with those aged 40 and over. Work out each group's mean and SE, the difference, the SE of the difference and the test statistic. Give a 95 per cent confidence interval for the difference and Cohen's d. Write two sentences: one saying whether there is a difference, and one saying how big it is."
 quiz:
   - q: "From a random sample of 100 extremism scores you get a 95 per cent confidence interval of 0.22 to 0.43. Which statement is right?"
@@ -79,7 +79,7 @@ quiz:
 In the survey, men have a mean extremism score of 0.50 and women a mean of 0.19. Two questions follow. Is the difference real, or could a gap like this turn up by chance in whichever people happened to answer? And if it is real, how big is it? This lesson gives you the tools to answer both, and shows you why they are separate questions.
 
 {% keyidea %}
-A sample statistic misses the population value by an amount that varies from sample to sample. The standard error measures how much it varies. A confidence interval and a test both measure a result in standard errors. They deal with chance in random sampling, and nothing else.
+Draw a different sample and you get a different mean. The standard error says how far a sample mean typically lands from the population mean. A confidence interval and a test both measure a result in standard errors, so they allow for chance in who ended up in the sample, and for nothing else.
 {% endkeyidea %}
 
 This lesson uses the extremism score built in lesson 1.4 and the standard error from lesson 1.5. It compares the 2,079 men and the 1,001 women who have an extremism score. The survey also offered "Other" and let people skip the question. 18 respondents with a score chose "Other" and 6 skipped it. Eighteen is too few to estimate a group mean with any precision, so this lesson leaves them out. It would be a mistake to read that as saying they do not matter.
@@ -140,7 +140,7 @@ For a sample mean *x̄* with standard error SE,
 {% endmaths %}
 
 {% videos %}
-{% video "Confidence intervals", "", "[YouTube video]" %}
+{% video "Confidence Intervals, Clearly Explained!!!", "TqOeMYtOc1w", "StatQuest with Josh Starmer" %}
 {% endvideos %}
 
 The same calculation gives an interval for each group.
@@ -152,11 +152,31 @@ The same calculation gives an interval for each group.
 
 The two intervals are far apart. If the sample were random, the plausible values for men's mean would all lie well above the plausible values for women's. The next sections turn this into a test.
 
-## Comparing two groups: the test statistic
+## Hypothesis testing
 
-A test starts from the **null hypothesis**: the claim that there is no difference in the population. Here it says that men and women in the population have the same mean extremism score. The test asks whether the difference in the sample is too large to put down to chance if the null hypothesis were true.
+A confidence interval gives a range of values that fit the data. A **hypothesis test** asks a yes-or-no question instead: could chance alone explain what the sample shows? Every test in the later lessons follows the same five steps.
 
-To judge "too large", measure the difference in standard errors. The result is the **test statistic**: the difference divided by its SE. It works like a z-score from lesson 1.5, but for a statistic instead of a case. It says how many SEs the observed difference lies from zero, the value the null hypothesis expects.
+1. State the null and alternative hypotheses.
+2. Choose the significance level, before you look at the result.
+3. Compute the test statistic.
+4. Find the p-value.
+5. Make the decision, and report the effect size with it.
+
+This section works through the steps for men against women.
+
+### The null and alternative hypotheses
+
+The **null hypothesis**, written H₀, is the claim that there is no difference in the population. Here it says that men and women in the population have the same mean extremism score. The **alternative hypothesis**, written H₁, is the claim that they differ.
+
+The test assumes the null hypothesis is true and asks how surprising the sample would then be. It never tests the alternative hypothesis directly. It can only find the null hypothesis hard to believe. The alternative hypothesis here says the groups differ without saying which one scores higher, so the test counts large differences in either direction. This is a **two-sided test**, the default in Jamovi and Python.
+
+### The significance level
+
+The **significance level**, written α (alpha), is how surprising the sample must be before you reject the null hypothesis. The usual choice is 0.05. You choose it before you see the result, so that the result cannot shape the rule used to judge it.
+
+### The test statistic
+
+To judge whether the difference is surprising, measure it in standard errors. The result is the **test statistic**: the difference divided by its SE. It works like a z-score from lesson 1.5, but for a statistic instead of a case. It says how many SEs the observed difference lies from zero, the value the null hypothesis expects.
 
 The SE of a difference combines the SEs of the two means. Each mean varies from sample to sample, so their difference varies more than either one.
 
@@ -191,7 +211,7 @@ SE(*x̄*₁ − *x̄*₂) = √(SE₁² + SE₂²)
 - This is the calculation behind Welch's *t*-test, which lesson 5.1 names. With samples this large, the *t* distribution and the normal distribution give the same answer.
 {% endmaths %}
 
-## The p-value
+### The p-value
 
 The **p-value** turns the test statistic into a probability. It answers one question: if the null hypothesis were true, how often would random sampling alone produce a difference at least as large as the one observed? A small p-value means the observed difference would be rare under the null hypothesis.
 
@@ -212,7 +232,7 @@ The figure does this three times. Two panels take a random subset of the respond
 <div class="figscroll">
 <svg class="chart" viewBox="0 0 520 290" role="img" aria-label="Histogram of 5,000 differences between men and women after shuffling the gender labels, samples of 100 men and 100 women, with the observed difference marked on both sides."><line class="ch-grid" x1="50" y1="234.0" x2="506" y2="234.0"/><text class="ch-tick" x="44" y="238.0" text-anchor="end">0</text><line class="ch-grid" x1="50" y1="134.0" x2="506" y2="134.0"/><text class="ch-tick" x="44" y="138.0" text-anchor="end">500</text><line class="ch-grid" x1="50" y1="34.0" x2="506" y2="34.0"/><text class="ch-tick" x="44" y="38.0" text-anchor="end">1,000</text><rect class="ch-bar hi" x="173.2" y="233.4" width="8.0" height="0.6"/><rect class="ch-bar hi" x="181.9" y="233.2" width="8.0" height="0.8"/><rect class="ch-bar hi" x="190.7" y="232.4" width="8.0" height="1.6"/><rect class="ch-bar hi" x="199.5" y="230.0" width="8.0" height="4.0"/><rect class="ch-bar hi" x="208.2" y="224.4" width="8.0" height="9.6"/><rect class="ch-bar hi" x="217.0" y="215.0" width="8.0" height="19.0"/><rect class="ch-bar hi" x="225.8" y="207.0" width="8.0" height="27.0"/><rect class="ch-bar hi" x="234.6" y="187.4" width="8.0" height="46.6"/><rect class="ch-bar" x="243.3" y="164.2" width="8.0" height="69.8"/><rect class="ch-bar" x="252.1" y="136.4" width="8.0" height="97.6"/><rect class="ch-bar" x="260.9" y="129.8" width="8.0" height="104.2"/><rect class="ch-bar" x="269.6" y="117.0" width="8.0" height="117.0"/><rect class="ch-bar" x="278.4" y="109.6" width="8.0" height="124.4"/><rect class="ch-bar" x="287.2" y="125.6" width="8.0" height="108.4"/><rect class="ch-bar" x="295.9" y="140.4" width="8.0" height="93.6"/><rect class="ch-bar" x="304.7" y="168.8" width="8.0" height="65.2"/><rect class="ch-bar hi" x="313.5" y="187.4" width="8.0" height="46.6"/><rect class="ch-bar hi" x="322.2" y="201.4" width="8.0" height="32.6"/><rect class="ch-bar hi" x="331.0" y="217.0" width="8.0" height="17.0"/><rect class="ch-bar hi" x="339.8" y="225.2" width="8.0" height="8.8"/><rect class="ch-bar hi" x="348.6" y="230.4" width="8.0" height="3.6"/><rect class="ch-bar hi" x="357.3" y="232.6" width="8.0" height="1.4"/><rect class="ch-bar hi" x="366.1" y="233.6" width="8.0" height="0.4"/><rect class="ch-bar hi" x="383.6" y="233.8" width="8.0" height="0.2"/><line class="ch-axis" x1="50" y1="234" x2="506" y2="234"/><line class="ch-axis" x1="67.5" y1="234" x2="67.5" y2="239"/><text class="ch-tick" x="67.5" y="253" text-anchor="middle">−0.6</text><line class="ch-axis" x1="137.7" y1="234" x2="137.7" y2="239"/><text class="ch-tick" x="137.7" y="253" text-anchor="middle">−0.4</text><line class="ch-axis" x1="207.8" y1="234" x2="207.8" y2="239"/><text class="ch-tick" x="207.8" y="253" text-anchor="middle">−0.2</text><line class="ch-axis" x1="278.0" y1="234" x2="278.0" y2="239"/><text class="ch-tick" x="278.0" y="253" text-anchor="middle">0</text><line class="ch-axis" x1="348.2" y1="234" x2="348.2" y2="239"/><text class="ch-tick" x="348.2" y="253" text-anchor="middle">0.2</text><line class="ch-axis" x1="418.3" y1="234" x2="418.3" y2="239"/><text class="ch-tick" x="418.3" y="253" text-anchor="middle">0.4</text><line class="ch-axis" x1="488.5" y1="234" x2="488.5" y2="239"/><text class="ch-tick" x="488.5" y="253" text-anchor="middle">0.6</text><text class="ch-tick" x="278" y="278" text-anchor="middle">Difference in mean extremism score, men minus women, after shuffling</text><line class="ch-cut" x1="316.0" y1="26" x2="316.0" y2="234"/><text class="ch-note" x="321.0" y="22" text-anchor="start">0.11</text><line class="ch-cut" x1="240.0" y1="26" x2="240.0" y2="234"/><text class="ch-note" x="235.0" y="22" text-anchor="end">−0.11</text></svg>
 </div>
-<p>In this subset, men average 0.36 and women 0.25: a difference of 0.11 points. 916 of the 5,000 shuffles, 18.3 per cent, give a difference that large. The test statistic is 1.34 and the p-value is 0.18. This sample cannot tell its difference apart from chance, even though the full data show a clear difference between men and women.</p>
+<p>In this subset, men average 0.36 and women 0.25: a difference of 0.11 points. 916 of the 5,000 shuffles, 18.3 per cent, give a difference that large. The test statistic is 1.34 and the p-value is 0.18. This sample cannot tell its difference apart from chance, even though the full data show a clear difference between men and women. The section on making a decision shows how unusual this sample is.</p>
 </div>
 <div data-panel="full">
 <div class="figscroll">
@@ -224,10 +244,25 @@ The figure does this three times. Two panels take a random subset of the respond
 <p class="figcap">Each histogram shows 5,000 differences in mean extremism score after shuffling the gender labels. The two subsets were drawn at random from the 2,079 men and 1,001 women with a fixed seed. Bars 0.025 wide, on the same scale in all three panels. Values computed from the data.</p>
 </div>
 
-By convention, a p-value below 0.05 is called **statistically significant**. The cut-off of 0.05 matches the "about 2 SEs" rule: a test statistic beyond 1.96 gives a p-value below 0.05. The cut-off is a convention, not a law of nature. A p-value of 0.049 and one of 0.051 carry almost the same evidence, so report the p-value itself and not only which side of 0.05 it falls on.
+### Making a decision
+
+Compare the p-value with the significance level. If the p-value is below α, **reject** the null hypothesis: the result is **statistically significant**. If it is not, you **fail to reject** the null hypothesis. Failing to reject is not the same as accepting it. The sample has not shown that there is no difference. It has only failed to rule chance out.
+
+With α = 0.05, the decision matches the "about 2 SEs" rule: a test statistic beyond 1.96 gives a p-value below 0.05. The cut-off is a convention, not a law of nature. A p-value of 0.049 and one of 0.051 carry almost the same evidence, so report the p-value itself and not only which side of 0.05 it falls on.
+
+A decision made this way can be wrong in two ways. "Real" here means a difference in the population.
+
+| Decision | No real difference | A real difference |
+|---|---|---|
+| Reject H₀ | **Type I error** (false positive) | Correct |
+| Fail to reject H₀ | Correct | **Type II error** (false negative) |
+
+The significance level is the Type I error rate you accept. When the null hypothesis is true, a test at α = 0.05 rejects it in about 5 of every 100 samples. A simulation shows this. Draw both groups at random from all 3,080 respondents, so that gender plays no part by construction, and test the difference. Of 5,000 pairs of samples of 25, 5.5 per cent came out significant. Of 5,000 pairs of samples of 100, 5.1 per cent did.
+
+The chance of a Type II error depends on how big the real difference is and on the size of the sample. The chance of detecting a difference that is really there is called **power**. Treat the 3,080 respondents as the population again. There, men really do score 0.31 points higher. Of 5,000 random samples of 25 men and 25 women, 47.1 per cent gave a significant difference. Samples of this size miss a difference this large more often than they find it. Of 5,000 samples of 100 men and 100 women, 96.3 per cent found it. The subset of 100 each in the shuffling figure, with p = 0.18, made a Type II error: it is one of the 3.7 per cent of samples of that size that miss. Lesson 5.6 shows how to work out the sample size a study needs.
 
 {% videos %}
-{% video "P-values", "", "[YouTube video]" %}
+{% video "Hypothesis testing", "", "[YouTube video]" %}
 {% endvideos %}
 
 ### Three common misreadings
@@ -235,7 +270,7 @@ By convention, a p-value below 0.05 is called **statistically significant**. The
 A p-value is a statement about the data on the assumption that the null hypothesis is true. Each of the common misreadings turns it into something else.
 
 1. **It is not the probability that the null hypothesis is true.** p = 0.019 does not mean a 1.9 per cent chance that men and women score the same. The p-value is worked out by assuming they do, so it cannot also give the chance that they do.
-2. **A p-value above 0.05 does not show that there is no difference.** The subset of 100 men and 100 women gave p = 0.18, yet the full data show a difference of 0.31 points. A non-significant result means the sample could not tell the difference apart from chance. Small samples often cannot.
+2. **A p-value above 0.05 does not show that there is no difference.** The subset of 100 men and 100 women gave p = 0.18, yet the full data show a difference of 0.31 points. A non-significant result means the sample could not tell the difference apart from chance. That sample was unlucky, but samples of 25 each miss this difference more often than they find it.
 3. **A small p-value does not mean a large or important difference.** The p-value depends on the size of the difference and on the size of the sample. With enough respondents, a trivial difference gives a tiny p-value. The next section shows how.
 
 <div class="fig ix" data-ix="classify" data-options="Correct reading|Misreading">
@@ -306,12 +341,12 @@ So read the results in two parts. Among these respondents, men score 0.31 points
 {% example %}
 **The extremism score by gender.** 2,079 men and 1,001 women have an extremism score.
 
-1. State the question and the null hypothesis. Do men and women differ in their mean extremism score? The null hypothesis is that in the population their means are equal.
+1. State the question and the hypotheses. Do men and women differ in their mean extremism score? The null hypothesis is that in the population their means are equal. The alternative hypothesis is that they differ, in either direction. Set α = 0.05.
 2. Describe each group. Men: mean 0.50, SD 0.72. Women: mean 0.19, SD 0.45. 44.1 per cent of men and 71.0 per cent of women score 0.
 3. Find each group's SE: 0.72 ÷ √2,079 = 0.016 for men and 0.45 ÷ √1,001 = 0.014 for women.
 4. Find the difference and its SE. The difference is 0.31 points. Its SE is √(0.016² + 0.014²) = 0.021.
 5. Build the confidence interval: 0.31 ± 1.96 × 0.021, from 0.27 to 0.35.
-6. Compute the test statistic and the p-value: 0.31 ÷ 0.021 = 14.6, so p is far below 0.001. Shuffling the gender labels 5,000 times never produced a difference of this size.
+6. Compute the test statistic and the p-value: 0.31 ÷ 0.021 = 14.6, so p is far below 0.001. Shuffling the gender labels 5,000 times never produced a difference of this size. The p-value is below α, so reject the null hypothesis.
 7. Compute the effect size: d = 0.31 ÷ 0.65 = 0.48, close to Cohen's guide for a medium difference.
 8. Write it up: "Men scored higher than women on the extremism score (0.50 against 0.19; difference 0.31 points, 95% CI 0.27 to 0.35, d = 0.48, p < 0.001)."
 9. Add the limit. The respondents chose themselves, so the p-value rules out chance in the selection of respondents, not bias in who chose to answer.
