@@ -41,6 +41,8 @@ Each lesson is one Markdown file. The front matter at the top holds the title, o
 {% example %} … {% endexample %}            worked example box
 {% steps %} 1. … 2. … {% endsteps %}        numbered step cards (Jamovi menus)
 {% codefile "file.py" %} ```python … ``` {% endcodefile %}   code panel with Copy button
+```text … ```                               code output, shown under a code panel with an "Output" label
+<details class="solution"><summary>Show solution</summary> … </details>   exercise solution toggle (blank lines inside)
 {% videos %} {% video "Title", "YouTubeID", "Caption" %} {% endvideos %}
 {% placeholder "[What goes here]" %}        dashed placeholder box
 {% buttons %} [Open in Colab](url) [Download notebook](url) {% endbuttons %}

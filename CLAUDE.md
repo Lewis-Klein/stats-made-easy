@@ -60,6 +60,10 @@ Every lesson should look like lesson 1.1. Use the shared classes in `src/assets/
 
 ### Python tab
 - pandas for data handling, scipy.stats and statsmodels for analysis, matplotlib for plots. Add pingouin only if those cannot reproduce a Jamovi number.
+- Students run the code in Google Colab. Use only libraries Colab already has, except these, installed in one `%pip` cell before the imports: `pyjanitor==0.32.17` (later versions need pandas 3, which Colab does not have) and `fg-data-profiling`.
+- Order the setup block as: imports, then functions, then the data address.
+- Method chaining is fine and encouraged where it reads as a sequence of steps. Put one step per line, with a short comment where the step is not obvious.
+- Keep the original variable names (for example `Q3.1`) so they match the Concept and Jamovi tabs. Do not use `clean_names()`.
 - Code in `{% codefile "name.py" %}` blocks that run in order from loading the data.
 - Comments explain why each step is done, not what the syntax does. Assume basic Python.
 - Show the output and point out where it matches the Jamovi numbers. Where defaults differ (for example Welch against Student), say so and show how to match.

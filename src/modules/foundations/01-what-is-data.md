@@ -290,5 +290,582 @@ Every later lesson asks what kind of variable you have and what that allows. Tha
 {% endtab %}
 
 {% tab "python" %}
-{% placeholder "[Python code that reproduces the Jamovi output]" %}
+Same file, same cleaning steps as the Jamovi tab. Your counts should match at every step.
+
+{% buttons %}
+[Open in Colab](https://colab.research.google.com/github/Lewis-Klein/stats-made-easy/blob/main/notebooks/python/01-what-is-data.ipynb) [Download notebook](/notebooks/python/01-what-is-data.ipynb)
+{% endbuttons %}
+
+You need a Google account. In Colab, choose **File → Save a copy in Drive** before you edit, or your changes are lost. First time with Colab? Read [Using Colab](/using-colab/). New to Python? The [W3Schools Python tutorial](https://www.w3schools.com/python/) covers the basics.
+
+## Setup
+
+Colab does not come with two of the libraries this lesson uses, so the first cell installs them. This takes about a minute.
+
+- `pyjanitor` adds cleaning functions to pandas. The version is fixed because newer versions need a later pandas than Colab has.
+- `fg-data-profiling` produces a report on every column at once.
+
+{% codefile "install.py" %}
+```python
+%pip -q install "pyjanitor==0.32.17" fg-data-profiling
+```
+{% endcodefile %}
+
+{% codefile "setup.py" %}
+```python
+# Imports
+import numpy as np
+import pandas as pd
+import janitor  # adds the pyjanitor functions to every data frame
+from data_profiling import ProfileReport
+from google.colab import files
+
+pd.set_option("display.max_colwidth", 70)
+
+# Functions
+def show_n(data, label):
+    """Print the number of rows, to compare with Jamovi's N."""
+    print(f"{label}: {len(data):,} rows")
+
+# Data
+DATA_URL = "https://raw.githubusercontent.com/Lewis-Klein/stats-made-easy/main/data/extremism-raw-export.csv"
+```
+{% endcodefile %}
+
+## Import the CSV file
+
+`pd.read_csv` reads a CSV file into a **data frame**, pandas' name for a data matrix. Start with a plain import and look at what you get.
+
+{% codefile "first_look.py" %}
+```python
+first_look = pd.read_csv(DATA_URL, low_memory=False)
+show_n(first_look, "Rows in the file")
+
+print(first_look["Q3.1"].head(4))      # the age question
+print(first_look.dtypes.value_counts())  # how pandas stored each column
+```
+{% endcodefile %}
+
+```text
+Rows in the file: 4,352 rows
+0    What is your age? (Please state numerically - e.g., 35)
+1                                  {"ImportId":"QID21_TEXT"}
+2                                                         50
+3                                                         20
+Name: Q3.1, dtype: object
+object    94
+Name: count, dtype: int64
+```
+
+The file has 4,352 rows, but the first two are not answers. Row 0 holds the question text and row 1 holds a Qualtrics import code. Because they sit above the answers, pandas stores all 94 columns as text (`object`), including age.
+
+## Start the codebook
+
+Row 0 is worth keeping before you get rid of it: it is the question text for every variable. Turn it into a two-column table. This is the start of your codebook.
+
+{% codefile "codebook.py" %}
+```python
+codebook = (
+    first_look
+    .iloc[0]                                     # the question-text row
+    .reset_index()                               # variable names become a column
+    .set_axis(["variable", "question"], axis=1)
+)
+
+print(codebook.query("variable in ['Q3.1', 'Q3.4', 'Q10.6']"))
+```
+{% endcodefile %}
+
+```text
+   variable                                                            question
+14     Q3.1             What is your age? (Please state numerically - e.g., 35)
+17     Q3.4                              What is your gender? - Selected Choice
+85    Q10.6  Are you a member of the [QID55-ChoiceGroup-SelectedChoices] Party?
+```
+
+The code reads as a chain: each line takes the result of the line above and does one more thing to it. Most steps below work the same way.
+
+## Import again without the extra rows
+
+Now read the file again and skip the two extra rows. `skiprows` counts lines in the file from 0. Line 0 holds the variable names, so lines 1 and 2 are the two rows to skip.
+
+{% codefile "import.py" %}
+```python
+raw = pd.read_csv(DATA_URL, skiprows=[1, 2], low_memory=False)
+show_n(raw, "Responses in the export")
+print(f"Variables: {raw.shape[1]}")
+print(raw.dtypes.value_counts())
+
+print(raw[["ResponseId", "Q2.1", "Q3.1", "Q3.4", "Q3.5", "Q10.6"]].head())
+```
+{% endcodefile %}
+
+```text
+Responses in the export: 4,350 rows
+Variables: 94
+object     90
+int64       2
+bool        1
+float64     1
+Name: count, dtype: int64
+          ResponseId Q2.1 Q3.1    Q3.4 Q3.5 Q10.6
+0  R_GcATZ4LLkRqEoSP  Yes   50    Male  NaN   NaN
+1  R_u61aOtUVNcKxXtT  Yes   20  Other:  NaN   Yes
+2  R_0v21DdgQ9ZjvQEx  Yes   26    Male  NaN    No
+3  R_lufEOCSnfFBmlUA  Yes   18  Female  NaN    No
+4  R_BmnffyczXLdOBrQ  Yes   23  Female  NaN    No
+```
+
+Each row is now one response. Dropping the two rows from `first_look` would have left every column as text. Reading the file again lets pandas store numbers as numbers, such as `Progress`. Age is still text, because some entries, such as `Sixty Six`, are not numbers. A later step deals with them. `NaN` is a blank cell. `raw` stays as it is: every later step makes a new data frame from it.
+
+## Profile the raw file
+
+The report shows every column's type, most common values and empty cells. It finds problems for you to check. Jamovi has no equivalent, so this step appears only here.
+
+{% codefile "profile_raw.py" %}
+```python
+# minimal=True keeps the report fast on 94 columns
+profile_raw = ProfileReport(raw, title="Raw export", minimal=True)
+profile_raw.to_notebook_iframe()
+```
+{% endcodefile %}
+
+{% placeholder "[Screenshot: the Overview section of the raw-export report, showing 4,350 rows and 94 variables, with the Alerts tab visible]" %}
+
+Look for three things:
+
+- `Q3.1`, the age question, is listed as text. Its most common value is `-99`, 1,041 times.
+- `Q3.16_1`, household debt, has a minimum of −99.
+- `Q3.5`, the country question, has 146 different entries.
+
+The report does not warn you about `-99`, because it cannot know that `-99` means "no answer". Warnings are prompts to check something. No warning does not mean no problem.
+
+## Apply the screening rules
+
+Keep respondents who are over 18 and who ticked all four consent statements. An unticked statement is blank or `-99`.
+
+{% codefile "screening.py" %}
+```python
+consent = ["Q2.2_1", "Q2.2_2", "Q2.2_3", "Q2.2_4"]
+
+screened = (
+    raw
+    .loc[lambda d: d["Q2.1"] == "Yes"]                    # over 18
+    .also(lambda d: show_n(d, "Over 18"))
+    .dropna(subset=consent)                               # no blank consent
+    .loc[lambda d: (d[consent] != "-99").all(axis=1)]     # no -99 consent
+    .also(lambda d: show_n(d, "Over 18 and consented"))
+)
+
+print(screened["Progress"].value_counts().head(4))
+```
+{% endcodefile %}
+
+```text
+Over 18: 4,198 rows
+Over 18 and consented: 3,674 rows
+Progress
+100    2165
+9       376
+89      346
+63      289
+Name: count, dtype: int64
+```
+
+`.also()` comes from pyjanitor. It runs a function without changing the data, here to print the count in the middle of the chain. This tab keeps partial responses. If you drop them, record that in your cleaning log.
+
+## Set missing-value codes to missing
+
+First see what `-99` does to the mean age, then replace it with a real missing value.
+
+{% codefile "missing_codes.py" %}
+```python
+# A quick numeric view of age, for checking only
+age = pd.to_numeric(screened["Q3.1"], errors="coerce")
+print(f"With -99 left in: mean age {age.mean():.1f} (n = {age.count():,})")
+
+# -99 is text in some columns and a number in others, so replace both
+df = screened.replace({"-99": np.nan, -99: np.nan})
+
+age = pd.to_numeric(df["Q3.1"], errors="coerce")
+print(f"With -99 set to missing: mean age {age.mean():.1f} (n = {age.count():,})")
+```
+{% endcodefile %}
+
+```text
+With -99 left in: mean age 2.9 (n = 3,263)
+With -99 set to missing: mean age 50.5 (n = 2,224)
+```
+
+These match the Concept tab. In the tick-box lists, `-99` might mean "none of these", so setting it to missing is a decision for your cleaning log.
+
+## Fix impossible values
+
+List the age entries that are not numbers, decide what each becomes, then convert the column.
+
+{% codefile "impossible.py" %}
+```python
+not_number = df["Q3.1"].notna() & pd.to_numeric(df["Q3.1"], errors="coerce").isna()
+print(df.loc[not_number, "Q3.1"].value_counts())
+
+df = (
+    df
+    .replace({"Q3.1": {
+        "Sixty Six": "66",          # one reading: record it
+        "72i": np.nan,              # more than one reading: missing
+        "5o": np.nan,
+        "Please select...": np.nan,
+    }})
+    .astype({"Q3.1": float})        # stops with an error if any text is left
+)
+
+print(df["Q3.1"].agg(["count", "min", "max", "mean"]).round(1))
+```
+{% endcodefile %}
+
+```text
+Q3.1
+Please select...    2
+72i                 1
+Sixty Six           1
+5o                  1
+Name: count, dtype: int64
+count    2225.0
+min        18.0
+max        85.0
+mean       50.5
+Name: Q3.1, dtype: float64
+```
+
+There is one more age than before, because "Sixty Six" is now 66. Ages run from 18 to 85, so no codes are left.
+
+## Code words as numbers
+
+List the income bands from lowest to highest, spelt exactly as in the file. Two labels contain the survey's own typing errors (`£39,000` and `£49,000`).
+
+{% codefile "words_to_numbers.py" %}
+```python
+income_bands = [
+    "Less than £4999",
+    "£5,000- £9,999",
+    "£10,000 - £14,999",
+    "£15,000 - £19,999",
+    "£20,000 - £24,999",
+    "£25,000 - £29,999",
+    "£30,000 - £34,999",
+    "£35,000 - £39,000",
+    "£40,000 - £44,999",
+    "£45,000 - £49,000",
+    "£50,000 - £54,999",
+    "£55,000 - £59,999",
+    "£60,000 - £64,999",
+    "£65,000 - £69,999",
+    "£70,000 - £74,999",
+    "£75,000 - £79,999",
+    "£80,000 - £84,999",
+    "£85,000 - £89,999",
+    "£90,000 - £94,999",
+    "£95,000 - £99,999",
+    "More than £100,000",
+]
+
+# Any answer missing from the list would become blank, so check first
+not_listed = set(df["Q3.2"].dropna()) - set(income_bands)
+print(f"Answers not in the list: {len(not_listed)}")
+
+df = (
+    df
+    .encode_categorical(**{"Q3.2": income_bands})                 # words, in order
+    .assign(income_code=lambda d: d["Q3.2"].cat.codes + 1)       # numbers 1 to 21
+    .replace({"income_code": {0: np.nan}})                       # no answer: missing
+)
+
+print(df[["Q3.2", "income_code"]].drop_duplicates().sort_values("income_code").head(4))
+```
+{% endcodefile %}
+
+```text
+Answers not in the list: 0
+                 Q3.2  income_code
+1     Less than £4999          1.0
+7      £5,000- £9,999          2.0
+19  £10,000 - £14,999          3.0
+2   £15,000 - £19,999          4.0
+```
+
+`encode_categorical` comes from pyjanitor. It keeps the words and records their order. Add the codes 1 to 21 to your codebook.
+
+## Tidy free text
+
+Count the different countries as typed, then without spaces at the ends, then ignoring capitals.
+
+{% codefile "free_text.py" %}
+```python
+country = df["Q3.5"]
+print(f"As typed: {country.nunique()}")
+print(f"Spaces removed: {country.str.strip().nunique()}")
+print(f"Capitals ignored: {country.str.lower().nunique()}")
+print(f"Both: {country.str.strip().str.lower().nunique()}")
+
+df = df.assign(country=lambda d: d["Q3.5"].str.strip().str.lower())
+print(df["country"].value_counts().head(6))
+```
+{% endcodefile %}
+
+```text
+As typed: 145
+Spaces removed: 124
+Capitals ignored: 120
+Both: 104
+country
+england           1436
+uk                 883
+united kingdom     340
+scotland           198
+wales              141
+britain             43
+Name: count, dtype: int64
+```
+
+Each count is one lower than in the Concept tab, because `-99` is already missing here. Whether to merge `uk`, `united kingdom` and `britain` depends on what you need the variable for, so the code leaves them apart.
+
+## Check the result
+
+Check the smallest and largest value of each variable you cleaned, and count the missing cells.
+
+{% codefile "check.py" %}
+```python
+cleaned = ["Q3.1", "Q3.16_1", "income_code"]
+print(df[cleaned].describe().loc[["count", "min", "max"]])
+print(df[cleaned + ["country"]].isna().sum())
+```
+{% endcodefile %}
+
+```text
+          Q3.1  Q3.16_1  income_code
+count  2225.0   2682.0       3255.0
+min      18.0      0.0          1.0
+max      85.0    100.0         21.0
+Q3.1           1449
+Q3.16_1         992
+income_code     419
+country         423
+dtype: int64
+```
+
+No minimum is −99. For each variable, the count and the missing cells add up to 3,674.
+
+## The whole cleaning in one chain
+
+Once each step works, you can write the cleaning as one chain from the raw file. It reads like your cleaning log, in the same order.
+
+{% codefile "one_chain.py" %}
+```python
+clean = (
+    raw
+    .loc[lambda d: d["Q2.1"] == "Yes"]
+    .dropna(subset=consent)
+    .loc[lambda d: (d[consent] != "-99").all(axis=1)]
+    .replace({"-99": np.nan, -99: np.nan})
+    .replace({"Q3.1": {"Sixty Six": "66", "72i": np.nan, "5o": np.nan, "Please select...": np.nan}})
+    .astype({"Q3.1": float})
+    .encode_categorical(**{"Q3.2": income_bands})
+    .assign(
+        income_code=lambda d: d["Q3.2"].cat.codes + 1,
+        country=lambda d: d["Q3.5"].str.strip().str.lower(),
+    )
+    .replace({"income_code": {0: np.nan}})
+)
+
+show_n(clean, "Clean file")
+print(f"Same as the step-by-step version: {clean.equals(df)}")
+```
+{% endcodefile %}
+
+```text
+Clean file: 3,674 rows
+Same as the step-by-step version: True
+```
+
+## Profile the clean file
+
+Run the report again and compare it with the first one.
+
+{% codefile "profile_clean.py" %}
+```python
+profile_clean = ProfileReport(clean, title="After cleaning", minimal=True)
+profile_clean.to_notebook_iframe()
+```
+{% endcodefile %}
+
+{% placeholder "[Screenshot: the clean-file report, with Q3.1 open, showing it as a numeric variable with minimum 18]" %}
+
+The report now has 3,674 rows. `Q3.1` is a number, and no variable has a minimum of −99.
+
+## Save the clean file
+
+Save two copies. A **CSV file** opens in any software, including Jamovi. A **Parquet file** also keeps each column's type, such as the order of the income bands.
+
+{% codefile "save.py" %}
+```python
+clean.to_csv("extremism-clean.csv", index=False)
+clean.to_parquet("extremism-clean.parquet", index=False)
+
+# Read both back and compare the income column
+from_csv = pd.read_csv("extremism-clean.csv", low_memory=False)
+from_parquet = pd.read_parquet("extremism-clean.parquet")
+print(f"From CSV:     {from_csv['Q3.2'].dtype}")
+print(f"From Parquet: {from_parquet['Q3.2'].dtype}, ordered = {from_parquet['Q3.2'].cat.ordered}")
+
+# Colab deletes files when the session ends, so download them now
+files.download("extremism-clean.csv")
+files.download("extremism-clean.parquet")
+```
+{% endcodefile %}
+
+```text
+From CSV:     object
+From Parquet: category, ordered = True
+```
+
+The CSV file loses the order of the income bands. The Parquet file keeps it. Jamovi cannot open Parquet, so share the CSV file. From lesson 1.2 onward, every lesson uses the site's clean teaching file.
+
+## Your turn
+
+### Task 1
+
+Do for household debt, `Q3.16_1`, what the Concept tab does for age: compare the mean with and without `-99`.
+
+{% codefile "task_1.py" %}
+```python
+debt = pd.to_numeric(screened["___"], errors="coerce")
+print(f"With -99 left in: mean {debt.mean():.1f} (n = {debt.count():,})")
+
+debt = debt.replace(___, np.nan)
+print(f"With -99 set to missing: mean {debt.mean():.1f} (n = {debt.count():,})")
+```
+{% endcodefile %}
+
+<details class="solution">
+<summary>Show solution</summary>
+
+{% codefile "task_1_solution.py" %}
+```python
+debt = pd.to_numeric(screened["Q3.16_1"], errors="coerce")
+print(f"With -99 left in: mean {debt.mean():.1f} (n = {debt.count():,})")
+
+debt = debt.replace(-99, np.nan)
+print(f"With -99 set to missing: mean {debt.mean():.1f} (n = {debt.count():,})")
+```
+{% endcodefile %}
+
+```text
+With -99 left in: mean -11.7 (n = 3,297)
+With -99 set to missing: mean 8.3 (n = 2,682)
+```
+
+A negative mean debt is impossible. Without the codes, the mean is £8,300.
+
+</details>
+
+### Task 2
+
+`Q4.1` asks how many hours a day the respondent watches TV. Put the answers in order with `encode_categorical`.
+
+{% codefile "task_2.py" %}
+```python
+tv_levels = [
+    "I do not watch TV",
+    ___,
+    ___,
+    ___,
+    ___,
+    "7 hours or more",
+]
+
+tv = clean.encode_categorical(**{"Q4.1": tv_levels})
+print(tv["Q4.1"].value_counts(sort=False))
+```
+{% endcodefile %}
+
+<details class="solution">
+<summary>Show solution</summary>
+
+{% codefile "task_2_solution.py" %}
+```python
+tv_levels = [
+    "I do not watch TV",
+    "Less than 1 hour",
+    "1 hour or more, but less than 3 hours",
+    "3 hours or more, but less than 5 hours",
+    "5 hours or more, but less than 7 hours",
+    "7 hours or more",
+]
+
+tv = clean.encode_categorical(**{"Q4.1": tv_levels})
+print(tv["Q4.1"].value_counts(sort=False))
+```
+{% endcodefile %}
+
+```text
+Q4.1
+I do not watch TV                          203
+Less than 1 hour                           421
+1 hour or more, but less than 3 hours     1410
+3 hours or more, but less than 5 hours     906
+5 hours or more, but less than 7 hours     239
+7 hours or more                             64
+Name: count, dtype: int64
+```
+
+The order comes from what the answers mean, not from how often each occurs. A misspelt label would show a count of 0.
+
+</details>
+
+### Task 3
+
+In the screened file, `Q10.6` is blank for 1,580 people. Use their answers to `Q10.5` to find out why.
+
+{% codefile "task_3.py" %}
+```python
+blank = screened[screened["___"].isna()]
+show_n(blank, "Q10.6 blank")
+print(blank["___"].value_counts(dropna=False))
+```
+{% endcodefile %}
+
+<details class="solution">
+<summary>Show solution</summary>
+
+{% codefile "task_3_solution.py" %}
+```python
+blank = screened[screened["Q10.6"].isna()]
+show_n(blank, "Q10.6 blank")
+print(blank["Q10.5"].value_counts(dropna=False))
+```
+{% endcodefile %}
+
+```text
+Q10.6 blank: 1,580 rows
+Q10.5
+NaN                           1107
+I do not support any party     464
+-99                              3
+Conservative                     2
+Other                            2
+UK Independence  Party           1
+For Britain                      1
+Name: count, dtype: int64
+```
+
+The 464 who support no party, and the 3 who skipped `Q10.5`, were never asked `Q10.6`. The other 1,113 stopped before answering it. The blanks look the same in the file but mean different things.
+
+</details>
+
+## Where Python differs from Jamovi
+
+- `pd.to_numeric(..., errors="coerce")` turns anything it cannot read into a blank, without telling you. Use it to look, not to clean.
+- pandas reads blank cells as missing straight away. `-99` stays until you replace it.
+- `value_counts()` hides missing values unless you add `dropna=False`.
+- A CSV file does not keep ordered categories. Parquet does, but Jamovi cannot open it.
 {% endtab %}
