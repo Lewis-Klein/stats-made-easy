@@ -8,5 +8,6 @@
   "repo": "https://github.com/Lewis-Klein/stats-made-easy",
   "branch": "main",
   "servicesName": "Lewis & Klein Associates",
-  "servicesUrl": "https://lewisandklein.com"
+  "servicesUrl": "https://lewisandklein.com",
+  "contactEmail": "admin@lewisandklein.org"
 }
