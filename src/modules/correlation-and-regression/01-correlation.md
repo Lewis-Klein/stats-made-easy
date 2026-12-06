@@ -1,8 +1,8 @@
 ---
-title: "Associations between categories"
+title: "Correlation"
 order: 1
 status: draft
-summary: "Crosstabs, chi-square and Cramér's V: is there an association between two categorical variables, and how strong is it?"
+summary: "Pearson's r, Spearman's rho as r on ranks, and why correlation is not causation."
 dataset: extremism
 keywords: []
 practice: ""

@@ -1,5 +1,5 @@
 {
-  "module": "relationships",
+  "module": "categorical-data",
   "layout": "layouts/lesson.njk",
   "permalink": "/modules/{{ module }}/{{ page.fileSlug | replace(r/^\\d+-/, '') }}/"
 }

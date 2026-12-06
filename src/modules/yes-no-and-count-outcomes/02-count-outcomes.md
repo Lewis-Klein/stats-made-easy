@@ -1,8 +1,8 @@
 ---
-title: "Correlation and the regression line"
+title: "Count outcomes"
 order: 2
 status: draft
-summary: "One scatterplot summarised first by a number and then by a line."
+summary: "Poisson and negative binomial regression for counts."
 dataset: extremism
 keywords: []
 practice: ""

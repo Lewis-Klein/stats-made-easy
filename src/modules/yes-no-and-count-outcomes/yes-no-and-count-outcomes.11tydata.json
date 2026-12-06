@@ -1,0 +1,5 @@
+{
+  "module": "yes-no-and-count-outcomes",
+  "layout": "layouts/lesson.njk",
+  "permalink": "/modules/{{ module }}/{{ page.fileSlug | replace(r/^\\d+-/, '') }}/"
+}
