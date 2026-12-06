@@ -215,12 +215,12 @@ SE(*x̄*₁ − *x̄*₂) = √(SE₁² + SE₂²)
 
 The **p-value** turns the test statistic into a probability. It answers one question: if the null hypothesis were true, how often would random sampling alone produce a difference at least as large as the one observed? A small p-value means the observed difference would be rare under the null hypothesis.
 
-You can build that answer without any formula, by shuffling. If gender made no difference to the extremism score, the gender labels could be swapped between respondents without changing anything. So shuffle the labels at random, recompute the difference between "men" and "women", and repeat thousands of times. The shuffled differences show what chance alone produces. The p-value is the share of shuffles that give a difference at least as large as the real one, in either direction.
+You can build that answer without any formula, by shuffling. If gender made no difference to the extremism score, the gender labels could be swapped between respondents without changing anything. So keep every respondent and every score as they are, and hand the labels "man" and "woman" out again at random, in the same numbers as before. Then compute the difference between the two shuffled groups. One shuffle gives one difference. Repeat the shuffle many times, here 5,000, and you get 5,000 differences that chance alone produced. The 5,000 is a choice, not a count of respondents: the same respondents are reshuffled each time, and more shuffles only make the histogram smoother. The p-value is the share of shuffles that give a difference at least as large as the real one, in either direction.
 
 The figure does this three times. Two panels take a random subset of the respondents, as a smaller study would. The third uses everyone.
 
 <div class="fig ix" data-ix="picker">
-<div class="ix-head"><span class="ix-title">Try it</span><span class="ix-hint">Shuffle the gender labels 5,000 times and compare the shuffled differences with the real one.</span></div>
+<div class="ix-head"><span class="ix-title">Try it</span><span class="ix-hint">Each bar counts shuffles. Compare the shuffled differences with the real one.</span></div>
 <div class="pk-btns"><button data-pick="n25">25 men, 25 women</button><button data-pick="n100">100 men, 100 women</button><button data-pick="full">All 3,080</button></div>
 <div data-panel="n25">
 <div class="figscroll">
@@ -241,7 +241,7 @@ The figure does this three times. Two panels take a random subset of the respond
 <p>With all 3,080 respondents, the shuffled differences bunch tightly around 0. The largest of 5,000 lies 0.10 from 0. None comes near the real difference of 0.31. The test statistic is 14.6, and the p-value is far below 0.001.</p>
 </div>
 <div class="ch-key"><span class="k-bar">Shuffled differences</span><span class="k-mode">At least as large as the real one</span><span class="k-cut">Real difference, both directions</span></div>
-<p class="figcap">Each histogram shows 5,000 differences in mean extremism score after shuffling the gender labels. The two subsets were drawn at random from the 2,079 men and 1,001 women with a fixed seed. Bars 0.025 wide, on the same scale in all three panels. Values computed from the data.</p>
+<p class="figcap">Each histogram shows the results of 5,000 shuffles of the same respondents: 50 in the first panel, 200 in the second and 3,080 in the third. Each shuffle reassigns the gender labels at random and gives one difference in mean extremism score. The two subsets were drawn at random from the 2,079 men and 1,001 women with a fixed seed. Bars 0.025 wide, on the same scale in all three panels. Values computed from the data.</p>
 </div>
 
 ### Making a decision
