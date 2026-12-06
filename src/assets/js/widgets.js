@@ -128,7 +128,7 @@
     var run = function () {
       var v = parseFloat(input.value);
       if (isNaN(v)) { input.focus(); return; }
-      if (mine) mine.textContent = fmt(v);
+      if (mine) mine.textContent = (mine.getAttribute("data-prefix") || "") + fmt(v);
       reveal.hidden = false; go.disabled = true; input.disabled = true;
     };
     go.addEventListener("click", run);
