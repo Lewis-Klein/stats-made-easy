@@ -57,7 +57,7 @@ Written as HTML inside the lesson file (no blank lines inside a block). `src/ass
 <div class="fig ix" data-ix="classify" data-options="A|B|C">   sort items; each item: data-answer, data-why
 <div class="fig ix" data-ix="stepper">       reveal [data-step="n"], remove [data-until="n"]; captions in [data-caption="n"]
 <div class="fig ix" data-ix="picker">        buttons [data-pick="x"] show the matching [data-panel="x"]
-<div class="fig ix" data-ix="guess">         input + [data-go] button, then [data-reveal] with [data-mine]
+<div class="fig ix" data-ix="guess">         input + [data-go] button, then [data-reveal] with [data-mine]; add data-prefix="£" to [data-mine] to show a unit before the guess
 <div class="fig ix" data-ix="merge" data-states='{"":n,"trim":n}'>   free-text chips [data-raw][data-n]; buttons [data-op="trim|lower"]
 <div class="fig ix" data-ix="spot">          find cells marked [data-problem="n"][data-why]; [data-trap] cells look wrong but are not
 ```
