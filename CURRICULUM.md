@@ -55,7 +55,7 @@ Every lesson uses the extremism dataset (see `CLAUDE.md`, "The dataset"). Variab
 - Random sampling, and what a test can say when the sample is self-selected.
 - Confidence intervals as estimate ± about 2 SE.
 - A test statistic as difference ÷ SE. What a p-value is, and its three common misreadings.
-- Significance is not size; effect sizes introduced.
+- Significance is not size: the idea of an effect size, using the difference in points. Named effect sizes start in 2.3.
 - No named test yet.
 - Data: extremism score by `gender`.
 
