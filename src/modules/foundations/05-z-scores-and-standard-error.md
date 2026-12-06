@@ -88,7 +88,7 @@ This lesson works with the extremism score built in lesson 1.4: the mean of the 
 
 A **z-score** says how many standard deviations a value is above or below the mean. A z-score of 0 is the mean itself. A z-score of +1 is one SD above it, and −2 is two SDs below.
 
-You make a z-score in two moves. Subtract the mean, which tells you how far the value is from the mean and in which direction. Then divide by the SD, which turns that distance into a number of SDs.
+You make a z-score in two moves. First, take the mean away from the value. The result is how far the value is from the mean: positive if the value is above the mean, negative if it is below. Then divide that distance by the SD, which turns it into a number of SDs.
 
 <div class="fig ix" data-ix="stepper">
 <div class="ix-head"><span class="ix-title">Step through</span><span class="ix-hint">Turn five extremism scores into z-scores.</span></div>
