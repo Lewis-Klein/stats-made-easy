@@ -262,7 +262,7 @@ The significance level is the Type I error rate you accept. When the null hypoth
 The chance of a Type II error depends on how big the real difference is and on the size of the sample. The chance of detecting a difference that is really there is called **power**. Treat the 3,080 respondents as the population again. There, men really do score 0.31 points higher. Of 5,000 random samples of 25 men and 25 women, 47.1 per cent gave a significant difference. Samples of this size miss a difference this large more often than they find it. Of 5,000 samples of 100 men and 100 women, 96.3 per cent found it. The subset of 100 each in the shuffling figure, with p = 0.18, made a Type II error: it is one of the 3.7 per cent of samples of that size that miss. Lesson 5.6 shows how to work out the sample size a study needs.
 
 {% videos %}
-{% video "Hypothesis testing", "", "[YouTube video]" %}
+{% video "Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!", "0oc49DyA3hU", "StatQuest with Josh Starmer" %}
 {% endvideos %}
 
 ### Three common misreadings
