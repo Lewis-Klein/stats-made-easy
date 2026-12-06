@@ -519,7 +519,7 @@ svg.chart { display: block; width: 100%; max-width: 620px; height: auto; margin:
 
 /* On this page */
 .lesson-main h2[id], .lesson-main h3[id] { scroll-margin-top: 16px; }
-.onpage { margin-top: 24px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.onpage { margin-top: 24px; background: var(--bg); position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 .onpage summary { list-style: none; cursor: pointer; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 12px; }
 .onpage summary::-webkit-details-marker { display: none; }
 .onpage summary::after { content: " ▾"; }
