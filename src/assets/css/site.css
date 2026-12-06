@@ -500,6 +500,9 @@ svg.chart { display: block; width: 100%; max-width: 620px; height: auto; margin:
 .ch-key .k-bar::before { height: 10px; border: 0; background: var(--ch-bar); }
 .chart .ch-cut { stroke: var(--night); stroke-width: 2; }
 .ch-key .k-cut::before { border-top: 2px solid var(--night); }
+.chart .ch-slice { stroke: var(--paper); stroke-width: 1.5; }
+.chart .ch-slice.s1 { fill: var(--night); } .chart .ch-slice.s2 { fill: var(--night-line); } .chart .ch-slice.s3 { fill: #5F7C7E; } .chart .ch-slice.s4 { fill: var(--ch-bar); }
+.chart .ch-slice.s5 { fill: #C4D2D3; } .chart .ch-slice.s6 { fill: var(--line-2); } .chart .ch-slice.s7 { fill: #E4E9E9; }
 .chart .ch-curve { fill: none; stroke: var(--night); stroke-width: 2; stroke-dasharray: 2 3; }
 .ch-key .k-curve::before { border-top: 2px dotted var(--night); }
 @media (max-width: 640px) { .figscroll svg.chart { min-width: 480px; } }
