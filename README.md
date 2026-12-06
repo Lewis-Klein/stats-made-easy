@@ -70,7 +70,8 @@ Bar charts, histograms, boxplots and dot strips are inline `<svg class="chart">`
 ch-bar (ch-bar hi = the mode, or the bars a rule picks out)   ch-axis  ch-grid  ch-tick  ch-lab  ch-val  ch-note (.mean .med .sd)
 ch-mean (rust line)  ch-med (dashed ink line)  ch-sd (sand band)  ch-neg (impossible region)
 ch-box  ch-boxmed  ch-whisk  ch-out (outlier)  ch-dot  ch-ring  ch-fulcrum  ch-cut (a cut-off line)
-<div class="ch-key"><span class="k-mean">Mean</span><span class="k-med">Median</span> … k-sd k-box k-mode k-bar k-cut
+ch-curve (a fitted curve, such as a normal curve, drawn as a <polyline>; shaded areas under it use ch-sd)
+<div class="ch-key"><span class="k-mean">Mean</span><span class="k-med">Median</span> … k-sd k-box k-mode k-bar k-cut k-curve
 ```
 
 Chart elements can take `data-step` and `data-until` inside a stepper. Chart colours sit outside the colour code below. Always label the mean and median in text as well as colour.
