@@ -498,4 +498,6 @@ svg.chart { display: block; width: 100%; max-width: 620px; height: auto; margin:
 .ch-key .k-box::before { height: 10px; border: 1.5px solid var(--night); background: var(--line-3); width: 16px; }
 .ch-key .k-mode::before { height: 10px; border: 0; background: var(--night); }
 .ch-key .k-bar::before { height: 10px; border: 0; background: var(--ch-bar); }
+.chart .ch-cut { stroke: var(--night); stroke-width: 2; }
+.ch-key .k-cut::before { border-top: 2px solid var(--night); }
 @media (max-width: 640px) { .figscroll svg.chart { min-width: 480px; } }
