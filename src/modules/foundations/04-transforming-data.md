@@ -309,35 +309,18 @@ Seven items need reversing: the death penalty, tax cuts, military spending, sear
 
 ### A first look at reliability
 
-If the items measure one attitude, a respondent who scores high on one should tend to score high on the others. **Reliability** is the extent to which the items move together. The usual measure is **Cronbach's alpha**, which runs up to 1. Values of about 0.7 or above are usually taken as acceptable for a scale used in research. That threshold is a convention, not a law.
+If the items measure one attitude, a respondent who scores high on one should tend to score high on the others. **Reliability** is how far the items move together, and the usual measure is **Cronbach's alpha**. Alpha runs up to 1, and about 0.7 or above is usually taken as acceptable. That threshold is a convention.
 
-Alpha is also a check on reverse-coding. An item left in the wrong direction moves against the others and pulls alpha down.
+Here, alpha is useful as a check on your reverse-coding. An item left in the wrong direction moves against the others and pulls alpha down.
 
-| Scale | Items | Items reversed | Alpha, nothing reversed | Alpha, after reversing |
-|---|---|---|---|---|
-| Extremism score | 10 | All 10 | 0.94 | 0.94 |
-| Political leaning | 20 | 7 | 0.50 | 0.87 |
-| Sense of self | 6 | 2 | 0.34 | 0.69 |
+| Scale | Items reversed | Alpha, nothing reversed | Alpha, after reversing |
+|---|---|---|---|
+| Political leaning (20 items) | 7 | 0.50 | 0.87 |
+| Sense of self (6 items) | 2 | 0.34 | 0.69 |
 
-The ten violence items all run the same way in the file, so reversing all of them leaves alpha unchanged at 0.94. For political leaning, reversing the seven items lifts alpha from 0.50 to 0.87, the same value the original researchers reported for this scale. [CHECK: where the original 0.87 was reported.] For sense of self, reversing the two negatively worded items (“I am unsure about the opinion I have for myself” and “I am uncertain about what my future holds”) lifts alpha from 0.34 to 0.69.
+For political leaning, reversing the seven items lifts alpha from 0.50 to 0.87. For sense of self, reversing the two negatively worded items (“I am unsure about the opinion I have for myself” and “I am uncertain about what my future holds”) lifts it from 0.34 to 0.69. The ten violence items have an alpha of 0.94. They all run the same way, so reversing them changes the direction of the score but not its alpha.
 
-A high alpha does not prove that a scale measures what its name says. It shows that the items move together. A scale of twenty questions about one narrow topic can have a high alpha and still miss most of what “political leaning” means. Lesson 5.1 looks at alpha in more detail, including what each item adds and when to drop one. Three political leaning items (freedom of speech, euthanasia and pornography) relate only weakly to the other nineteen, and that lesson asks whether they belong.
-
-{% maths "What Cronbach's alpha compares." %}
-{% formula %}
-α = *k* ÷ (*k* − 1) × (1 − Σ*s*ᵢ² ÷ *s*ₜ²)
-{% endformula %}
-
-- *k* is the number of items.
-- *s*ᵢ² is the variance of item *i*, and Σ*s*ᵢ² adds up the variances of all the items.
-- *s*ₜ² is the variance of the total score, the sum of the items for each respondent.
-- When items move together, a respondent who is high on one is high on the others, so the totals spread out a lot. *s*ₜ² is then much larger than Σ*s*ᵢ², the ratio is small, and α is close to 1.
-- When items move independently, their highs and lows cancel out in the total. *s*ₜ² is then close to Σ*s*ᵢ², the ratio is close to 1, and α is close to 0.
-- An item in the wrong direction cancels out part of the others, which shrinks *s*ₜ² and lowers α.
-- *k* ÷ (*k* − 1) adjusts for the number of items, so that the top value is 1.
-
-Alpha also rises with the number of items. Twenty items that each relate weakly to the others can give a higher alpha than five that relate strongly.
-{% endmaths %}
+A high alpha shows that the items move together. It does not show that the scale measures what its name says. Lesson 5.1 covers alpha properly: how it is calculated, what each item adds and when to drop one.
 
 ## From a score to yes or no
 
