@@ -182,6 +182,10 @@ The log turns multiplication into addition. On the log scale, £1,000 to £10,00
 <p class="figcap">Histograms of household debt for the 2,682 screened respondents who gave an amount. Values computed from the data.</p>
 </div>
 
+{% videos %}
+{% video "Data transformation", "TY0NAPAWR3M", "[CHECK: channel]" %}
+{% endvideos %}
+
 The log changes what every number means, and three warnings follow from that.
 
 - **Means on the log scale are not means of debt.** The mean of log(debt + 1) is 1.32. Turned back into thousands of pounds, that is about £2,730. This is neither the mean debt (£8,270) nor the median (£2,000). Describe a variable to your reader on its original scale, and keep the log version for the method that needs it.
@@ -230,10 +234,6 @@ In the survey, the 1,044 respondents with no debt fill positions 1 to 1,044, so 
 ## Building a scale from several items
 
 A single survey question measures an attitude with a lot of noise. One respondent reads a word differently, another clicks the wrong box. Asking several questions about the same attitude and combining the answers gives a steadier measure. The combined variable is a **scale**, and each question in it is an **item**.
-
-{% videos %}
-{% video "[CHECK: video title]", "TY0NAPAWR3M", "[CHECK: channel]" %}
-{% endvideos %}
 
 Building a scale takes four decisions:
 
