@@ -35,7 +35,8 @@ Each lesson file has front matter (title, order, summary, dataset, keywords, pra
 - Make the page interactive wherever a reader can do something instead of reading about it: click a cell, sort items, step through a figure, guess before seeing an answer. Use the widgets in `src/assets/js/widgets.js` (see `README.md`, "Interactive building blocks"). Every widget must still read sensibly without JavaScript.
 - A worked `{% example %}` on the extremism data.
 - Say where the method sits on the decision map: which kind of variable it is for.
-- Add a "When the variable is a count" box where counts behave differently.
+- Add a "When the variable is a count" box where counts behave differently, using `{% countbox %}`.
+- Give each graph type or method its own `###` heading (for example "### Histograms"). The sidebar's "On this page" list is built from the headings.
 - Any lesson that runs a test states what the p-value cannot say about a self-selected sample.
 - Video placeholders: `{% video "Title", "", "[YouTube video]" %}`. Joshua adds the IDs. Put a video under the section it explains, not at the top of the page. One video per idea; do not add placeholders to fill space.
 

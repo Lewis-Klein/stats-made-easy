@@ -63,6 +63,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPairedShortcode("maths", (content, note = "Skip this if you just want to run and read the result.") =>
     flat(`<details class="maths"><summary><span class="sigma" aria-hidden="true">∑</span><span><span class="mtitle">The maths behind it <span class="optional">Optional</span></span><span class="mnote">${esc(note)}</span></span><span class="mtoggle"></span></summary><div class="mbody">\n${render(content)}</div></details>`)
   );
+  eleventyConfig.addPairedShortcode("countbox", (content, note = "How counts behave differently here.") =>
+    flat(`<details class="aside-box"><summary><span class="aicon" aria-hidden="true">n</span><span><span class="mtitle">When the variable is a count</span><span class="mnote">${esc(note)}</span></span><span class="mtoggle"></span></summary><div class="mbody">\n${render(content)}</div></details>`)
+  );
   eleventyConfig.addPairedShortcode("example", (content) => flat(`<div class="worked">\n${render(content)}</div>`));
   eleventyConfig.addPairedShortcode("steps", (content) => flat(`<div class="steps">\n${render(content)}</div>`));
   eleventyConfig.addPairedShortcode("formula", (content) => flat(`<div class="formula">${md.renderInline(dedent(content))}</div>`));

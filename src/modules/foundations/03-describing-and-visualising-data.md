@@ -77,7 +77,9 @@ A **bar chart** shows a frequency table as a graph. Each bar is one category, an
 
 ### Pie charts
 
-A **pie chart** shows the same frequencies as slices of a circle. The angle of each slice is its share of the total. Pie charts are common in reports and the media, but people judge angles and areas less accurately than lengths. Experiments on how people read graphs, starting with Cleveland and McGill (1984), found this repeatedly. When categories are close in size, a pie chart hides differences that a bar chart shows at once.
+A **pie chart** shows the same frequencies as slices of a circle. The angle of each slice is its share of the total. Pie charts are common in reports and the media, but most statisticians and data scientists avoid them. The reason is that people judge angles and areas less accurately than lengths. Experiments on how people read graphs, starting with Cleveland and McGill (1984), found this repeatedly. When categories are close in size, a pie chart hides differences that a bar chart shows at once.
+
+Jamovi's built-in analyses do not draw pie charts at all. You would need an add-on module to make one. You will meet pie charts in other people's work, so you need to know how to read them, but you will rarely need to draw one.
 
 <div class="fig ix" data-ix="picker">
 <div class="ix-head"><span class="ix-title">Try it</span><span class="ix-hint">Using the pie chart alone, put No party, the Brexit Party and the Conservatives in order of size. Then open the bar chart.</span></div>
@@ -97,7 +99,7 @@ A **pie chart** shows the same frequencies as slices of a circle. The angle of e
 <p class="figcap">The 2,552 screened respondents who answered the question. The ten smallest answers are combined as “All other answers”. The pie slices are in alphabetical order. Counts computed from the data.</p>
 </div>
 
-If you use a pie chart, keep it to a few categories that make up a meaningful whole, and print the percentages on it. In every other case, use a bar chart.
+Use a bar chart. If you are asked for a pie chart, keep it to a few categories that make up a meaningful whole, and print the percentages on it.
 
 ## Categories with an order
 
@@ -394,14 +396,13 @@ Each descriptive statistic has a graph that shows it, and in a report you should
 | Interval or ratio, roughly symmetric | Mean | SD | Histogram, with the mean and SD |
 | Interval or ratio, skewed | Median | IQR | Histogram and boxplot, with the median and IQR |
 
-Bar charts are for categories, and histograms are for continuous scales. A histogram of party codes would place the parties along a number line and give them an order they do not have. A pie chart can replace a bar chart only when there are a few categories. A dot plot can replace a histogram when you have a few dozen cases.
+Bar charts are for categories, and histograms are for continuous scales. A histogram of party codes would place the parties along a number line and give them an order they do not have. A pie chart is a weak substitute for a bar chart, even with a few categories. A dot plot can replace a histogram when you have a few dozen cases.
 
 This lesson draws one variable at a time. Graphs of two variables come with the methods that use them: clustered bar charts with crosstabs in lesson 2.1, the scatterplot in lesson 3.1 and side-by-side boxplots in lesson 3.3.
 
-<div class="fig">
-<p><b>When the variable is a count</b></p>
+{% countbox %}
 <p>Counts are often right-skewed, because many cases have none or one, and a few have many. The survey asked supporters of a party which of eight activities they had done for it, such as canvassing or donating. Of the 1,277 who answered the list, 403 reported none and 433 reported one. The mean is 1.5 activities and the median is 1. The SD is 1.75, larger than the mean, so mean − SD is below zero. A typical supporter did one activity or none. The mean of 1.5 describes the total shared out equally, not a typical supporter. A further 817 left the whole list blank, and lesson 1.1 showed that the file cannot tell you whether that means none. Lesson 1.4 builds this count as a variable.</p>
-</div>
+{% endcountbox %}
 
 ## Where this lesson sits on the decision map
 

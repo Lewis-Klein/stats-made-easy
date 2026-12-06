@@ -79,6 +79,12 @@ Chart elements can take `data-step` and `data-until` inside a stepper. Chart col
 
 Colour code for grids, held across lessons: amber = case/row, teal = variable/column, coral = problem or missing, green = fixed.
 
+### Count boxes and the contents list
+
+`{% countbox %} … {% endcountbox %}` makes a collapsible "When the variable is a count" box, styled like the maths box. An optional first argument replaces the one-line note under the title.
+
+The "On this page" list in the lesson sidebar is built by `site.js` from the `##` and `###` headings of the open tab. Headings inside figures, maths boxes and count boxes are left out. Give every graph or method its own `###` heading so readers can jump to it.
+
 ### Adding a new lesson
 
 ```

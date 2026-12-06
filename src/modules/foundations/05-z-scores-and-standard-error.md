@@ -240,10 +240,9 @@ The cost of getting this wrong is concrete. A respondent with an extremism score
 
 Formal tests of normality exist, and lesson 6.1 covers checking assumptions. In samples of thousands they flag departures too small to matter, so the histogram and the comparison with the 68-95-99.7 rule are the first things to look at.
 
-<div class="fig">
-<p><b>When the variable is a count</b></p>
+{% countbox %}
 <p>Counts that are mostly small are not normal, and cannot be. A count cannot go below 0, and when most cases sit at 0, 1 or 2, the distribution is cut off at one end. <code>pol_count</code>, the number of party activities from lesson 1.4, has a mean of 1.52 and an SD of 1.75. Two SDs below the mean is −1.98, a number of activities nobody can do. A normal curve with that mean and SD puts 19.2 per cent of its area below 0. In the data, 31.6 per cent of the 1,277 respondents did no activities at all. Large counts, such as crimes recorded in a city in a year, can come close to normal. Small counts call for the methods in lesson 4.2.</p>
-</div>
+{% endcountbox %}
 
 ## The standard error
 

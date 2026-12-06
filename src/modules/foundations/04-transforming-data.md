@@ -143,10 +143,9 @@ Respondents who supported a party saw a list of eight activities, such as canvas
 
 The sum only makes sense for people who answered the list. Respondents who supported no party never saw it. Of those who did see it, 817 left every item blank, and lesson 1.1 showed that the file cannot tell you whether that means none. If you let the software treat those blanks as 0, 817 people get a count of 0 that they never gave. So `pol_count` is missing for them, and the count describes the 1,277 who answered.
 
-<div class="fig">
-<p><b>When the variable is a count</b></p>
+{% countbox %}
 <p><code>pol_count</code> is a count: whole numbers from 0 to 8, piled up at the low end. 403 respondents did none of the activities and 433 did one. The mean is 1.52 and the median is 1. The variance is 3.06, about twice the mean. In counts of events, a variance well above the mean is common, because a few people do many things while most do few. Lesson 4.2 returns to this when the count becomes the outcome of a regression.</p>
-</div>
+{% endcountbox %}
 
 ### Counts to rates
 

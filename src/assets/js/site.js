@@ -59,6 +59,52 @@
       tabbar.appendChild(b);
       return b;
     });
+    // ---------- On this page ----------
+    var onpage = $(".onpage"), tocHeads = [], tocLinks = [];
+    var slug = function (t) { return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+    var buildToc = function (panel) {
+      if (!onpage) return;
+      var ol = $("ol", onpage); ol.innerHTML = "";
+      tocHeads = $$("h2, h3", panel).filter(function (h) { return !h.closest("details, .fig, .quiz"); });
+      tocLinks = tocHeads.map(function (h) {
+        if (!h.id) {
+          var base = slug(h.textContent) || "section", id = base, n = 2;
+          while (document.getElementById(id)) id = base + "-" + n++;
+          h.id = id;
+        }
+        var li = document.createElement("li");
+        if (h.tagName === "H3") li.className = "sub";
+        var a = document.createElement("a");
+        a.href = "#" + h.id; a.textContent = h.textContent;
+        li.appendChild(a); ol.appendChild(li);
+        return a;
+      });
+      onpage.hidden = tocHeads.length < 2;
+      spy();
+    };
+    var spy = function () {
+      var cur = -1;
+      tocHeads.forEach(function (h, i) { if (h.getBoundingClientRect().top < 120) cur = i; });
+      tocLinks.forEach(function (a, i) { a.setAttribute("aria-current", i === cur ? "true" : "false"); });
+    };
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { spy(); ticking = false; });
+    }, { passive: true });
+    // On narrow screens the sidebar falls below the lesson, so the list moves above the lesson body
+    if (onpage) {
+      var wide = window.matchMedia("(min-width: 901px)"), home = onpage.parentNode, homeNext = onpage.nextSibling;
+      var place = function () {
+        if (wide.matches) { if (onpage.parentNode !== home) home.insertBefore(onpage, homeNext); onpage.open = true; }
+        else { var lb = $(".lesson-body"); if (onpage.nextSibling !== lb) lb.parentNode.insertBefore(onpage, lb); onpage.open = false; }
+      };
+      place();
+      if (wide.addEventListener) wide.addEventListener("change", place);
+    }
+    if (onpage) onpage.addEventListener("click", function (e) {
+      if (e.target.tagName === "A" && !window.matchMedia("(min-width: 901px)").matches) onpage.open = false;
+    });
     var show = function (id, push) {
       panels.forEach(function (p, i) {
         var on = p.getAttribute("data-tab") === id;
@@ -67,6 +113,7 @@
         buttons[i].tabIndex = on ? 0 : -1;
       });
       if (push) history.replaceState(null, "", "#" + id);
+      buildToc(panels.filter(function (p) { return p.getAttribute("data-tab") === id; })[0]);
     };
     buttons.forEach(function (b, i) {
       b.addEventListener("click", function () { show(panels[i].getAttribute("data-tab"), true); });
@@ -78,7 +125,10 @@
       });
     });
     var start = location.hash.slice(1);
-    show(panels.some(function (p) { return p.getAttribute("data-tab") === start; }) ? start : panels[0].getAttribute("data-tab"));
+    var isTab = panels.some(function (p) { return p.getAttribute("data-tab") === start; });
+    show(isTab ? start : panels[0].getAttribute("data-tab"));
+    // A link to a section heading: scroll to it once the headings have ids
+    if (start && !isTab) { var target = document.getElementById(start); if (target) target.scrollIntoView(); }
   }
 
   // ---------- Copy buttons on code ----------
