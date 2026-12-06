@@ -86,9 +86,7 @@ This lesson works with the extremism score built in lesson 1.4: the mean of the 
 
 ## Z-scores: distance in standard deviations
 
-This section works out the z-score of a single value. The next section does the same for every value of a variable at once.
-
-A **z-score** says how many standard deviations a value is above or below the mean. A z-score of 0 is the mean itself. A z-score of +1 is one SD above it, and −2 is two SDs below.
+A **z-score** says how many standard deviations a value is above or below the mean. A z-score of 0 is the mean itself. A z-score of +1 is one SD above it, and −2 is two SDs below. A z-score belongs to one value. Standardising, covered next, gives every value of a variable its z-score.
 
 You make a z-score in two moves. First, take the mean away from the value. The result is how far the value is from the mean: positive if the value is above the mean, negative if it is below. Then divide that distance by the SD, which turns it into a number of SDs.
 
@@ -130,7 +128,7 @@ For a value *x* from a variable with mean *x̄* and standard deviation *s*,
 
 ## Standardising a whole variable
 
-The previous section worked out z-scores for single values. Doing the same for every value of a variable, and keeping the results as a new variable, is called **standardising**. The new variable always has a mean of 0 and an SD of 1, whatever the original unit was.
+So far you have worked out z-scores for single values. Doing the same for every value of a variable, and keeping the results as a new variable, is called **standardising**. The new variable always has a mean of 0 and an SD of 1, whatever the original unit was.
 
 Standardising changes the unit and nothing else. Every case keeps its place in the order, and the distances between cases keep their sizes relative to each other. Lesson 1.4 sorted transformations by what they keep. Standardising keeps both the order and the distances. So the shape of the distribution does not change.
 
