@@ -82,13 +82,19 @@ A **pie chart** shows the same frequencies as slices of a circle. The angle of e
 Jamovi's built-in analyses do not draw pie charts at all. You would need an add-on module to make one. You will meet pie charts in other people's work, so you need to know how to read them, but you will rarely need to draw one.
 
 <div class="fig ix" data-ix="picker">
-<div class="ix-head"><span class="ix-title">Try it</span><span class="ix-hint">Using the pie chart alone, put No party, the Brexit Party and the Conservatives in order of size. Then open the bar chart.</span></div>
-<div class="pk-btns"><button data-pick="pie">Pie chart</button><button data-pick="bar">Bar chart</button></div>
+<div class="ix-head"><span class="ix-title">Try it</span><span class="ix-hint">Using the pie chart alone, put No party, the Brexit Party and the Conservatives in order of size. Then add the percentages, and compare with the bar chart.</span></div>
+<div class="pk-btns"><button data-pick="pie">Pie chart</button><button data-pick="pct">With percentages</button><button data-pick="bar">Bar chart</button></div>
 <div data-panel="pie">
 <div class="figscroll">
 <svg class="chart" viewBox="0 0 520 340" role="img" aria-label="Pie chart of the party respondents support, slices in alphabetical order, with no numbers shown."><path class="ch-slice s1" d="M260,170 L260.0,50.0 A120,120 0 0 1 356.8,99.0 Z"/><path class="ch-slice s2" d="M260,170 L356.8,99.0 A120,120 0 0 1 374.0,132.5 Z"/><path class="ch-slice s3" d="M260,170 L374.0,132.5 A120,120 0 0 1 341.4,258.1 Z"/><path class="ch-slice s4" d="M260,170 L341.4,258.1 A120,120 0 0 1 197.9,272.7 Z"/><path class="ch-slice s5" d="M260,170 L197.9,272.7 A120,120 0 0 1 144.1,201.2 Z"/><path class="ch-slice s6" d="M260,170 L144.1,201.2 A120,120 0 0 1 178.1,82.3 Z"/><path class="ch-slice s7" d="M260,170 L178.1,82.3 A120,120 0 0 1 260.0,50.0 Z"/><text class="ch-lab" x="320.6" y="54.5" text-anchor="start">Conservative</text><text class="ch-lab" x="379.2" y="112.7" text-anchor="start">Green Party</text><text class="ch-lab" x="389.7" y="207.6" text-anchor="start">No party</text><text class="ch-lab" x="273.5" y="307.3" text-anchor="middle">Labour</text><text class="ch-lab" x="152.9" y="254.6" text-anchor="end">Liberal Democrats</text><text class="ch-lab" x="131.2" y="137.2" text-anchor="end">Brexit Party</text><text class="ch-lab" x="210.9" y="49.3" text-anchor="end">All other answers</text></svg>
 </div>
-<p>No numbers are shown, as in many published pie charts. Rank the three groups before you open the bar chart.</p>
+<p>No numbers are shown, as in many published pie charts. Rank the three groups before you add the percentages.</p>
+</div>
+<div data-panel="pct">
+<div class="figscroll">
+<svg class="chart" viewBox="0 0 520 340" role="img" aria-label="The same pie chart with the percentage of respondents printed next to each slice."><path class="ch-slice s1" d="M260,170 L260.0,50.0 A120,120 0 0 1 356.8,99.0 Z"/><path class="ch-slice s2" d="M260,170 L356.8,99.0 A120,120 0 0 1 374.0,132.5 Z"/><path class="ch-slice s3" d="M260,170 L374.0,132.5 A120,120 0 0 1 341.4,258.1 Z"/><path class="ch-slice s4" d="M260,170 L341.4,258.1 A120,120 0 0 1 197.9,272.7 Z"/><path class="ch-slice s5" d="M260,170 L197.9,272.7 A120,120 0 0 1 144.1,201.2 Z"/><path class="ch-slice s6" d="M260,170 L144.1,201.2 A120,120 0 0 1 178.1,82.3 Z"/><path class="ch-slice s7" d="M260,170 L178.1,82.3 A120,120 0 0 1 260.0,50.0 Z"/><text class="ch-lab" x="320.6" y="54.5" text-anchor="start">Conservative <tspan class="ch-val">14.9%</tspan></text><text class="ch-lab" x="379.2" y="112.7" text-anchor="start">Green Party <tspan class="ch-val">5.0%</tspan></text><text class="ch-lab" x="389.7" y="207.6" text-anchor="start">No party <tspan class="ch-val">18.2%</tspan></text><text class="ch-lab" x="273.5" y="307.3" text-anchor="middle">Labour <tspan class="ch-val">20.5%</tspan></text><text class="ch-lab" x="152.9" y="254.6" text-anchor="end">Liberal Democrats <tspan class="ch-val">12.1%</tspan></text><text class="ch-lab" x="131.2" y="137.2" text-anchor="end">Brexit Party <tspan class="ch-val">17.2%</tspan></text><text class="ch-lab" x="210.9" y="49.3" text-anchor="end">All other answers <tspan class="ch-val">12.0%</tspan></text></svg>
+</div>
+<p>With the percentages printed, you can rank the three groups: No party (18.2 per cent), the Brexit Party (17.2) and the Conservatives (14.9). But you are now reading the numbers, not the slices. The picture adds little that the labels do not already tell you.</p>
 </div>
 <div data-panel="bar">
 <div class="figscroll">
@@ -96,10 +102,10 @@ Jamovi's built-in analyses do not draw pie charts at all. You would need an add-
 </div>
 <p>The bar chart puts the three in order at a glance: No party (464), the Brexit Party (440) and the Conservatives (381). In the pie chart, the No party and Brexit Party slices differ by about 3 degrees, and they do not sit next to each other.</p>
 </div>
-<p class="figcap">The 2,552 screened respondents who answered the question. The ten smallest answers are combined as “All other answers”. The pie slices are in alphabetical order. Counts computed from the data.</p>
+<p class="figcap">The 2,552 screened respondents who answered the question. The ten smallest answers are combined as “All other answers”. The pie slices are in alphabetical order. Percentages are valid per cent, as in the frequency table. Counts computed from the data.</p>
 </div>
 
-Use a bar chart. If you are asked for a pie chart, keep it to a few categories that make up a meaningful whole, and print the percentages on it.
+Use a bar chart. If you are asked for a pie chart, keep it to a few categories that make up a meaningful whole, and print the percentages on it, as in the second view above.
 
 ## Categories with an order
 
