@@ -4,8 +4,8 @@ order: 6
 status: draft
 summary: "Confidence intervals, test statistics and p-values, what they can tell you, and why significance is not size."
 dataset: extremism
-keywords: [sample, population, statistic, parameter, random sample, self-selected sample, confidence interval, 95 per cent, margin of error, null hypothesis, alternative hypothesis, two-sided test, significance level, alpha, test statistic, standard error of a difference, p-value, statistical significance, 0.05, reject, fail to reject, Type I error, Type II error, power, effect size, Cohen's d, significance is not size, decision map]
-practice: "Compare the extremism score of respondents under 40 with those aged 40 and over. Work out each group's mean and SE, the difference, the SE of the difference and the test statistic. Give a 95 per cent confidence interval for the difference and Cohen's d. Write two sentences: one saying whether there is a difference, and one saying how big it is."
+keywords: [sample, population, statistic, parameter, random sample, self-selected sample, confidence interval, 95 per cent, margin of error, null hypothesis, alternative hypothesis, two-sided test, significance level, alpha, test statistic, standard error of a difference, p-value, statistical significance, 0.05, reject, fail to reject, Type I error, Type II error, power, effect size, significance is not size, decision map]
+practice: "Compare the extremism score of respondents under 40 with those aged 40 and over. Work out each group's mean and SE, the difference, the SE of the difference and the test statistic. Give a 95 per cent confidence interval for the difference. Write two sentences: one saying whether there is a difference, and one saying how big it is."
 quiz:
   - q: "From a random sample of 100 extremism scores you get a 95 per cent confidence interval of 0.22 to 0.43. Which statement is right?"
     answer: 3
@@ -40,17 +40,17 @@ quiz:
         why: "This is the same misreading turned round. The p-value is not the probability of any hypothesis."
       - text: "Men score 9 per cent higher than women"
         why: "The p-value says nothing about the size of the difference. The difference here is 0.31 points."
-  - q: "Study A finds a difference with p < 0.001 and Cohen's d = 0.06. Study B finds a difference with p = 0.03 and d = 0.66. Which statement is right?"
+  - q: "Study A, with 30,000 respondents, finds that men score 0.03 points higher than women, p < 0.001. Study B, with 60 respondents, finds that men score 0.40 points higher, p = 0.03. Which statement is right?"
     answer: 2
     options:
       - text: "Study A found the more important difference, because its p-value is smaller"
         why: "A smaller p-value means stronger evidence against no difference. It does not mean a larger difference."
       - text: "The two studies cannot be compared, because they have different p-values"
-        why: "Effect sizes can be compared across studies. That is what they are for."
-      - text: "Study B found the larger difference. Study A's tiny p-value most likely comes from a very large sample"
-        why: "Right. d = 0.06 is a very small difference. In the full extremism data, any difference of 0.06 SDs or more would come out significant."
+        why: "The differences themselves can be compared. Both are in points on the same score."
+      - text: "Study B found the larger difference. Study A's tiny p-value comes from its very large sample"
+        why: "Right. With 30,000 respondents the SE is tiny, so even a difference of 0.03 points is many SEs from zero."
       - text: "Study A found the larger difference, because both are significant and A is more significant"
-        why: "Significance is not size. The effect size is the answer to how big a difference is."
+        why: "Significance is not size. The size of the difference is a separate question."
   - q: "Men in the full sample score 0.31 points higher than women, with p < 0.001. The sample chose itself through social media. Which conclusion is justified?"
     answer: 3
     options:
@@ -294,35 +294,21 @@ The test statistic is the difference divided by its SE, and the SE shrinks as th
 </div>
 </div>
 
-The simplest effect size is the difference itself, in the variable's own unit: men score 0.31 points higher, with a 95 per cent interval of 0.27 to 0.35. When the unit has no natural meaning, as with a 0 to 4 score, the difference can be measured in standard deviations instead. This is **Cohen's d**: the difference between the means divided by the SD of the scores within the groups. Unlike the test statistic, it does not grow with the sample, because the SD of the scores does not shrink as more people answer.
-
-For men against women, the SD within the groups is 0.65, so d = 0.31 ÷ 0.65 = 0.48. The difference between the average man and the average woman is about half the typical spread of scores within either group. Cohen suggested reading d = 0.2 as small, 0.5 as medium and 0.8 as large. He meant these as rough guides for when nothing better is available. A difference matters according to what it means in its field, not according to a fixed label.
+An effect size describes how big a difference or association is, in a way that does not depend on the size of the sample. The simplest effect size is the difference itself, in the variable's own unit: men score 0.31 points higher than women, with a 95 per cent interval of 0.27 to 0.35. Later lessons introduce named effect sizes, starting with measures of the strength of an association between categories in lesson 2.3. Lesson 5.6 covers effect sizes for comparing groups.
 
 The table shows the two questions coming apart. Each row has the same difference, 0.31 points, and the same spread of scores. Only the size of the survey changes.
 
-| Men and women in the survey | Difference (points) | 95% interval | Cohen's d | Test statistic | p-value |
-|---|---|---|---|---|---|
-| 10 and 10 | 0.31 | −0.26 to 0.88 | 0.48 | 1.07 | 0.28 |
-| 25 and 25 | 0.31 | −0.05 to 0.67 | 0.48 | 1.70 | 0.09 |
-| 100 and 100 | 0.31 | 0.13 to 0.49 | 0.48 | 3.39 | < 0.001 |
-| 1,000 and 1,000 | 0.31 | 0.25 to 0.37 | 0.48 | 10.73 | < 0.001 |
-| **2,079 and 1,001 (the survey)** | **0.31** | **0.27 to 0.35** | **0.48** | **14.6** | **< 0.001** |
+| Men and women in the survey | Difference (points) | 95% interval | Test statistic | p-value |
+|---|---|---|---|---|
+| 10 and 10 | 0.31 | −0.26 to 0.88 | 1.07 | 0.28 |
+| 25 and 25 | 0.31 | −0.05 to 0.67 | 1.70 | 0.09 |
+| 100 and 100 | 0.31 | 0.13 to 0.49 | 3.39 | < 0.001 |
+| 1,000 and 1,000 | 0.31 | 0.25 to 0.37 | 10.73 | < 0.001 |
+| **2,079 and 1,001 (the survey)** | **0.31** | **0.27 to 0.35** | **14.6** | **< 0.001** |
 
-The first four rows are worked out, not observed. They use the survey's difference and its pooled SD of 0.65 (see the maths box below) with equal numbers of men and women. The last row is the survey itself.
+The first four rows are worked out, not observed. They use the survey's difference and spread of scores with equal numbers of men and women. The last row is the survey itself.
 
-Cohen's d is the same in every row. The p-value falls from 0.28 to far below 0.001 only because the survey grows, and the interval narrows for the same reason. Report the two answers together: the effect size with its confidence interval says how big the difference is, and the p-value says whether chance could explain it.
-
-{% maths "Cohen's d as a formula." %}
-For two groups with means *x̄*₁ and *x̄*₂, SDs *s*₁ and *s*₂, and sizes *n*₁ and *n*₂,
-
-{% formula %}
-*d* = (*x̄*₁ − *x̄*₂) ÷ *s*ₚ, where *s*ₚ = √( ((*n*₁ − 1)*s*₁² + (*n*₂ − 1)*s*₂²) ÷ (*n*₁ + *n*₂ − 2) )
-{% endformula %}
-
-- *s*ₚ is the **pooled SD**: an average of the two groups' variances, weighted by their size, then square-rooted. For men and women it is 0.65.
-- *d* uses the SD of the scores, *s*ₚ. The test statistic uses the SE of the difference. That is the whole difference between them. The SE shrinks with √*n*, the SD does not.
-- The two are linked: for two groups of equal size *n*, the test statistic is about *d* × √(*n* ÷ 2). The same *d* gives a larger test statistic in a larger sample.
-{% endmaths %}
+The difference is the same in every row. The p-value falls from 0.28 to far below 0.001 only because the survey grows, and the interval narrows for the same reason. Report the two answers together: the size of the difference with its confidence interval says how big it is, and the p-value says whether chance could explain it.
 
 ## What a test cannot say about this sample
 
@@ -341,9 +327,8 @@ So read the results in two parts. Among these respondents, men score 0.31 points
 4. Find the difference and its SE. The difference is 0.31 points. Its SE is √(0.016² + 0.014²) = 0.021.
 5. Build the confidence interval: 0.31 ± 1.96 × 0.021, from 0.27 to 0.35.
 6. Compute the test statistic and the p-value: 0.31 ÷ 0.021 = 14.6, so p is far below 0.001. The p-value is below α, so reject the null hypothesis.
-7. Compute the effect size: d = 0.31 ÷ 0.65 = 0.48, close to Cohen's guide for a medium difference.
-8. Write it up: "Men scored higher than women on the extremism score (0.50 against 0.19; difference 0.31 points, 95% CI 0.27 to 0.35, d = 0.48, p < 0.001)."
-9. Add the limit. The respondents chose themselves, so the p-value rules out chance in the selection of respondents, not bias in who chose to answer.
+7. Write it up: "Men scored higher than women on the extremism score (0.50 against 0.19; difference 0.31 points, 95% CI 0.27 to 0.35, p < 0.001)."
+8. Add the limit. The respondents chose themselves, so the p-value rules out chance in the selection of respondents, not bias in who chose to answer.
 {% endexample %}
 
 ## Where this lesson sits on the decision map
