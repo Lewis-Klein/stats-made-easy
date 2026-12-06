@@ -250,6 +250,15 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 .codehead { display: flex; justify-content: space-between; align-items: center; background: #1E2A2B; color: #B9C6C6; font-size: 13px; padding: 10px 16px; font-family: var(--mono); }
 .codehead .copy { background: transparent; border: 1px solid #3B4A4B; color: #D8E2E2; border-radius: 6px; height: 32px; padding: 0 12px; font: inherit; font-family: var(--sans); font-size: 13px; cursor: pointer; }
 .codefile pre { margin: 0; padding: 20px; background: #142021; color: #E6EDED; font-family: var(--mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
+/* Code output: a ```text fenced block straight after a codefile */
+.lesson-main pre:has(> code.language-text) { margin-top: 12px; margin-bottom: 24px; padding: 14px 20px 16px; background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; color: var(--ink); overflow-x: auto; }
+.lesson-main pre:has(> code.language-text)::before { content: "Output"; display: block; margin-bottom: 6px; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+/* Exercise solution toggle: <details class="solution"> */
+.solution { margin: 16px 0 32px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper); overflow: hidden; }
+.solution > summary { cursor: pointer; padding: 14px 20px; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--teal); }
+.solution > :not(summary) { margin-left: 20px; margin-right: 20px; }
+.solution[open] { padding-bottom: 8px; }
+.solution[open] > summary { border-bottom: 1px solid var(--line-2); margin-bottom: 16px; }
 .lesson-main :not(pre) > code { font-family: var(--mono); font-size: .92em; background: #EFEFEA; padding: 1px 5px; border-radius: 4px; }
 .btnrow { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
 .btnrow a { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line-2); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 14px; background: var(--paper); }
