@@ -84,11 +84,11 @@ The standard deviation is a ruler. A z-score uses it to measure how far one case
 
 This lesson works with the extremism score built in lesson 1.4: the mean of the ten violence items, reversed so that 0 means rejecting violence and 4 means supporting it. 3,104 screened respondents have a score. It has a mean of 0.40, a median of 0 and an SD of 0.67.
 
-## Distance in standard deviations
+## Z-scores: distance in standard deviations
 
-A **z-score** says how many standard deviations a value is above or below the mean. A z-score of 0 is the mean itself. A z-score of +1 is one SD above it, and −2 is two SDs below.
+To compare this respondent's age with their extremism score, we need to put both on the same scale. A **z-score** does this. It tells you how many standard deviations a value sits above or below the mean of its variable. A z-score of 0 means the value is the mean, a z-score of +1 means it is one SD above the mean, and a z-score of −2 means it is two SDs below. Each z-score belongs to a single value. In the next section we give every value of a variable its own z-score.
 
-You make a z-score in two moves. Subtract the mean, which tells you how far the value is from the mean and in which direction. Then divide by the SD, which turns that distance into a number of SDs.
+Working out a z-score takes two steps. First, take the mean away from the value. This gives you the distance between the value and the mean in the variable's own unit, so in years for age and in score points for the extremism score. The result is positive when the value lies above the mean and negative when it lies below. Second, divide this distance by the SD. Lesson 1.3 described the SD as the typical distance of a value from the mean, so dividing by it tells you how many of these typical distances separate the value from the mean.
 
 <div class="fig ix" data-ix="stepper">
 <div class="ix-head"><span class="ix-title">Step through</span><span class="ix-hint">Turn five extremism scores into z-scores.</span></div>
@@ -106,9 +106,9 @@ You make a z-score in two moves. Subtract the mean, which tells you how far the 
 <p class="figcap">The five scores are example points on the scale, not respondents. Mean 0.40 and SD 0.67 for the 3,104 screened respondents with an extremism score, computed from the data.</p>
 </div>
 
-The respondent from the opening can now be placed on both variables. Age has a mean of 50.5 and an SD of 16.3, so an age of 70 has a z-score of (70 − 50.5) ÷ 16.3 = 1.20. An extremism score of 2.0 has a z-score of 2.39. Relative to how spread out each variable is, the extremism score is the more unusual of the two.
+We can now go back to the respondent from the start of the lesson. Age has a mean of 50.5 and an SD of 16.3, so an age of 70 gives a z-score of (70 − 50.5) ÷ 16.3 = 1.20. The extremism score of 2.0 gives a z-score of 2.39. Measured against how spread out each variable is, this respondent is much further from the average respondent on the extremism score than on age.
 
-A z-score has no fixed range. The lowest extremism score, 0, has a z-score of −0.60, because the mean sits close to the bottom of the scale. The highest, 4, has a z-score of 5.38. For age, the z-scores run from −2.00 for the youngest respondents to 2.12 for the oldest.
+Unlike the original scores, z-scores have no fixed range. Where they fall depends on where the mean sits within the scale. The mean extremism score sits close to the bottom of its scale, so the lowest possible score, 0, has a z-score of only −0.60, while the highest, 4, has a z-score of 5.38. Age is spread more evenly around its mean, and its z-scores run from −2.00 for the youngest respondents to 2.12 for the oldest.
 
 {% maths "The z-score as a formula." %}
 For a value *x* from a variable with mean *x̄* and standard deviation *s*,
@@ -126,11 +126,11 @@ For a value *x* from a variable with mean *x̄* and standard deviation *s*,
 {% video "Z-scores, standardization and the standard normal distribution", "2tuBREK_mgE", "Simple Learning Pro" %}
 {% endvideos %}
 
-## Standardising a variable
+## Standardising a whole variable
 
-Turning every value of a variable into a z-score is called **standardising**. The new variable always has a mean of 0 and an SD of 1, whatever the original unit was.
+So far we have worked out z-scores one value at a time. If you do this for every value of a variable and save the results as a new variable, you have **standardised** the variable. Whatever unit you started with, the standardised variable always has a mean of 0 and an SD of 1.
 
-Standardising changes the unit and nothing else. Every case keeps its place in the order, and the distances between cases keep their sizes relative to each other. Lesson 1.4 sorted transformations by what they keep. The z-score keeps both the order and the distances. So the shape of the distribution does not change.
+Standardising changes the unit and leaves everything else as it was. Every respondent keeps their place in the order, and the gaps between respondents stay the same size relative to each other. In the terms of lesson 1.4, standardising keeps both the order and the distances. Because of this, the shape of the distribution does not change.
 
 <div class="fig ix" data-ix="stepper">
 <div class="ix-head"><span class="ix-title">Step through</span><span class="ix-hint">Standardise the extremism score and watch what changes.</span></div>
@@ -143,9 +143,9 @@ Standardising changes the unit and nothing else. Every case keeps its place in t
 <p class="figcap">Histogram of the extremism score, bars 0.1 wide, for the 3,104 screened respondents who answered at least one violence item. Values computed from the data.</p>
 </div>
 
-The standardised extremism score is as right-skewed as the original. Half the respondents share the lowest value, now −0.60, and the tail runs out to 5.38. Standardising never turns a skewed variable into a normal one.
+The standardised extremism score is therefore just as right-skewed as the original. Half the respondents still share the lowest value, which is now −0.60, and the tail still runs out to 5.38. Standardising a skewed variable does not make it normal, and you should not read a z-score as if it came from a normal distribution until you have checked the shape of the variable.
 
-Standardising is useful when you want to compare variables measured in different units, or to report a score whose own scale has no natural meaning. The extremism score is one way to build the outcome for a report: lesson 1.4 built it as a mean, and its z-score version says how far each respondent sits from the average respondent in this sample. A z-score is always relative to the sample it was computed in. A z-score of 0 means average for these respondents, not for UK adults.
+Standardising is useful in two situations. The first is when you want to compare variables measured in different units, as with age and the extremism score above. The second is when a score's own scale has no natural meaning. A mean of 0.40 on a scale from 0 to 4 says little on its own, whereas a z-score tells you how far each respondent sits from the average respondent. This makes the standardised extremism score one option for the outcome in a report, alongside the mean score built in lesson 1.4. Keep in mind that a z-score is always relative to the sample it was calculated from. A z-score of 0 means average for these respondents, not average for UK adults.
 
 ## The normal distribution
 
