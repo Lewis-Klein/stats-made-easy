@@ -1,8 +1,8 @@
 ---
-title: "Categorical predictors and a second predictor"
+title: "How strong is the association?"
 order: 3
 status: draft
-summary: "Dummy variables, group comparisons as regression, and what holding another variable constant means."
+summary: "Phi, Cramér's V, the odds ratio from a 2×2 table, and Kendall's tau-b for ordered categories."
 dataset: extremism
 keywords: []
 practice: ""

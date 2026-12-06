@@ -11,10 +11,32 @@
     }
   },
   {
-    "slug": "relationships",
+    "slug": "categorical-data",
     "level": "Beginner",
-    "title": "Relationships and models",
-    "sub": "Associations between categories, correlation and regression, and models for yes/no outcomes.",
+    "title": "Categorical data",
+    "sub": "Crosstabs, chi-square and how strongly two categorical variables are associated.",
+    "software": {
+      "jamovi": true,
+      "python": true,
+      "julia": false
+    }
+  },
+  {
+    "slug": "correlation-and-regression",
+    "level": "Beginner",
+    "title": "Correlation and regression",
+    "sub": "Correlation, the regression line, categorical predictors and holding a second predictor constant.",
+    "software": {
+      "jamovi": true,
+      "python": true,
+      "julia": false
+    }
+  },
+  {
+    "slug": "yes-no-and-count-outcomes",
+    "level": "Intermediate",
+    "title": "Yes/no and count outcomes",
+    "sub": "Logistic regression, models for counts, and which model fits which kind of outcome.",
     "software": {
       "jamovi": true,
       "python": true,
@@ -36,7 +58,7 @@
     "slug": "regression",
     "level": "Intermediate",
     "title": "Regression in depth",
-    "sub": "Checking a model, interactions, comparing models and outcomes that are counts.",
+    "sub": "Checking a model, interactions, comparing models and reporting the results.",
     "software": {
       "jamovi": true,
       "python": true,

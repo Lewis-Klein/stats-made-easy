@@ -100,4 +100,4 @@ The preview reloads when you save a file. Press Ctrl+C to stop it.
 ## Placeholders still to fill
 
 - Dataset link and files in `src/_data/datasets.json`
-- Module 6 title, description and lessons
+- Further modules beyond Module 7 (shown as the "Planned content" card, `src/_data/planned.json`)

@@ -1,8 +1,8 @@
 ---
-title: "Logistic regression"
-order: 4
+title: "The regression line"
+order: 2
 status: draft
-summary: "Models for yes/no outcomes, odds and odds ratios, and which model fits which kind of outcome."
+summary: "Intercept, slope, prediction, residuals, least squares and R²."
 dataset: extremism
 keywords: []
 practice: ""

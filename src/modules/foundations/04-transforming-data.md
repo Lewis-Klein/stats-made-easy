@@ -145,7 +145,7 @@ The sum only makes sense for people who answered the list. Respondents who suppo
 
 <div class="fig">
 <p><b>When the variable is a count</b></p>
-<p><code>pol_count</code> is a count: whole numbers from 0 to 8, piled up at the low end. 403 respondents did none of the activities and 433 did one. The mean is 1.52 and the median is 1. The variance is 3.06, about twice the mean. In counts of events, a variance well above the mean is common, because a few people do many things while most do few. Lesson 4.4 returns to this when the count becomes the outcome of a regression.</p>
+<p><code>pol_count</code> is a count: whole numbers from 0 to 8, piled up at the low end. 403 respondents did none of the activities and 433 did one. The mean is 1.52 and the median is 1. The variance is 3.06, about twice the mean. In counts of events, a variance well above the mean is common, because a few people do many things while most do few. Lesson 4.2 returns to this when the count becomes the outcome of a regression.</p>
 </div>
 
 ### Counts to rates
@@ -229,7 +229,7 @@ To turn a log value back into the original unit, reverse the steps. For the natu
 <p class="figcap">Invented values, chosen to show ties.</p>
 </div>
 
-In the survey, the 1,044 respondents with no debt fill positions 1 to 1,044, so each gets rank 522.5. The 15 respondents who reported £100,000 share rank 2,675. A ranked variable is ordinal: it keeps “more than” and drops “how much more”. Lessons 2.2 and 3.5 build methods on this one move: keep the order, drop the distances.
+In the survey, the 1,044 respondents with no debt fill positions 1 to 1,044, so each gets rank 522.5. The 15 respondents who reported £100,000 share rank 2,675. A ranked variable is ordinal: it keeps “more than” and drops “how much more”. Lessons 3.1 and 5.5 build methods on this one move: keep the order, drop the distances.
 
 ## Building a scale from several items
 
@@ -320,7 +320,7 @@ Here, alpha is useful as a check on your reverse-coding. An item left in the wro
 
 For political leaning, reversing the seven items lifts alpha from 0.50 to 0.87. For sense of self, reversing the two negatively worded items (“I am unsure about the opinion I have for myself” and “I am uncertain about what my future holds”) lifts it from 0.34 to 0.69. The ten violence items have an alpha of 0.94. They all run the same way, so reversing them changes the direction of the score but not its alpha.
 
-A high alpha shows that the items move together. It does not show that the scale measures what its name says. Lesson 5.1 covers alpha properly: how it is calculated, what each item adds and when to drop one.
+A high alpha shows that the items move together. It does not show that the scale measures what its name says. Lesson 7.1 covers alpha properly: how it is calculated, what each item adds and when to drop one.
 
 ## From a score to yes or no
 

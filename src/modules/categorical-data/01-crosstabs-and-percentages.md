@@ -1,8 +1,8 @@
 ---
-title: "Reporting a regression"
-order: 5
+title: "Crosstabs and percentages"
+order: 1
 status: draft
-summary: "Writing up a model so a reader can check it."
+summary: "Reading a table of two categorical variables: row, column and total percentages, and a third variable as layers."
 dataset: extremism
 keywords: []
 practice: ""

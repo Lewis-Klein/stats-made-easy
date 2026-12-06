@@ -1,8 +1,8 @@
 ---
-title: "When the outcome is a count"
-order: 4
+title: "Ordered and unordered categorical outcomes"
+order: 3
 status: draft
-summary: "Poisson and negative binomial regression for counts."
+summary: "Ordinal and multinomial logistic regression, and the full model family."
 dataset: extremism
 keywords: []
 practice: ""

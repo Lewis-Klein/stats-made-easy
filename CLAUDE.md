@@ -81,7 +81,7 @@ Every lesson uses "Extremism, Life Experiences and the Internet", a 2019 online 
 
 ## The course this follows
 
-Modules 1 and 2 follow the sequence and principles of Joshua's university quantitative methods course. The ideas and order are shared. The text is not.
+Modules 1 to 4 follow the sequence and principles of Joshua's university quantitative methods course. The ideas and order are shared. The text is not.
 
 - Write every lesson from scratch. Do not copy or adapt text, quizzes, worked examples or slides from the university course materials, including documents in the Claude project named after weeks or SOS9022.
 - Material moves from this site into the university course, never the other way.
