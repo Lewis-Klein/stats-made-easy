@@ -334,41 +334,41 @@ DATA_URL = "https://raw.githubusercontent.com/Lewis-Klein/stats-made-easy/main/d
 
 ## Import the CSV file
 
-`pd.read_csv` reads a CSV file into a **data frame**, pandas' name for a data matrix. `skiprows=[1, 2]` leaves out the two extra header rows. Python counts from 0, so these are the second and third rows of the file.
+`pd.read_csv` reads a CSV file into a **data frame**, pandas' name for a data matrix. Start with a plain import and look at what you get.
 
-{% codefile "import.py" %}
+{% codefile "first_look.py" %}
 ```python
-raw = pd.read_csv(DATA_URL, skiprows=[1, 2], low_memory=False)
-show_n(raw, "Responses in the export")
-print(f"Variables: {raw.shape[1]}")
+first_look = pd.read_csv(DATA_URL, low_memory=False)
+show_n(first_look, "Rows in the file")
 
-print(raw[["ResponseId", "Q2.1", "Q3.1", "Q3.4", "Q3.5", "Q10.6"]].head())
+print(first_look["Q3.1"].head(4))      # the age question
+print(first_look.dtypes.value_counts())  # how pandas stored each column
 ```
 {% endcodefile %}
 
 ```text
-Responses in the export: 4,350 rows
-Variables: 94
-          ResponseId Q2.1 Q3.1    Q3.4 Q3.5 Q10.6
-0  R_GcATZ4LLkRqEoSP  Yes   50    Male  NaN   NaN
-1  R_u61aOtUVNcKxXtT  Yes   20  Other:  NaN   Yes
-2  R_0v21DdgQ9ZjvQEx  Yes   26    Male  NaN    No
-3  R_lufEOCSnfFBmlUA  Yes   18  Female  NaN    No
-4  R_BmnffyczXLdOBrQ  Yes   23  Female  NaN    No
+Rows in the file: 4,352 rows
+0    What is your age? (Please state numerically - e.g., 35)
+1                                  {"ImportId":"QID21_TEXT"}
+2                                                         50
+3                                                         20
+Name: Q3.1, dtype: object
+object    94
+Name: count, dtype: int64
 ```
 
-`NaN` is a blank cell. `raw` stays as it is: every later step makes a new data frame from it.
+The file has 4,352 rows, but the first two are not answers. Row 0 holds the question text and row 1 holds a Qualtrics import code. Because they sit above the answers, pandas stores all 94 columns as text (`object`), including age.
 
 ## Start the codebook
 
-The question text sits in the header row you skipped. Read that row on its own and turn it into a two-column table.
+Row 0 is worth keeping before you get rid of it: it is the question text for every variable. Turn it into a two-column table. This is the start of your codebook.
 
 {% codefile "codebook.py" %}
 ```python
 codebook = (
-    pd.read_csv(DATA_URL, nrows=1)                  # names and question text
-    .T                                              # one row per variable
-    .reset_index()
+    first_look
+    .iloc[0]                                     # the question-text row
+    .reset_index()                               # variable names become a column
     .set_axis(["variable", "question"], axis=1)
 )
 
@@ -384,6 +384,39 @@ print(codebook.query("variable in ['Q3.1', 'Q3.4', 'Q10.6']"))
 ```
 
 The code reads as a chain: each line takes the result of the line above and does one more thing to it. Most steps below work the same way.
+
+## Import again without the extra rows
+
+Now read the file again and skip the two extra rows. `skiprows` counts lines in the file from 0. Line 0 holds the variable names, so lines 1 and 2 are the two rows to skip.
+
+{% codefile "import.py" %}
+```python
+raw = pd.read_csv(DATA_URL, skiprows=[1, 2], low_memory=False)
+show_n(raw, "Responses in the export")
+print(f"Variables: {raw.shape[1]}")
+print(raw.dtypes.value_counts())
+
+print(raw[["ResponseId", "Q2.1", "Q3.1", "Q3.4", "Q3.5", "Q10.6"]].head())
+```
+{% endcodefile %}
+
+```text
+Responses in the export: 4,350 rows
+Variables: 94
+object     90
+int64       2
+bool        1
+float64     1
+Name: count, dtype: int64
+          ResponseId Q2.1 Q3.1    Q3.4 Q3.5 Q10.6
+0  R_GcATZ4LLkRqEoSP  Yes   50    Male  NaN   NaN
+1  R_u61aOtUVNcKxXtT  Yes   20  Other:  NaN   Yes
+2  R_0v21DdgQ9ZjvQEx  Yes   26    Male  NaN    No
+3  R_lufEOCSnfFBmlUA  Yes   18  Female  NaN    No
+4  R_BmnffyczXLdOBrQ  Yes   23  Female  NaN    No
+```
+
+Each row is now one response. Dropping the two rows from `first_look` would have left every column as text. Reading the file again lets pandas store numbers as numbers, such as `Progress`. Age is still text, because some entries, such as `Sixty Six`, are not numbers. A later step deals with them. `NaN` is a blank cell. `raw` stays as it is: every later step makes a new data frame from it.
 
 ## Profile the raw file
 
