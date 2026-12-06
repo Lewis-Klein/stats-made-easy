@@ -17,6 +17,7 @@ wide: true
 <a href="{{ l.url }}"{% if l.url == page.url %} aria-current="page"{% endif %}>{{ modNum }}.{{ l.data.order }} {{ l.data.short or l.data.title }}</a>
 {%- endfor %}
 </nav>
+<details class="onpage" open hidden><summary>On this page</summary><ol></ol></details>
 {%- if ds %}
 <div class="sidebox"><div class="label">Dataset for this page</div><a href="/datasets/#{{ ds.slug }}">{{ ds.name }}</a></div>
 {%- endif %}

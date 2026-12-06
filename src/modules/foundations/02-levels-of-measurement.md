@@ -193,10 +193,9 @@ Software cannot see what a column stands for. It sees numbers or text, and it tr
 
 Both programs put interval and ratio into one type. The difference between them changes what you may say about the numbers, not which analyses the software offers. Region read in as the numbers 1 to 13 is treated as an amount until you change its type. That is how a meaningless average of region codes gets produced without any warning. The Jamovi and Python tabs show how to set each variable's type.
 
-<div class="fig">
-<p><b>When the variable is a count</b></p>
+{% countbox %}
 <p>A count, such as the number of dependents in a household, is ratio: 0 means none, and 4 is twice 2. But a count takes only whole numbers, and many respondents share the same few values. In this survey the answers stop at “5 or more”, so the top value is open, like the top income band. The level says a mean is allowed. It does not say a mean describes the respondents well. That depends on the shape of the distribution, which lessons 1.3 and 1.5 cover.</p>
-</div>
+{% endcountbox %}
 
 Some books split ratio and interval variables into **discrete** variables, which are counted and take separate values, and **continuous** variables, which are measured and can take any value in a range. Counts are discrete. Age and debt are continuous in principle, though this survey recorded both in whole units.
 
