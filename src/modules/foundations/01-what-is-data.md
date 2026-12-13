@@ -290,7 +290,7 @@ Follow these steps in Jamovi. The Python tab does the same steps, and your numbe
 
 {% placeholder "[Download buttons: extremism-raw-export.csv and the finished file 01-what-is-data.omv]" %}
 
-First time with Jamovi? Read [Getting started with Jamovi](/getting-started-jamovi/) first. [CHECK: page not written yet]
+First time with Jamovi? Work through the [Jamovi guide](/guides/jamovi/) first.
 
 ## Step 1: Import the CSV file
 
@@ -357,9 +357,11 @@ Row 1 holds the question for every variable. Keep a copy before you delete it. J
 
 <p class="see">-99 means "no answer", but Jamovi does not know that. It gives no warning.</p>
 
-## Step 5: Keep only adults who consented
+## Step 5: Remove people who were under 18 or did not consent
 
-{% video "Filtering in Jamovi", "", "[YouTube video]" %}
+Use filters to find these rows, then delete them. People who did not consent should not stay in your file. New to filters? See [Filtering in the Jamovi guide](/guides/jamovi/#s6).
+
+{% video "Removing rows in Jamovi", "", "[YouTube video]" %}
 
 {% steps %}
 1. Click the **Data** tab, then **Filters**.
@@ -370,17 +372,22 @@ Row 1 holds the question for every variable. Keep a copy before you delete it. J
 
    {% shot "what-is-data/05-2.png", "The first filter with Q2.1 == \"Yes\" typed in." %}
 
-3. Look at the bottom of the window. It says **Filtered 152**.
-4. Click **+** to add a second filter. Type `Q2.2_1 != "-99" and Q2.2_2 != "-99" and Q2.2_3 != "-99" and Q2.2_4 != "-99"`. This keeps people who ticked all four consent boxes.
+3. Click **+** to add a second filter. Type `Q2.2_1 != "-99" and Q2.2_2 != "-99" and Q2.2_3 != "-99" and Q2.2_4 != "-99"`. This keeps people who ticked all four consent boxes.
 
-   {% shot "what-is-data/05-4.png", "Both filters typed in, with the + button circled." %}
+   {% shot "what-is-data/05-3.png", "Both filters typed in, with the + button circled." %}
 
-5. Look at the bottom of the window again.
+4. Look at the bottom of the window. It says **Filtered 676**. These are the rows to delete.
 
-   {% shot "what-is-data/05-5.png", "The bottom of the window, showing Filtered 676." %}
+   {% shot "what-is-data/05-4.png", "The bottom of the window, showing Filtered 676." %}
+
+5. Delete the filtered rows. [CHECK: how to delete only the filtered rows in Jamovi 28.21.0]
+
+   {% shot "what-is-data/05-5.png", "[CHECK: the menu or option used to delete the filtered rows]" %}
+
+6. Delete both filters. Click the **×** next to each one. [CHECK: name and place of the control]
 {% endsteps %}
 
-<p class="see">It says <b>Filtered 676</b>, which leaves 3,674 rows. Filtered rows turn grey. They are not deleted. [CHECK: the second filter also drops the blank consent rows]</p>
+<p class="see">The bottom of the window says <b>Row count 3,674</b>, and no rows are grey. [CHECK: the second filter also catches the blank consent rows]</p>
 
 ## Step 6: Set -99 as missing
 
@@ -525,19 +532,19 @@ You should see this table.
 | Minimum | 18 | 0 | | |
 | Maximum | 85 | 100 | | |
 
-- **N** is the answers you can use. N plus Missing is always 3,674, the rows left after the filters.
+- **N** is the answers you can use. N plus Missing is always 3,674, the rows left after step 5.
 - **Minimum** is never -99, so no codes are left.
 
 ## Step 11: Save your work
 
 {% steps %}
-1. Click the **☰ menu**, then **Save As**. Save as **extremism-clean.omv**. This keeps the data, the filters and every setting.
+1. Click the **☰ menu**, then **Save As**. Save as **extremism-clean.omv**. This keeps the data and every setting.
 2. Click the **☰ menu**, then **Export > Data**. Save as **extremism-clean.csv**. This opens in any software.
 
    {% shot "what-is-data/11-2.png", "The Export panel with CSV chosen as the file type." %}
 {% endsteps %}
 
-<p class="see">The CSV file loses the order of the income bands. The .omv file keeps it. [CHECK: whether the exported CSV leaves out the filtered rows. It should have 3,674 rows]</p>
+<p class="see">The CSV file loses the order of the income bands. The .omv file keeps it.</p>
 
 ## Your turn
 
@@ -587,7 +594,7 @@ The order comes from what the answers mean, not from how often each occurs.
 ## Where Jamovi catches people out
 
 - **Every column is text after you delete the header rows.** Set the data type in each variable's Setup before you use it.
-- **Filtered rows are still in the file.** They turn grey but are not deleted. Read the bottom of the window to see how many rows you are using.
+- **A filter hides rows. It does not delete them.** Rows that should not be in your file, such as people who did not consent, need deleting, as in step 5.
 - **-99 counts as a real value** until you add it to Missing values.
 - **Changing the data type too early loses entries.** Fix "Sixty Six" before you set age to Integer.
 - **Jamovi does not know the order of answers** such as income bands. Set it in the Setup.

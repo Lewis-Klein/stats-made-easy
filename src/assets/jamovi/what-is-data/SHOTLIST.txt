@@ -13,8 +13,9 @@ Clips: short silent screen recordings, 3-6 seconds. Any format; convert to .mp4 
 04-4.png   Setup for Q3.1, -99 and Sixty Six circled in Levels
 05-1.png   Data ribbon, Filters circled
 05-2.png   First filter: Q2.1 == "Yes"
-05-4.png   Both filters, + button circled
-05-5.png   Bottom of window showing Filtered 676
+05-3.png   Both filters, + button circled
+05-4.png   Bottom of window showing Filtered 676
+05-5.png   Deleting the filtered rows (menu or option used)
 06-1.png   Data ribbon, Compute circled
 06-2.png   Compute setup: age_check, VALUE(Q3.1)
 06-4.png   Descriptives for age_check, N 3,263, mean circled
