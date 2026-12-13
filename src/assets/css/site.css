@@ -242,8 +242,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 .worked p { margin: 0 0 6px; } .worked p:last-child { margin: 0; }
 
 .steps ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 14px; }
-.steps li { counter-increment: step; display: flex; gap: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; font-size: 16px; line-height: 1.6; }
-.steps li::before { content: counter(step); font-weight: 600; color: var(--teal); }
+/* Block, not flex: as a flex container each bold word or code span became its own item and the text could not wrap. */
+.steps li { counter-increment: step; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 18px 46px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.steps li::before { content: counter(step); position: absolute; left: 18px; top: 18px; font-weight: 600; color: var(--teal); }
 .placeholder { margin-top: 24px; min-height: 200px; border: 1px dashed var(--line-2); border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--faint); font-size: 14px; background: var(--paper); }
 
 .codefile { border-radius: 12px; overflow: hidden; border: 1px solid #1E2A2B; }
