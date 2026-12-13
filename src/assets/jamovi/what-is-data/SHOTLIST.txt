@@ -1,0 +1,31 @@
+Lesson 1.1 Jamovi tab: files to capture. Drop each file into this folder with exactly this name.
+Until a file exists, the page shows a placeholder in its place.
+Screenshots: PNG, same window size each time, light theme. Circle what matters in orange, as on the old site.
+Clips: short silent screen recordings, 3-6 seconds. Any format; convert to .mp4 before adding.
+
+01-1.png   Jamovi window, the menu (three lines) top-left circled
+01-2.png   Open panel, Browse selected, extremism-raw-export.csv highlighted
+01-3.png   Data view just after opening, rows 1 and 2 circled, Q3.1 visible
+02-2.png   Spreadsheet with rows 1 and 2 selected
+02-3.png   New sheet after Paste Special > Transpose
+03-3.png   Rows 1-2 selected, right-click menu open, Delete Rows circled
+04-2.png   Variables tab, Q3.1 and Q3.16_1 circled (text)
+04-4.png   Setup for Q3.1, -99 and Sixty Six circled in Levels
+05-1.png   Data ribbon, Filters circled
+05-2.png   First filter: Q2.1 == "Yes"
+05-4.png   Both filters, + button circled
+05-5.png   Bottom of window showing Filtered 676
+06-1.png   Data ribbon, Compute circled
+06-2.png   Compute setup: age_check, VALUE(Q3.1)
+06-4.png   Descriptives for age_check, N 3,263, mean circled
+06-b2.png  Setup for Q3.1, -99 in Missing values
+07-2.mp4   CLIP: click the Sixty Six level, type 66
+07-3.png   Missing values: -99, 72i, 5o, Please select...
+07-4.png   Q3.1 Setup, Data type Integer and Measure type Continuous circled
+07-6.png   Descriptives for Q3.1: N 2,225, min 18, max 85
+08-2.png   Q3.2 Setup, Measure type Ordinal circled
+08-3.mp4   CLIP: click an income band, move it up with the arrow
+08-4.png   Frequency table for Q3.2, bands lowest to highest
+09-2.png   Q3.5 Levels list, several spellings of one country circled
+10-4.png   Descriptives options: four variables; N, Missing, Min, Max ticked
+11-2.png   Export panel, CSV chosen

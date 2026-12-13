@@ -1,5 +1,6 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
+import fs from "node:fs";
 
 const md = markdownIt({ html: true, typographer: true });
 
@@ -79,6 +80,21 @@ export default function (eleventyConfig) {
       : `<div class="vframe vplaceholder"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#10292B"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="vtime">[video to add]</span></div>`;
     return flat(`<div class="video">${frame}<div class="vtitle">${esc(title)}</div>${caption ? `<div class="vcap">${esc(caption)}</div>` : ""}</div>`);
   });
+  // Jamovi screenshots and clips. Files live in src/assets/jamovi/<lesson>/.
+  // Until a file exists, the page shows a placeholder saying what to capture, so dropping
+  // the file into the folder is all it takes to replace the placeholder.
+  const shotBox = (file, text, kind) =>
+    `<div class="shot-missing"><span class="shot-file">${esc(kind)}: assets/jamovi/${esc(file)}</span>${esc(text)}</div>`;
+  eleventyConfig.addShortcode("shot", (file, alt) =>
+    fs.existsSync(`src/assets/jamovi/${file}`)
+      ? `<figure class="shot"><img src="/assets/jamovi/${esc(file)}" alt="${esc(alt)}" loading="lazy"></figure>`
+      : shotBox(file, alt, "Screenshot")
+  );
+  eleventyConfig.addShortcode("clip", (file, alt) =>
+    fs.existsSync(`src/assets/jamovi/${file}`)
+      ? `<figure class="shot"><video class="clip" src="/assets/jamovi/${esc(file)}" muted loop playsinline controls preload="metadata" aria-label="${esc(alt)}"></video></figure>`
+      : shotBox(file, alt, "Clip")
+  );
   eleventyConfig.addShortcode("placeholder", (text) => `<div class="placeholder">${esc(text)}</div>`);
   eleventyConfig.addPairedShortcode("buttons", (content) => flat(`<div class="btnrow">\n${md.renderInline(dedent(content))}</div>`));
 

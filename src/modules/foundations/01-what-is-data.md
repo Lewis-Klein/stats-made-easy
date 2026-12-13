@@ -286,7 +286,7 @@ Every later lesson asks what kind of variable you have and what that allows. Tha
 {% endtab %}
 
 {% tab "jamovi" %}
-Follow these steps in Jamovi. The Python tab runs the same steps, and your counts should match at every step. Screenshots taken in Jamovi 28.21.0 on macOS. [CHECK: Jamovi version number]
+Follow these steps in Jamovi. The Python tab does the same steps, and your numbers should match at every step. Screenshots taken in Jamovi 28.21.0 on macOS. [CHECK: Jamovi version number]
 
 {% placeholder "[Download buttons: extremism-raw-export.csv and the finished file 01-what-is-data.omv]" %}
 
@@ -294,138 +294,168 @@ First time with Jamovi? Read [Getting started with Jamovi](/getting-started-jamo
 
 ## Step 1: Import the CSV file
 
-**Why:** you need to see what the export looks like before you change anything.
-
 {% steps %}
-1. Open Jamovi.
-2. Choose **☰ → Open → Browse** and open **extremism-raw-export.csv**.
+1. Click the **☰ menu** in the top-left corner.
+
+   {% shot "what-is-data/01-1.png", "The Jamovi window with the ☰ menu circled in the top-left corner." %}
+
+2. Choose **Open > Browse**, find **extremism-raw-export.csv** and click **Open**.
+
+   {% shot "what-is-data/01-2.png", "The Open panel with Browse selected and extremism-raw-export.csv highlighted." %}
+
+3. Look at rows 1 and 2. They are not answers: row 1 holds the question text, and row 2 holds a code from Qualtrics.
+
+   {% shot "what-is-data/01-3.png", "The data view straight after opening the file, with rows 1 and 2 circled. Q3.1 is visible." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-01: the data view straight after opening the file. Show the row numbers and the first few columns, including Q3.1, with rows 1 and 2 (question text and ImportId code) visible, and the data-type icons in the column headers]" %}
-
-**Check:** the status bar at the bottom shows a row count of 4,352. The first two rows are not answers. Row 1 holds the question text and row 2 holds a Qualtrics import code. Because they sit above the answers, Jamovi reads every column as text, including age.
+<p class="see">The bottom of the window says <b>Row count 4,352</b>.</p>
 
 ## Step 2: Start the codebook
 
-**Why:** row 1 holds the question text for every variable, so keep it before you get rid of it.
-
-Jamovi cannot turn a row into a table, so this step uses a spreadsheet.
+Row 1 holds the question for every variable. Keep a copy before you delete it. Jamovi cannot do this, so use Excel or Google Sheets.
 
 {% steps %}
 1. Open **extremism-raw-export.csv** in Excel or Google Sheets.
-2. Select the first two rows (the variable names and the question text) and copy them.
-3. In a new sheet, choose **Paste Special → Transpose**.
-4. Name the two columns **variable** and **question**, and save the sheet as your codebook.
+2. Select rows 1 and 2, and copy them.
+
+   {% shot "what-is-data/02-2.png", "A spreadsheet with rows 1 and 2 selected." %}
+
+3. Open a new sheet, right-click cell A1 and choose **Paste Special > Transpose**.
+
+   {% shot "what-is-data/02-3.png", "The new sheet after Paste Special > Transpose: variable names in column A, questions in column B." %}
+
+4. Type **variable** above column A and **question** above column B. Save the sheet as your codebook.
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-02: a spreadsheet after Paste Special → Transpose. Column A holds variable names, column B the question text, scrolled so Q3.1 to Q3.5 are visible]" %}
-
-**Check:** the codebook has 94 rows, one per variable. Q3.1 reads "What is your age? (Please state numerically - e.g., 35)".
+<p class="see">Your codebook has 94 rows, one for each variable.</p>
 
 ## Step 3: Remove the two extra rows
 
-**Why:** with the two extra rows gone, each row is one response.
-
 {% steps %}
-1. Back in Jamovi, click the row number **1**, then shift-click the row number **2**.
-2. Right-click and choose **Delete Rows**.
+1. Back in Jamovi, click the row number **1**.
+2. Hold **Shift** and click the row number **2**.
+3. Right-click and choose **Delete Rows**.
+
+   {% shot "what-is-data/03-3.png", "Rows 1 and 2 selected, with the right-click menu open and Delete Rows circled." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-03: rows 1 and 2 selected, with the right-click menu open and Delete Rows highlighted]" %}
-
-**Check:** the row count is 4,350. Row 1 is now the first answer (ResponseId R_GcATZ4LLkRqEoSP, age 50). The columns are still text, because Jamovi set each column's type when it opened the file. Step 4 deals with that. [CHECK: columns stay text after deleting the rows]
+<p class="see">The bottom of the window says <b>Row count 4,350</b>. Row 1 is now a real answer: age 50. [CHECK: the columns stay as text after deleting the rows]</p>
 
 ## Step 4: Check the variable types
 
-**Why:** problems are easier to fix once you have seen them all in one place.
-
 {% steps %}
-1. Open the **Variables** tab. It lists all 94 variables with their measure type and data type.
-2. Find **Q3.1** (age) and **Q3.16_1** (household debt). Both are stored as text.
-3. Back in the **Data** tab, double-click the **Q3.1** column header to open its **Setup**, and scroll through the **Levels** list.
+1. Click the **Variables** tab.
+2. Find **Q3.1** (age) and **Q3.16_1** (household debt). Both are stored as text, not numbers.
+
+   {% shot "what-is-data/04-2.png", "The Variables tab with Q3.1 and Q3.16_1 circled, both shown as text." %}
+
+3. Click the **Data** tab and double-click the **Q3.1** column header. This opens its **Setup**.
+4. Scroll through the **Levels** list. Find **-99** and **Sixty Six**.
+
+   {% shot "what-is-data/04-4.png", "Setup for Q3.1, with -99 and Sixty Six circled in the Levels list." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-04a: the Variables tab, scrolled to show Q3.1 to Q3.16_1, with their measure-type icons and data types]" %}
+<p class="see">-99 means "no answer", but Jamovi does not know that. It gives no warning.</p>
 
-The Setup lists every different entry in the column. Look for -99 and for "Sixty Six".
+## Step 5: Keep only adults who consented
 
-{% placeholder "[Screenshot 1-04b: Setup for Q3.1, with the Levels list scrolled so that -99 and Sixty Six are both visible]" %}
-
-**Check:** age and debt are both text, and both contain -99. Jamovi does not warn you about -99, because it cannot know that -99 means "no answer". No warning does not mean no problem.
-
-## Step 5: Apply the screening rules
-
-**Why:** only people who were over 18 and gave full consent can be in the analysis.
+{% video "Filtering in Jamovi", "", "[YouTube video]" %}
 
 {% steps %}
-1. Choose **Data → Filters**.
-2. In the first filter, type `Q2.1 == "Yes"`. This keeps people over 18.
-3. Click **+** to add a second filter, and type `Q2.2_1 != "-99" and Q2.2_2 != "-99" and Q2.2_3 != "-99" and Q2.2_4 != "-99"`. This keeps people who ticked all four consent statements.
+1. Click the **Data** tab, then **Filters**.
+
+   {% shot "what-is-data/05-1.png", "The Data ribbon with Filters circled." %}
+
+2. In the formula box, type `Q2.1 == "Yes"`. This keeps people over 18.
+
+   {% shot "what-is-data/05-2.png", "The first filter with Q2.1 == \"Yes\" typed in." %}
+
+3. Look at the bottom of the window. It says **Filtered 152**.
+4. Click **+** to add a second filter. Type `Q2.2_1 != "-99" and Q2.2_2 != "-99" and Q2.2_3 != "-99" and Q2.2_4 != "-99"`. This keeps people who ticked all four consent boxes.
+
+   {% shot "what-is-data/05-4.png", "Both filters typed in, with the + button circled." %}
+
+5. Look at the bottom of the window again.
+
+   {% shot "what-is-data/05-5.png", "The bottom of the window, showing Filtered 676." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-05: the Filters panel with both filters active, greyed-out rows in the data view, and the status bar showing the Filtered count]" %}
+<p class="see">It says <b>Filtered 676</b>, which leaves 3,674 rows. Filtered rows turn grey. They are not deleted. [CHECK: the second filter also drops the blank consent rows]</p>
 
-Filtered rows are greyed out, not deleted. The status bar shows how many rows are filtered out.
+## Step 6: Set -99 as missing
 
-{% video "Setting up filters in Jamovi", "", "[YouTube video]" %}
-
-**Check:** with the first filter only, 152 rows are filtered out, leaving 4,198. With both filters, 676 rows are filtered out, leaving 3,674. An unticked consent statement is blank or -99. [CHECK: the second filter also drops the blank consent rows] This tab keeps partial responses. If you drop them, record that in your cleaning log.
-
-## Step 6: Set missing-value codes to missing
-
-**Why:** -99 means "no answer", but Jamovi treats it as a real value unless you tell it otherwise.
-
-First see what -99 does to the mean age.
+First see what -99 does to the average age.
 
 {% steps %}
-1. Choose **Data → Compute**. Name the new variable **age_check** and type the formula `VALUE(Q3.1)`. This makes a numeric copy of age, for checking only. Entries that are not numbers become missing.
-2. Choose **Analyses → Exploration → Descriptives** and move **age_check** into **Variables**.
+1. Click the **Data** tab, then **Compute**.
+
+   {% shot "what-is-data/06-1.png", "The Data ribbon with Compute circled." %}
+
+2. Name the new variable **age_check**. In the formula box, type `VALUE(Q3.1)`.
+
+   {% shot "what-is-data/06-2.png", "The Compute setup with the name age_check and the formula VALUE(Q3.1)." %}
+
+3. Click the **Analyses** tab, then **Exploration > Descriptives**.
+4. Move **age_check** into the **Variables** box.
+
+   {% shot "what-is-data/06-4.png", "The Descriptives table for age_check, with N 3,263 and the mean circled." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-06a: the Compute setup for age_check with the formula VALUE(Q3.1), and the Descriptives table showing N 3,263 and a mean of about 2.9]" %}
+<p class="see">The mean age is <b>2.9</b>. That is impossible. The -99s pull it down.</p>
 
-The mean age is about 2.9 (N = 3,263), which is impossible. Now set -99 as missing.
+Now tell Jamovi that -99 means missing.
 
 {% steps %}
-1. Double-click the **Q3.1** header to open its Setup.
-2. Under **Missing values**, add **-99**.
-3. Do the same for **Q3.16_1**, **Q3.2** and **Q3.5**, the other variables this lesson uses.
+1. Double-click the **Q3.1** column header to open its Setup.
+2. In the **Missing values** box, type **-99** and press Enter.
+
+   {% shot "what-is-data/06-b2.png", "Setup for Q3.1 with -99 in the Missing values box." %}
+
+3. Do the same for **Q3.16_1**, **Q3.2** and **Q3.5**.
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-06b: Setup for Q3.1 with -99 entered under Missing values]" %}
-
-**Check:** the Descriptives table updates by itself. N is now 2,224 and the mean age is 50.5. These match the Concept tab and the Python tab. Python sets -99 to missing in every column at once. Here you set it only for the variables this lesson uses. [CHECK: VALUE() and the Missing values entry work on a text column]
+<p class="see">The Descriptives table updates by itself: <b>N 2,224</b> and a mean age of <b>50.5</b>. [CHECK: VALUE() and Missing values work on a text column]</p>
 
 ## Step 7: Fix impossible values
 
-**Why:** age can only be analysed as a number once every entry is a number or missing.
-
-Open the Setup for **Q3.1** and look through the Levels list. Four entries are not numbers: Sixty Six, 72i, 5o and Please select...
-
-{% steps %}
-1. **Sixty Six** has one reading. Click its level label and change it to **66**.
-2. **72i** and **5o** each have more than one reading, and **Please select...** is not an answer. Add all three under **Missing values**.
-3. Set **Data type** to **Integer** and **Measure type** to **Continuous**.
-4. Right-click the **age_check** header and choose **Delete Variable**. You no longer need it.
-{% endsteps %}
-
-{% placeholder "[Screenshot 1-07: Setup for Q3.1 after the changes. Sixty Six relabelled as 66, four entries under Missing values, data type Integer, measure type Continuous]" %}
-
 {% video "Fixing impossible values in Jamovi", "", "[YouTube video]" %}
 
-**Check:** run Descriptives on **Q3.1** with **Minimum** and **Maximum** ticked. N is 2,225, one more than in step 6, because "Sixty Six" is now 66. Ages run from 18 to 85, and the mean is 50.5. [CHECK: the relabelled 66 survives the change of data type]
+{% steps %}
+1. Double-click the **Q3.1** column header to open its Setup.
+2. In the **Levels** list, click **Sixty Six** and change it to **66**.
+
+   {% clip "what-is-data/07-2.mp4", "Clicking the Sixty Six level and typing 66 in its place." %}
+
+3. In the **Missing values** box, add **72i**, **5o** and **Please select...** These are not ages.
+
+   {% shot "what-is-data/07-3.png", "The Missing values box with -99, 72i, 5o and Please select... in it." %}
+
+4. Set **Data type** to **Integer** and **Measure type** to **Continuous**.
+
+   {% shot "what-is-data/07-4.png", "Setup for Q3.1 with Data type Integer and Measure type Continuous circled." %}
+
+5. Right-click the **age_check** column header and choose **Delete Variable**.
+6. Run **Exploration > Descriptives** on **Q3.1**. Under **Statistics**, tick **Minimum** and **Maximum**.
+
+   {% shot "what-is-data/07-6.png", "The Descriptives table for Q3.1 showing N 2,225, minimum 18 and maximum 85." %}
+{% endsteps %}
+
+<p class="see"><b>N 2,225</b>, ages from <b>18</b> to <b>85</b>. One more age than before, because Sixty Six is now 66. [CHECK: 66 survives the change to Integer]</p>
 
 ## Step 8: Put the income bands in order
 
-**Why:** the income bands have a natural order, from lowest to highest, and Jamovi needs to know it.
+{% video "Ordering levels in Jamovi", "", "[YouTube video]" %}
 
 {% steps %}
-1. Open the Setup for **Q3.2**.
+1. Double-click the **Q3.2** column header to open its Setup.
 2. Set **Measure type** to **Ordinal**.
-3. In the **Levels** list, select a band and use the arrows to move it. Repeat until the bands run from **Less than £4999** at the top to **More than £100,000** at the bottom.
-{% endsteps %}
 
-{% placeholder "[Short clip 1-08: select one income band in the Q3.2 Levels list and move it up with the arrow. 4 to 6 seconds, no sound. Poster frame: the finished, ordered list]" %}
+   {% shot "what-is-data/08-2.png", "Setup for Q3.2 with Measure type Ordinal circled." %}
+
+3. In the **Levels** list, click a band and use the arrows to move it. Repeat until the bands run from lowest to highest.
+
+   {% clip "what-is-data/08-3.mp4", "Clicking one income band and moving it up the list with the arrow." %}
+{% endsteps %}
 
 <details class="solution">
 <summary>Show the 21 bands in order</summary>
@@ -456,37 +486,37 @@ Two labels contain the survey's own typing errors (£39,000 and £49,000).
 
 </details>
 
-{% video "Ordering levels in Jamovi", "", "[YouTube video]" %}
-
-**Check:** run **Exploration → Descriptives** on **Q3.2** with **Frequency tables** ticked. The bands appear from lowest to highest, and N is 3,255. Add the numbers 1 to 21 to your codebook, in this order.
-
-## Step 9: Tidy free text
-
-**Why:** "England", "england" and "England " are the same answer typed three ways.
-
 {% steps %}
-1. Open the Setup for **Q3.5**.
-2. Scroll through the Levels list and find three spellings of the same country.
+1. Run **Exploration > Descriptives** on **Q3.2**. Tick **Frequency tables**.
+
+   {% shot "what-is-data/08-4.png", "The frequency table for Q3.2 with the bands from lowest to highest." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-09: Setup for Q3.5, Levels list scrolled to show several spellings of the same country next to each other]" %}
+<p class="see">The bands run from lowest to highest, and <b>N is 3,255</b>. Add the numbers 1 to 21 to your codebook, in this order.</p>
 
-**Check:** each spelling is its own level, so Jamovi counts them as different countries. Jamovi has no quick way to remove the spaces or ignore capitals across every level. The Python tab does it in one line, and 145 entries become 104. Here, record the problem in your cleaning log and leave the variable as it is. Whether to merge "UK", "United Kingdom" and "Britain" depends on what you need the variable for. [CHECK: whether Jamovi strips the spaces when it opens the file]
+## Step 9: Look at the free text
+
+{% steps %}
+1. Double-click the **Q3.5** column header to open its Setup.
+2. Scroll through the **Levels** list. Find the same country spelt in different ways, such as **England** and **england**.
+
+   {% shot "what-is-data/09-2.png", "The Levels list for Q3.5 with several spellings of the same country circled." %}
+{% endsteps %}
+
+<p class="see">Jamovi counts each spelling as a different country, and it has no quick way to fix them. The Python tab fixes them in one line. Here, note the problem in your cleaning log. [CHECK: whether Jamovi strips the spaces when it opens the file]</p>
 
 ## Step 10: Check the result
 
-**Why:** a cleaning step can fail without an error, so check every variable you changed.
-
 {% steps %}
-1. Open the Setup for **Q3.16_1**. Set **Data type** to **Integer** and **Measure type** to **Continuous**.
-2. Choose **Analyses → Exploration → Descriptives**.
-3. Move **Q3.1**, **Q3.16_1**, **Q3.2** and **Q3.5** into **Variables**.
-4. Under **Statistics**, tick **N**, **Missing**, **Minimum** and **Maximum**, and untick the rest.
+1. Double-click the **Q3.16_1** column header. Set **Data type** to **Integer** and **Measure type** to **Continuous**.
+2. Click **Analyses > Exploration > Descriptives**.
+3. Move **Q3.1**, **Q3.16_1**, **Q3.2** and **Q3.5** into the **Variables** box.
+4. Under **Statistics**, tick **N**, **Missing**, **Minimum** and **Maximum**. Untick everything else.
+
+   {% shot "what-is-data/10-4.png", "The Descriptives options with the four variables and only N, Missing, Minimum and Maximum ticked." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-10: the Descriptives options panel with the four variables in Variables and only N, Missing, Minimum and Maximum ticked]" %}
-
-The results panel shows this table.
+You should see this table.
 
 | | Q3.1 | Q3.16_1 | Q3.2 | Q3.5 |
 |---|---|---|---|---|
@@ -495,26 +525,19 @@ The results panel shows this table.
 | Minimum | 18 | 0 | | |
 | Maximum | 85 | 100 | | |
 
-How to read it:
+- **N** is the answers you can use. N plus Missing is always 3,674, the rows left after the filters.
+- **Minimum** is never -99, so no codes are left.
 
-- **N** is the number of answers you can use. For every variable, N and Missing add up to 3,674, the number of rows left after the filters.
-- **Missing** counts blanks plus the codes you set as missing.
-- **Minimum** is never -99, so no codes are left in the numbers.
-
-**Check:** these numbers match the Python tab, step 10.
-
-## Step 11: Save the clean file
-
-**Why:** later lessons start from a clean file, and you need a record of what you did.
+## Step 11: Save your work
 
 {% steps %}
-1. Choose **☰ → Save As** and save as **extremism-clean.omv**. This keeps the data, the filters, the missing-value settings and your analyses together.
-2. Choose **☰ → Export → Data** and save as **extremism-clean.csv**, which opens in any software.
+1. Click the **☰ menu**, then **Save As**. Save as **extremism-clean.omv**. This keeps the data, the filters and every setting.
+2. Click the **☰ menu**, then **Export > Data**. Save as **extremism-clean.csv**. This opens in any software.
+
+   {% shot "what-is-data/11-2.png", "The Export panel with CSV chosen as the file type." %}
 {% endsteps %}
 
-{% placeholder "[Screenshot 1-11: the ☰ menu with Export open and the file type set to CSV. No personal folder names in view]" %}
-
-**Check:** the CSV file loses the order of the income bands and the missing-value settings. The .omv file keeps both. [CHECK: whether the exported CSV leaves out the filtered rows. It should have 3,674 rows] From lesson 1.2 onward, every lesson uses the site's clean teaching file.
+<p class="see">The CSV file loses the order of the income bands. The .omv file keeps it. [CHECK: whether the exported CSV leaves out the filtered rows. It should have 3,674 rows]</p>
 
 ## Your turn
 
@@ -523,9 +546,9 @@ How to read it:
 Do for household debt, **Q3.16_1**, what step 6 does for age.
 
 {% steps %}
-1. Run Descriptives on **Q3.16_1** with **Mean** and **N** ticked.
-2. Open its Setup and remove -99 from Missing values. Note the mean and N.
-3. Put -99 back.
+1. Run **Descriptives** on **Q3.16_1**. Tick **Mean** and **N**.
+2. Open its Setup and delete **-99** from Missing values. Note the mean and N.
+3. Put **-99** back.
 {% endsteps %}
 
 <details class="solution">
@@ -537,12 +560,12 @@ With -99 left in, the mean is −11.7 (N = 3,297). With -99 set to missing, it i
 
 ### Task 2
 
-**Q4.1** asks how many hours a day the respondent watches TV. Put its levels in order, as in step 8.
+**Q4.1** asks how many hours a day people watch TV. Put its levels in order, as in step 8.
 
 {% steps %}
-1. In its Setup, add -99 under Missing values and set the measure type to **Ordinal**.
-2. Order the levels from "I do not watch TV" to "7 hours or more".
-3. Run Descriptives on **Q4.1** with **Frequency tables** ticked.
+1. Open its Setup. Add **-99** to Missing values and set **Measure type** to **Ordinal**.
+2. Order the levels from **I do not watch TV** to **7 hours or more**.
+3. Run **Descriptives** on **Q4.1** and tick **Frequency tables**.
 {% endsteps %}
 
 <details class="solution">
@@ -563,12 +586,12 @@ The order comes from what the answers mean, not from how often each occurs.
 
 ## Where Jamovi catches people out
 
-- **Every column is text after you delete the header rows.** Jamovi sets each column's type when it opens the file. Set the data type in each variable's Setup before you use it.
-- **Filtered rows are still in the file.** They are greyed out, not deleted. Read the status bar to see how many rows your analyses use.
-- **-99 is treated as a real value.** Set it under Missing values in each variable's Setup before you analyse that variable.
-- **Changing the data type first loses entries.** If you set age to Integer before fixing "Sixty Six", Jamovi cannot read it as a number. Fix the words first, as in step 7.
-- **Levels are in the wrong order.** Jamovi does not know the order of answers such as income bands. Set it in the Setup.
-- **Results change without warning.** Open analyses update every time you edit the data. Look at the results again after any change.
+- **Every column is text after you delete the header rows.** Set the data type in each variable's Setup before you use it.
+- **Filtered rows are still in the file.** They turn grey but are not deleted. Read the bottom of the window to see how many rows you are using.
+- **-99 counts as a real value** until you add it to Missing values.
+- **Changing the data type too early loses entries.** Fix "Sixty Six" before you set age to Integer.
+- **Jamovi does not know the order of answers** such as income bands. Set it in the Setup.
+- **Results change without warning.** Open analyses update every time you edit the data.
 {% endtab %}
 
 {% tab "python" %}
