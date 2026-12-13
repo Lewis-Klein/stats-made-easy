@@ -359,7 +359,7 @@ Row 1 holds the question for every variable. Keep a copy before you delete it. J
 
 ## Step 5: Remove people who were under 18 or did not consent
 
-Use filters to find these rows, then delete them. People who did not consent should not stay in your file. New to filters? See [Filtering in the Jamovi guide](/guides/jamovi/#s6).
+A filter only hides rows. To remove them, filter them out, then export the rows that are left to a new file. People who did not consent should not stay in your file. New to filters? See [Filtering in the Jamovi guide](/guides/jamovi/#s6).
 
 {% video "Removing rows in Jamovi", "", "[YouTube video]" %}
 
@@ -376,18 +376,20 @@ Use filters to find these rows, then delete them. People who did not consent sho
 
    {% shot "what-is-data/05-3.png", "Both filters typed in, with the + button circled." %}
 
-4. Look at the bottom of the window. It says **Filtered 676**. These are the rows to delete.
+4. Look at the bottom of the window. It says **Filtered 676**. These are the rows to remove.
 
    {% shot "what-is-data/05-4.png", "The bottom of the window, showing Filtered 676." %}
 
-5. Delete the filtered rows. [CHECK: how to delete only the filtered rows in Jamovi 28.21.0]
+5. Click the **☰ menu**, then **Export**. Choose **Data** and save as **extremism-screened.omv**. Jamovi saves only the rows that pass the filters. [CHECK: the menu says Export or Special Export]
 
-   {% shot "what-is-data/05-5.png", "[CHECK: the menu or option used to delete the filtered rows]" %}
+   {% shot "what-is-data/05-5.png", "The Export panel with Data chosen and the file name extremism-screened.omv." %}
 
-6. Delete both filters. Click the **×** next to each one. [CHECK: name and place of the control]
+6. Click the **☰ menu**, then **Open**, and open **extremism-screened.omv**. Do the rest of the lesson in this file.
+
+   {% shot "what-is-data/05-6.png", "The bottom of the window in the new file, showing Row count 3,674." %}
 {% endsteps %}
 
-<p class="see">The bottom of the window says <b>Row count 3,674</b>, and no rows are grey. [CHECK: the second filter also catches the blank consent rows]</p>
+<p class="see">The bottom of the window says <b>Row count 3,674</b>. The 676 rows are gone from this file. The raw export still has them, so nothing is lost. [CHECK: the second filter also catches the blank consent rows; whether the filters are still listed in the new file]</p>
 
 ## Step 6: Set -99 as missing
 
