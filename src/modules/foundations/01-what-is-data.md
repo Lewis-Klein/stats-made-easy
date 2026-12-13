@@ -503,7 +503,7 @@ Two labels contain the survey's own typing errors (£39,000 and £49,000).
 
 <p class="see">The bands run from lowest to highest, and <b>N is 3,255</b>. Add the numbers 1 to 21 to your codebook, in this order.</p>
 
-## Step 9: Look at the free text
+## Step 9: Country names typed as free text
 
 {% steps %}
 1. Double-click the **Q3.5** column header to open its Setup.
@@ -537,7 +537,7 @@ You should see this table.
 - **N** is the answers you can use. N plus Missing is always 3,674, the rows left after step 5.
 - **Minimum** is never -99, so no codes are left.
 
-## Step 11: Save your work
+## Step 11: Save the clean file
 
 {% steps %}
 1. Click the **☰ menu**, then **Save As**. Save as **extremism-clean.omv**. This keeps the data and every setting.
@@ -648,7 +648,7 @@ DATA_URL = "https://raw.githubusercontent.com/Lewis-Klein/stats-made-easy/main/d
 
 ## Step 1: Import the CSV file
 
-**Why:** you need to see what the export looks like before you change anything.
+You need to see what the export looks like before you change anything.
 
 `pd.read_csv` reads a CSV file into a **data frame**, pandas' name for a data matrix. Start with a plain import and look at what you get.
 
@@ -673,11 +673,13 @@ object    94
 Name: count, dtype: int64
 ```
 
-**Check:** the file has 4,352 rows, but the first two are not answers. Row 0 holds the question text and row 1 holds a Qualtrics import code. Because they sit above the answers, pandas stores all 94 columns as text (`object`), including age.
+<p class="see">4,352 rows, the same as Jamovi.</p>
+
+The first two rows are not answers. pandas counts rows from 0, so row 0 (Jamovi's row 1) holds the question text and row 1 holds a Qualtrics import code. Because they sit above the answers, pandas stores all 94 columns as text (`object`), including age.
 
 ## Step 2: Start the codebook
 
-**Why:** row 0 holds the question text for every variable, so keep it before you get rid of it.
+Row 0 holds the question text for every variable, so keep it before you get rid of it.
 
 Turn row 0 into a two-column table. This is the start of your codebook.
 
@@ -705,7 +707,7 @@ The code reads as a chain: each line takes the result of the line above and does
 
 ## Step 3: Remove the two extra rows
 
-**Why:** with the two extra rows gone, each row is one response and numbers can be stored as numbers.
+With the two extra rows gone, each row is one response and numbers can be stored as numbers.
 
 Read the file again and skip the two extra rows. `skiprows` counts lines in the file from 0. Line 0 holds the variable names, so lines 1 and 2 are the two rows to skip.
 
@@ -736,11 +738,13 @@ Name: count, dtype: int64
 4  R_BmnffyczXLdOBrQ  Yes   23  Female  NaN    No
 ```
 
-**Check:** 4,350 rows and 94 variables. Dropping the two rows from `first_look` would have left every column as text. Reading the file again lets pandas store numbers as numbers, such as `Progress`. Age is still text, because some entries, such as `Sixty Six`, are not numbers. Step 7 deals with them. `NaN` is a blank cell. `raw` stays as it is: every later step makes a new data frame from it.
+<p class="see">4,350 rows and 94 variables, the same as Jamovi.</p>
+
+Dropping the two rows from `first_look` would have left every column as text. Reading the file again lets pandas store numbers as numbers, such as `Progress`. Age is still text, because some entries, such as `Sixty Six`, are not numbers. Step 7 deals with them. `NaN` is a blank cell. `raw` stays as it is: every later step makes a new data frame from it.
 
 ## Step 4: Check the variable types
 
-**Why:** problems are easier to fix once you have seen them all in one place.
+Problems are easier to fix once you have seen them all in one place.
 
 The report shows every column's type, most common values and empty cells.
 
@@ -762,9 +766,9 @@ Look for three things:
 
 The report does not warn you about `-99`, because it cannot know that `-99` means "no answer". Warnings are prompts to check something. No warning does not mean no problem.
 
-## Step 5: Apply the screening rules
+## Step 5: Remove people who were under 18 or did not consent
 
-**Why:** only people who were over 18 and gave full consent can be in the analysis.
+Only people who were over 18 and gave full consent can be in the analysis.
 
 Keep respondents who are over 18 and who ticked all four consent statements. An unticked statement is blank or `-99`.
 
@@ -796,20 +800,31 @@ Progress
 Name: count, dtype: int64
 ```
 
-**Check:** 4,198 rows, then 3,674. `.also()` comes from pyjanitor. It runs a function without changing the data, here to print the count in the middle of the chain. This tab keeps partial responses. If you drop them, record that in your cleaning log.
+<p class="see">4,198 rows, then 3,674, the same as Jamovi.</p>
 
-## Step 6: Set missing-value codes to missing
+`.also()` comes from pyjanitor. It runs a function without changing the data, here to print the count in the middle of the chain. The 676 rows are gone from `screened`, and `raw` still has them. Partial responses stay in. If you drop them, record that in your cleaning log.
 
-**Why:** `-99` means "no answer", but software treats it as a real number unless you tell it otherwise.
+## Step 6: Set -99 as missing
 
-First see what `-99` does to the mean age, then replace it with a real missing value.
+`-99` means "no answer", but software treats it as a real number unless you tell it otherwise.
+
+First see what `-99` does to the mean age. `pd.to_numeric(..., errors="coerce")` makes a numeric copy of age for checking only, like `age_check` in the Jamovi tab. Entries that are not numbers become missing.
+
+{% codefile "age_check.py" %}
+```python
+age = pd.to_numeric(screened["Q3.1"], errors="coerce")
+print(f"With -99 left in: mean age {age.mean():.1f} (n = {age.count():,})")
+```
+{% endcodefile %}
+
+```text
+With -99 left in: mean age 2.9 (n = 3,263)
+```
+
+The mean age is 2.9. That is impossible. The -99s pull it down. Now set `-99` as missing.
 
 {% codefile "missing_codes.py" %}
 ```python
-# A quick numeric view of age, for checking only
-age = pd.to_numeric(screened["Q3.1"], errors="coerce")
-print(f"With -99 left in: mean age {age.mean():.1f} (n = {age.count():,})")
-
 # -99 is text in some columns and a number in others, so replace both
 df = screened.replace({"-99": np.nan, -99: np.nan})
 
@@ -819,15 +834,14 @@ print(f"With -99 set to missing: mean age {age.mean():.1f} (n = {age.count():,})
 {% endcodefile %}
 
 ```text
-With -99 left in: mean age 2.9 (n = 3,263)
 With -99 set to missing: mean age 50.5 (n = 2,224)
 ```
 
-**Check:** these match the Concept tab. In the tick-box lists, `-99` might mean "none of these", so setting it to missing is a decision for your cleaning log.
+<p class="see">n = 2,224 and a mean age of 50.5, as in the Jamovi tab and the Concept tab. Python sets <code>-99</code> to missing in every column at once. In the tick-box lists, <code>-99</code> might mean "none of these", so record this decision in your cleaning log.</p>
 
 ## Step 7: Fix impossible values
 
-**Why:** age can only be analysed as a number once every entry is a number or missing.
+Age can only be analysed as a number once every entry is a number or missing.
 
 List the age entries that are not numbers, decide what each becomes, then convert the column.
 
@@ -865,11 +879,13 @@ mean       50.5
 Name: Q3.1, dtype: float64
 ```
 
-**Check:** there is one more age than in step 6, because "Sixty Six" is now 66. Ages run from 18 to 85, so no codes are left.
+<p class="see">n = 2,225, ages from 18 to 85, the same as Jamovi.</p>
+
+There is one more age than in step 6, because "Sixty Six" is now 66. No codes are left.
 
 ## Step 8: Put the income bands in order
 
-**Why:** the income bands have a natural order, from lowest to highest, and the software needs to know it.
+The income bands have a natural order, from lowest to highest, and the software needs to know it.
 
 List the bands from lowest to highest, spelt exactly as in the file. Two labels contain the survey's own typing errors (`£39,000` and `£49,000`).
 
@@ -923,11 +939,13 @@ Answers not in the list: 0
 2   £15,000 - £19,999          4.0
 ```
 
-**Check:** no answers are missing from the list. `encode_categorical` comes from pyjanitor. It keeps the words and records their order. `income_code` adds the numbers 1 to 21. Add them to your codebook.
+<p class="see">Answers not in the list: 0. The bands run from lowest to highest.</p>
 
-## Step 9: Tidy free text
+`encode_categorical` comes from pyjanitor. It keeps the words and records their order, as setting Q3.2 to Ordinal does in Jamovi. `income_code` adds the numbers 1 to 21. Add them to your codebook.
 
-**Why:** "England", "england" and "England " are the same answer typed three ways.
+## Step 9: Country names typed as free text
+
+"England", "england" and "England " are the same answer typed three ways.
 
 Count the different countries as typed, then without spaces at the ends, then ignoring capitals.
 
@@ -959,11 +977,13 @@ britain             43
 Name: count, dtype: int64
 ```
 
-**Check:** 145 entries become 104. Each count is one lower than in the Concept tab, because `-99` is already missing here. Whether to merge `uk`, `united kingdom` and `britain` depends on what you need the variable for, so the code leaves them apart.
+<p class="see">145 entries become 104.</p>
+
+Jamovi has no quick way to do this, so here Python goes further than the Jamovi tab. Each count is one lower than in the Concept tab, because `-99` is already missing here. Whether to merge `uk`, `united kingdom` and `britain` depends on what you need the variable for, so the code leaves them apart.
 
 ## Step 10: Check the result
 
-**Why:** a cleaning step can fail without an error, so check every variable you changed.
+A cleaning step can fail without an error, so check every variable you changed.
 
 Check the smallest and largest value of each variable you cleaned, and count the missing cells.
 
@@ -998,11 +1018,13 @@ profile_clean.to_notebook_iframe()
 
 {% placeholder "[Screenshot: the clean-file report, with Q3.1 open, showing it as a numeric variable with minimum 18]" %}
 
-**Check:** no minimum is −99. For each variable, the count and the missing cells add up to 3,674. The report now has 3,674 rows, and `Q3.1` is a number.
+<p class="see">The same N and missing counts as the Jamovi table in step 10. No minimum is −99.</p>
+
+For each variable, the count and the missing cells add up to 3,674. The report now has 3,674 rows, and `Q3.1` is a number.
 
 ## Step 11: Save the clean file
 
-**Why:** Colab deletes your work when the session ends, and later lessons start from a clean file.
+Colab deletes your work when the session ends, and later lessons start from a clean file.
 
 Save two copies. A **CSV file** opens in any software, including Jamovi. A **Parquet file** also keeps each column's type, such as the order of the income bands.
 
@@ -1028,7 +1050,7 @@ From CSV:     object
 From Parquet: category, ordered = True
 ```
 
-**Check:** the CSV file loses the order of the income bands. The Parquet file keeps it. Jamovi cannot open Parquet, so share the CSV file. From lesson 1.2 onward, every lesson uses the site's clean teaching file.
+<p class="see">The CSV file loses the order of the income bands. The Parquet file keeps it. Jamovi cannot open Parquet, so share the CSV file. From lesson 1.2 onward, every lesson uses the site's clean teaching file.</p>
 
 ## Putting it together: the whole cleaning in one chain
 
