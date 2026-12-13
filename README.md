@@ -45,6 +45,9 @@ Each lesson is one Markdown file. The front matter at the top holds the title, o
 <details class="solution"><summary>Show solution</summary> … </details>   exercise solution toggle (blank lines inside)
 {% videos %} {% video "Title", "YouTubeID", "Caption" %} {% endvideos %}
 {% placeholder "[What goes here]" %}        dashed placeholder box
+{% shot "lesson/05-1.png", "What it shows" %}   Jamovi screenshot from src/assets/jamovi/; placeholder until the file exists
+{% clip "lesson/08-3.mp4", "What it shows" %}    short silent looping clip (mp4), plays like a GIF; same placeholder rule
+<p class="see">…</p>                         "You should see" line under a set of steps
 {% buttons %} [Open in Colab](url) [Download notebook](url) {% endbuttons %}
 ```
 

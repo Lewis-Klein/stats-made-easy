@@ -132,6 +132,12 @@
   }
 
   // ---------- Copy buttons on code ----------
+  // Clips play on their own, like a GIF, unless the reader has asked for reduced motion.
+  try {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      $$("video.clip").forEach(function (v) { v.autoplay = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    }
+  } catch (e) {}
   $$(".codefile .copy").forEach(function (b) {
     b.addEventListener("click", function () {
       var code = $("pre", b.closest(".codefile"));
