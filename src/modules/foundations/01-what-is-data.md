@@ -288,7 +288,11 @@ Every later lesson asks what kind of variable you have and what that allows. Tha
 {% tab "jamovi" %}
 Follow these steps in Jamovi. The Python tab does the same steps, and your numbers should match at every step. Screenshots taken in Jamovi 28.21.0 on macOS. [CHECK: Jamovi version number]
 
-{% placeholder "[Download buttons: extremism-raw-export.csv and the finished file 01-what-is-data.omv]" %}
+{% buttons %}
+[Download the raw export (CSV)](/data-files/extremism-raw-export.csv)
+{% endbuttons %}
+
+{% placeholder "[Download button: the finished file 01-what-is-data.omv]" %}
 
 First time with Jamovi? Work through the [Jamovi guide](/guides/jamovi/) first.
 
@@ -642,7 +646,7 @@ def show_n(data, label):
     print(f"{label}: {len(data):,} rows")
 
 # Data
-DATA_URL = "https://raw.githubusercontent.com/Lewis-Klein/stats-made-easy/main/data/extremism-raw-export.csv"
+DATA_URL = "https://raw.githubusercontent.com/Lewis-Klein/stats-made-easy/main/src/data-files/extremism-raw-export.csv"
 ```
 {% endcodefile %}
 

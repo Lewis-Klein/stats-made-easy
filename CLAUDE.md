@@ -79,7 +79,7 @@ Every lesson should look like lesson 1.1. Use the shared classes in `src/assets/
 Every lesson uses "Extremism, Life Experiences and the Internet", a 2019 online survey of UK adults. The slug in `src/_data/datasets.json` is `extremism`.
 
 - Lesson 1.1 uses the raw survey export. Every later lesson uses the clean teaching file.
-- The data files are not in the repository yet. Do not add data files to the repository unless Joshua says so: the repository is public, so pushing a file publishes it.
+- The raw export for lesson 1.1 is in `src/data-files/extremism-raw-export.csv`. It is published on the site at `/data-files/extremism-raw-export.csv`, and Python loads it from `https://raw.githubusercontent.com/Lewis-Klein/stats-made-easy/main/src/data-files/extremism-raw-export.csv`. Do not add other data files unless Joshua says so: the repository is public, so pushing a file publishes it.
 - The violence items form the outcome (the extremism score and its yes/no version). Never use them as predictors.
 - The sample is self-selected, not random.
 - Real people answered this survey. Write about them respectfully and never try to identify anyone.
